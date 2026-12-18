@@ -1,0 +1,6334 @@
+{
+  "v": 2,
+  "s": [
+    {
+      "i": 1,
+      "n": "中国之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 106.1",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/zgzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/zgzs/index.m3u8"
+      ],
+      "gn": -0.3
+    },
+    {
+      "i": 2,
+      "n": "经济之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 96.6",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/jjzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/jjzs/index.m3u8"
+      ],
+      "gn": -1.6
+    },
+    {
+      "i": 3,
+      "n": "中国交通广播",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 99.6",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/gsgljtgb/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8"
+      ]
+    },
+    {
+      "i": 4,
+      "n": "经典音乐广播",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 101.8",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/dszs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/dszs/index.m3u8"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 5,
+      "n": "音乐之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 90.0",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/yyzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/yyzs/index.m3u8"
+      ],
+      "gn": -1
+    },
+    {
+      "i": 6,
+      "n": "老年之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "AM 1053",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/lnzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/lnzs/index.m3u8"
+      ]
+    },
+    {
+      "i": 7,
+      "n": "文艺之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 106.6",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/wyzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/wyzs/index.m3u8"
+      ],
+      "gn": -0.5
+    },
+    {
+      "i": 8,
+      "n": "藏语广播",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/zygb/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/zygb/index.m3u8"
+      ]
+    },
+    {
+      "i": 9,
+      "n": "哈萨克语广播",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn002.cnr.cn/live/hygb/index.m3u8",
+        "https://ngcdn001.cnr.cn/live/hygb/index.m3u8"
+      ]
+    },
+    {
+      "i": 10,
+      "n": "民族之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn002.cnr.cn/live/mzzs/index.m3u8",
+        "https://ngcdn001.cnr.cn/live/mzzs/index.m3u8"
+      ]
+    },
+    {
+      "i": 11,
+      "n": "神州之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/szzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/szzs/index.m3u8"
+      ]
+    },
+    {
+      "i": 12,
+      "n": "维吾尔语广播",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/wygb/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/wygb/index.m3u8"
+      ]
+    },
+    {
+      "i": 13,
+      "n": "香港之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 87.8",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/xgzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/xgzs/index.m3u8"
+      ]
+    },
+    {
+      "i": 14,
+      "n": "粤港澳大湾区之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 101.2",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn002.cnr.cn/live/hxzs/index.m3u8",
+        "https://ngcdn001.cnr.cn/live/hxzs/index.m3u8",
+        "https://rthkradiocmgrgb-live.akamaized.net/hls/live/2046112/radiocmgrgb/master.m3u8"
+      ]
+    },
+    {
+      "i": 15,
+      "n": "中国乡村之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "AM 720",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/xczs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/xczs/index.m3u8"
+      ]
+    },
+    {
+      "i": 16,
+      "n": "中华之声",
+      "g": "中央广播电视总台（CNR）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ngcdn001.cnr.cn/live/zhzs/index.m3u8",
+        "https://ngcdn002.cnr.cn/live/zhzs/index.m3u8"
+      ]
+    },
+    {
+      "i": 17,
+      "n": "CCTV-13 新闻",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8"
+      ]
+    },
+    {
+      "i": 18,
+      "n": "CCTV-4 中文国际",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv4_2.m3u8"
+      ]
+    },
+    {
+      "i": 19,
+      "n": "CCTV-2 财经",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv2_2.m3u8"
+      ]
+    },
+    {
+      "i": 20,
+      "n": "CCTV-15 音乐",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv15_2.m3u8"
+      ]
+    },
+    {
+      "i": 21,
+      "n": "CCTV-11 戏曲",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv11_2.m3u8"
+      ]
+    },
+    {
+      "i": 22,
+      "n": "CCTV-少儿伴音",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv14_2.m3u8"
+      ]
+    },
+    {
+      "i": 23,
+      "n": "CCTV-1 综合",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv1_2.m3u8"
+      ]
+    },
+    {
+      "i": 24,
+      "n": "CCTV-10 科教",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv10_2.m3u8"
+      ]
+    },
+    {
+      "i": 25,
+      "n": "CCTV-12 社会与法",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv12_2.m3u8"
+      ]
+    },
+    {
+      "i": 26,
+      "n": "CCTV-3 综艺",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv3_2.m3u8"
+      ]
+    },
+    {
+      "i": 27,
+      "n": "CCTV-5 体育",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8"
+      ]
+    },
+    {
+      "i": 28,
+      "n": "CCTV-6 电影",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv6_2.m3u8"
+      ]
+    },
+    {
+      "i": 29,
+      "n": "CCTV-7 国防军事",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv7_2.m3u8"
+      ]
+    },
+    {
+      "i": 30,
+      "n": "CCTV-8 电视剧",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv8_2.m3u8"
+      ]
+    },
+    {
+      "i": 31,
+      "n": "CCTV-9 纪录",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv9_2.m3u8"
+      ]
+    },
+    {
+      "i": 32,
+      "n": "CCTV奥林匹克伴音",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv16_2.m3u8"
+      ]
+    },
+    {
+      "i": 33,
+      "n": "CCTV农业节目伴音",
+      "g": "中央广播电视总台（CCTV）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv17_2.m3u8"
+      ]
+    },
+    {
+      "i": 34,
+      "n": "环球资讯广播",
+      "g": "中国国际广播电台（CRI）",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://sk.cri.cn/905.m3u8"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 35,
+      "n": "南海之声",
+      "g": "中国国际广播电台（CRI）",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://sk.cri.cn/nhzs.m3u8"
+      ]
+    },
+    {
+      "i": 36,
+      "n": "世界华声",
+      "g": "中国国际广播电台（CRI）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://sk.cri.cn/hxfh.m3u8"
+      ]
+    },
+    {
+      "i": 37,
+      "n": "中文环球广播",
+      "g": "中国国际广播电台（CRI）",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://sk.cri.cn/hyhq.m3u8"
+      ]
+    },
+    {
+      "i": 38,
+      "n": "北京新闻广播",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 100.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/339/64k.mp3",
+        "http://live.xmcdn.com/live/91/64.m3u8",
+        "http://ls.qingting.fm/live/339.m3u8"
+      ],
+      "gn": -3.4
+    },
+    {
+      "i": 39,
+      "n": "北京交通广播",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 103.9",
+      "co": "HLS",
+      "l": [
+        "https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8",
+        "http://live.xmcdn.com/live/93/64.m3u8",
+        "http://ls.qingting.fm/live/336.m3u8"
+      ],
+      "gn": -3.9
+    },
+    {
+      "i": 40,
+      "n": "北京音乐广播",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 97.4",
+      "co": "HLS",
+      "l": [
+        "https://brtv-radiolive.rbc.cn/alive/fm974.m3u8",
+        "http://ls.qingting.fm/live/332.m3u8",
+        "http://live.xmcdn.com/live/95/64.m3u8"
+      ],
+      "gn": -3.8
+    },
+    {
+      "i": 41,
+      "n": "北京文艺广播",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 87.6",
+      "co": "HLS",
+      "l": [
+        "https://brtv-radiolive.rbc.cn/alive/fm876.m3u8",
+        "http://live.xmcdn.com/live/94/64.m3u8",
+        "http://ls.qingting.fm/live/333.m3u8"
+      ],
+      "gn": -3.8
+    },
+    {
+      "i": 42,
+      "n": "北京城市广播",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 107.3",
+      "co": "HLS",
+      "l": [
+        "https://brtv-radiolive.rbc.cn/alive/fm1073.m3u8",
+        "http://ls.qingting.fm/live/345.m3u8",
+        "http://live.xmcdn.com/live/97/64.m3u8"
+      ],
+      "gn": -3.8
+    },
+    {
+      "i": 43,
+      "n": "北京顺义区广播FM92.9",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM92.9",
+      "co": "HLS",
+      "l": [
+        "https://livesy.chinamcache.com/live/gb01.m3u8"
+      ]
+    },
+    {
+      "i": 44,
+      "n": "北京延庆之声",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://videoplaynew.yanqingrmzx.com/yq/gb.m3u8"
+      ]
+    },
+    {
+      "i": 45,
+      "n": "京津冀之声",
+      "g": "北京广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 100.6",
+      "co": "HLS",
+      "l": [
+        "https://brtv-radiolive.rbc.cn/alive/fm1006.m3u8"
+      ],
+      "gn": -3.1
+    },
+    {
+      "i": 46,
+      "n": "上海东广新闻资讯广播",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/275.m3u8",
+        "http://lhttp.qingting.fm/live/275/64k.mp3"
+      ]
+    },
+    {
+      "i": 47,
+      "n": "上海浦东FM106.5东上海之声",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM106.5",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/21355/64k.mp3"
+      ]
+    },
+    {
+      "i": 48,
+      "n": "上海新闻广播",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM93.4",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/58/64.m3u8",
+        "http://ls.qingting.fm/live/270.m3u8",
+        "http://lhttp.qingting.fm/live/270/64k.mp3"
+      ]
+    },
+    {
+      "i": 49,
+      "n": "第一财经",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 99.0",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/276.m3u8",
+        "http://lhttp.qingting.fm/live/276/64k.mp3"
+      ]
+    },
+    {
+      "i": 50,
+      "n": "上海第一财经广播 FM90.9",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM90.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/276/64k.mp3",
+        "http://ls.qingting.fm/live/276.m3u8"
+      ]
+    },
+    {
+      "i": 51,
+      "n": "上海交通广播 FM105.7",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM105.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/266/64k.mp3",
+        "http://live.xmcdn.com/live/59/64.m3u8",
+        "http://ls.qingting.fm/live/266.m3u8"
+      ],
+      "gn": -4.6
+    },
+    {
+      "i": 52,
+      "n": "米东广播电台（新疆990音乐广播）",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/21001/64k.mp3"
+      ]
+    },
+    {
+      "i": 53,
+      "n": "上海经典金曲广播 FM103.7",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM103.7",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/273.m3u8",
+        "http://lhttp-hw.qtfm.cn/live/273/64k.mp3"
+      ]
+    },
+    {
+      "i": 54,
+      "n": "上海经典音乐广播",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM94.7",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/267.m3u8",
+        "http://lhttp.qingting.fm/live/267/64k.mp3"
+      ]
+    },
+    {
+      "i": 55,
+      "n": "上海流行音乐广播 动感101 FM101.7",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM101.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/274/64k.mp3",
+        "http://ls.qingting.fm/live/274.m3u8"
+      ]
+    },
+    {
+      "i": 56,
+      "n": "Shanghai FM 101 上海动感101",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM101",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/274/64k.mp3",
+        "http://ls.qingting.fm/live/274.m3u8"
+      ]
+    },
+    {
+      "i": 57,
+      "n": "上海浦东FM100.1新娱乐广播",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM100.1",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/5022341/64k.mp3"
+      ]
+    },
+    {
+      "i": 58,
+      "n": "上海戏剧曲艺广播",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM97.2",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/269/64k.mp3",
+        "http://ls.qingting.fm/live/269.m3u8"
+      ],
+      "gn": -3.5
+    },
+    {
+      "i": 59,
+      "n": "爱上海 LIVE 24",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8"
+      ]
+    },
+    {
+      "i": 60,
+      "n": "浦东综合广播 东上海之声FM106.5",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM106.5",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/21355/64k.mp3"
+      ]
+    },
+    {
+      "i": 61,
+      "n": "上海长三角之声广播 FM89.9",
+      "g": "上海广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM89.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/275/64k.mp3",
+        "http://ls.qingting.fm/live/275.m3u8"
+      ]
+    },
+    {
+      "i": 62,
+      "n": "天津新闻广播",
+      "g": "天津广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 96.0",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/5022134/64k.mp3"
+      ]
+    },
+    {
+      "i": 63,
+      "n": "天津静海区广播电台",
+      "g": "天津广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20212227/64k.mp3"
+      ]
+    },
+    {
+      "i": 64,
+      "n": "重庆之声",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1498/64k.mp3",
+        "http://ls.qingting.fm/live/1498.m3u8"
+      ]
+    },
+    {
+      "i": 65,
+      "n": "重庆交通广播",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 95.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1500/64k.mp3",
+        "http://live.xmcdn.com/live/130/64.m3u8",
+        "http://ls.qingting.fm/live/1500.m3u8"
+      ],
+      "gn": -1.4
+    },
+    {
+      "i": 66,
+      "n": "重庆音乐广播",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 88.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/647/64k.mp3",
+        "http://live.xmcdn.com/live/131/64.m3u8",
+        "http://ls.qingting.fm/live/647.m3u8"
+      ],
+      "gn": -2.9
+    },
+    {
+      "i": 67,
+      "n": "北碚综合广播·重庆嘉陵之声FM88.7",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM88.7",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20211692/64k.mp3"
+      ]
+    },
+    {
+      "i": 68,
+      "n": "重庆都市广播",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 93.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1502/64k.mp3",
+        "http://live.xmcdn.com/live/132/64.m3u8",
+        "http://ls.qingting.fm/live/1502.m3u8"
+      ]
+    },
+    {
+      "i": 69,
+      "n": "重庆私家车广播",
+      "g": "重庆广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 92.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1502/64k.mp3",
+        "http://ls.qingting.fm/live/1502.m3u8"
+      ]
+    },
+    {
+      "i": 70,
+      "n": "河北经济广播 高清",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "AM 1125",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxhebjjgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 71,
+      "n": "河北经济广播（故事广播）",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebjj.m3u8"
+      ]
+    },
+    {
+      "i": 72,
+      "n": "河北交通广播",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 99.2",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebjt.m3u8",
+        "http://ls.qingting.fm/live/1646.m3u8"
+      ]
+    },
+    {
+      "i": 73,
+      "n": "河北汽车音乐台",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "AM 112",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebqcyy.m3u8"
+      ]
+    },
+    {
+      "i": 74,
+      "n": "河北音乐广播",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 102.4",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebyy.m3u8",
+        "http://live.xmcdn.com/live/494/64.m3u8",
+        "http://ls.qingting.fm/live/1649.m3u8"
+      ]
+    },
+    {
+      "i": 75,
+      "n": "河北旅游文化广播",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 100.3",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebly.m3u8",
+        "http://ls.qingting.fm/live/1651.m3u8"
+      ]
+    },
+    {
+      "i": 76,
+      "n": "河北文艺广播 高清",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 102.4",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxhebwygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 77,
+      "n": "河北旅游广播Hopei Travel Radio",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 100.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1651/64k.mp3",
+        "http://ls.qingting.fm/live/1651.m3u8"
+      ]
+    },
+    {
+      "i": 78,
+      "n": "河北农民广播",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 98.1",
+      "co": "HLS",
+      "l": [
+        "https://radio.pull.hebtv.com/live/hebnczx.m3u8"
+      ]
+    },
+    {
+      "i": 79,
+      "n": "河北生活广播 高清",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 104.3",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxhebshgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 80,
+      "n": "河北私家车广播",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 90.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4868/64k.mp3",
+        "http://ls.qingting.fm/live/4868.m3u8"
+      ]
+    },
+    {
+      "i": 81,
+      "n": "河北综合广播 高清",
+      "g": "河北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 102.9",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxhebzhgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 82,
+      "n": "山西经济广播",
+      "g": "山西广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 95.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/20501/64k.mp3",
+        "http://live.xmcdn.com/live/891/64.m3u8"
+      ]
+    },
+    {
+      "i": 83,
+      "n": "山西交通广播",
+      "g": "山西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20007/64k.mp3"
+      ],
+      "gn": -1.1
+    },
+    {
+      "i": 84,
+      "n": "山西故事广播",
+      "g": "山西广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 88.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/5022511/64k.mp3",
+        "http://live.xmcdn.com/live/1669/64.m3u8"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 85,
+      "n": "山西文艺广播",
+      "g": "山西广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 101.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/20485/64k.mp3",
+        "http://live.xmcdn.com/live/887/64.m3u8"
+      ],
+      "gn": -3.1
+    },
+    {
+      "i": 86,
+      "n": "山西农村广播",
+      "g": "山西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "AM 603",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/1186/64k.mp3",
+        "http://live.xmcdn.com/live/894/64.m3u8",
+        "http://ls.qingting.fm/live/1186.m3u8"
+      ],
+      "gn": -2.3
+    },
+    {
+      "i": 87,
+      "n": "内蒙古新闻综合广播",
+      "g": "内蒙古广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 105.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/1883/64k.mp3",
+        "http://ls.qingting.fm/live/1883.m3u8"
+      ]
+    },
+    {
+      "i": 88,
+      "n": "内蒙古交通之声",
+      "g": "内蒙古广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 95.0",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1884/64k.mp3",
+        "http://ls.qingting.fm/live/1884.m3u8"
+      ]
+    },
+    {
+      "i": 89,
+      "n": "内蒙古文艺之声",
+      "g": "内蒙古广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 89.0",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1886.m3u8",
+        "http://lhttp.qingting.fm/live/1886/64k.mp3"
+      ]
+    },
+    {
+      "i": 91,
+      "n": "大连金普新区FM104.3 综合广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM104.3",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/15318307/64k.mp3"
+      ],
+      "gn": -2.3
+    },
+    {
+      "i": 92,
+      "n": "FM103.3 AM882 大连新闻综合广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM103.3",
+      "co": "HLS",
+      "l": [
+        "https://live.xmcdn.com/live/2732/64.m3u8"
+      ]
+    },
+    {
+      "i": 93,
+      "n": "大连交通广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 100.8",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/2817/64.m3u8"
+      ]
+    },
+    {
+      "i": 94,
+      "n": "辽宁经典流行音乐广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20021/64k.mp3"
+      ],
+      "gn": -3.2
+    },
+    {
+      "i": 97,
+      "n": "DLR-5 大连少儿广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/5022506/64k.mp3"
+      ]
+    },
+    {
+      "i": 98,
+      "n": "大连都市之声",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 99.1",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/2819/64.m3u8"
+      ]
+    },
+    {
+      "i": 99,
+      "n": "大连体育广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 105.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1085/64k.mp3",
+        "http://ls.qingting.fm/live/1085.m3u8"
+      ]
+    },
+    {
+      "i": 100,
+      "n": "大連都市之聲廣播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1086/64k.mp3",
+        "http://ls.qingting.fm/live/1086.m3u8"
+      ]
+    },
+    {
+      "i": 101,
+      "n": "DLR-3 大连体育广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1085/64k.mp3",
+        "http://ls.qingting.fm/live/1085.m3u8"
+      ]
+    },
+    {
+      "i": 102,
+      "n": "FM99.1大连都市之声广播",
+      "g": "辽宁广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM99.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1086/64k.mp3",
+        "http://ls.qingting.fm/live/1086.m3u8"
+      ]
+    },
+    {
+      "i": 103,
+      "n": "吉林新闻综合广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 91.6",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn//live/am738.m3u8"
+      ],
+      "gn": -5.5
+    },
+    {
+      "i": 104,
+      "n": "吉林资讯广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 100.1",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm1001.m3u8"
+      ]
+    },
+    {
+      "i": 106,
+      "n": "吉林经济广播 老年频率",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 95.5",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm953.m3u8"
+      ]
+    },
+    {
+      "i": 107,
+      "n": "吉林交通广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 103.8",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm1038.m3u8",
+        "http://ls.qingting.fm/live/4945.m3u8"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 108,
+      "n": "吉林市交通广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 105.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1819/64k.mp3",
+        "http://ls.qingting.fm/live/1819.m3u8"
+      ]
+    },
+    {
+      "i": 109,
+      "n": "吉林市音乐广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 89.3",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20211679/64k.mp3"
+      ]
+    },
+    {
+      "i": 110,
+      "n": "吉林音乐广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 92.7",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1831.m3u8",
+        "http://stream10.jlntv.cn/fm927/playlist.m3u8"
+      ],
+      "gn": -1
+    },
+    {
+      "i": 111,
+      "n": "吉林音乐广播 东北亚音乐台",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 95.5",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm927.m3u8"
+      ],
+      "gn": -4.1
+    },
+    {
+      "i": 112,
+      "n": "吉林健康娱乐广播 老歌听不够，经典永流传",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm1019.m3u8"
+      ],
+      "gn": -5.7
+    },
+    {
+      "i": 113,
+      "n": "吉林旅游广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://stream10.jlntv.cn/fm1033/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 114,
+      "n": "吉林乡村广播",
+      "g": "吉林广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 99.8",
+      "co": "HLS",
+      "l": [
+        "https://live-jlr.jlntv.cn/live/fm976.m3u8"
+      ]
+    },
+    {
+      "i": 115,
+      "n": "哈尔滨综合广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 94.6",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/xwpl/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 116,
+      "n": "哈尔滨经济广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 102.6",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/876pl/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 117,
+      "n": "哈尔滨交通广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 92.5",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/jtpl/playlist.m3u8"
+      ],
+      "gn": -1.3
+    },
+    {
+      "i": 118,
+      "n": "黑龙江交通广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 101.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/4973/64k.mp3",
+        "http://ls.qingting.fm/live/4973.m3u8"
+      ]
+    },
+    {
+      "i": 119,
+      "n": "哈尔滨古典音乐广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 102.6",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022338/64k.mp3"
+      ]
+    },
+    {
+      "i": 120,
+      "n": "哈尔滨音乐广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 102.6",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/yypl/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 121,
+      "n": "黑龙江音乐广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 88.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4969/64k.mp3",
+        "http://ls.qingting.fm/live/4969.m3u8"
+      ],
+      "gn": -1.6
+    },
+    {
+      "i": 122,
+      "n": "Heart FM冰城102.6·哈尔滨古典音乐广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/gdpl/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 123,
+      "n": "哈尔滨文艺广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 102.6",
+      "co": "HLS",
+      "l": [
+        "https://stream.hrbtv.net/wypl/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 124,
+      "n": "黑龙江都市·女性广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/4968/64k.mp3",
+        "http://ls.qingting.fm/live/4968.m3u8"
+      ]
+    },
+    {
+      "i": 125,
+      "n": "黑龙江高校广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/4976/64k.mp3",
+        "http://ls.qingting.fm/live/4976.m3u8"
+      ]
+    },
+    {
+      "i": 126,
+      "n": "黑龙江生活广播",
+      "g": "黑龙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 99.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4970/64k.mp3",
+        "http://ls.qingting.fm/live/4970.m3u8"
+      ]
+    },
+    {
+      "i": 127,
+      "n": "南京新闻综合广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.1",
+      "co": "HLS",
+      "l": [
+        "http://hls.njgb.com/live_hls/1/playlist.m3u8"
+      ],
+      "gn": -0.4
+    },
+    {
+      "i": 128,
+      "n": "苏州新闻广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 91.1",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/63/64.m3u8",
+        "http://ls.qingting.fm/live/2808.m3u8",
+        "http://lhttp.qingting.fm/live/2808/64k.mp3"
+      ]
+    },
+    {
+      "i": 129,
+      "n": "江苏交通广播网",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 104.3",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8"
+      ],
+      "gn": -3.2
+    },
+    {
+      "i": 130,
+      "n": "江苏音乐广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 89.7",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/jAmO6Ng/92/live.m3u8"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 131,
+      "n": "南京音乐广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 107.1",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/71/64.m3u8"
+      ],
+      "gn": -3.3
+    },
+    {
+      "i": 132,
+      "n": "苏州都市音乐广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/2803.m3u8",
+        "http://lhttp.qingting.fm/live/2803/64k.mp3"
+      ],
+      "gn": -1.6
+    },
+    {
+      "i": 133,
+      "n": "无锡音乐广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 91.4",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/2779.m3u8",
+        "http://lhttp.qingting.fm/live/2779/64k.mp3"
+      ]
+    },
+    {
+      "i": 134,
+      "n": "江苏故事广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/rWjyus9/92/live.m3u8"
+      ],
+      "gn": -2.5
+    },
+    {
+      "i": 135,
+      "n": "苏州戏曲广播",
+      "g": "江苏广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "AM 846",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/576/64.m3u8",
+        "http://lhttp.qingting.fm/live/20211622/64k.mp3"
+      ],
+      "gn": -1.6
+    },
+    {
+      "i": 136,
+      "n": "温州之声",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/1155/64k.mp3"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 137,
+      "n": "浙江民生资讯广播",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 104.5",
+      "co": "HLS",
+      "l": [
+        "http://ali-m-l.cztv.com/channels/lantian/fm996/128k.m3u8"
+      ]
+    },
+    {
+      "i": 138,
+      "n": "宁波经济广播",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 102.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1152/64k.mp3",
+        "http://live.xmcdn.com/live/649/64.m3u8",
+        "http://ls.qingting.fm/live/1152.m3u8"
+      ]
+    },
+    {
+      "i": 139,
+      "n": "温州经济生活广播",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/659/64.m3u8",
+        "http://ls.qingting.fm/live/23867.m3u8",
+        "http://lhttp.qingting.fm/live/1157/64k.mp3"
+      ]
+    },
+    {
+      "i": 140,
+      "n": "温州交通广播",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 103.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1156/64k.mp3",
+        "http://live.xmcdn.com/live/641/64.m3u8",
+        "http://ls.qingting.fm/live/23863.m3u8"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 141,
+      "n": "浙江交通之声",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 104.5",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/634/64.m3u8",
+        "http://ls.qingting.fm/live/4522.m3u8",
+        "http://ali-m-l.cztv.com/channels/lantian/fm93/128k.m3u8"
+      ]
+    },
+    {
+      "i": 142,
+      "n": "杭州城市资讯广播 FM90.7杭州潮流音乐电台",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM90.7",
+      "co": "MP3",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/15318146/64k.mp3"
+      ]
+    },
+    {
+      "i": 143,
+      "n": "浙江音乐调频",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 96.8",
+      "co": "HLS",
+      "l": [
+        "http://ali-m-l.cztv.com/channels/lantian/fm968/128k.m3u8"
+      ]
+    },
+    {
+      "i": 144,
+      "n": "温州对农广播",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1158.m3u8",
+        "http://lhttp.qingting.fm/live/1158/64k.mp3"
+      ]
+    },
+    {
+      "i": 145,
+      "n": "浙江城市之声",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 107",
+      "co": "HLS",
+      "l": [
+        "http://ali-m-l.cztv.com/channels/lantian/fm107/128k.m3u8"
+      ]
+    },
+    {
+      "i": 146,
+      "n": "浙江旅游之声",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 99.6",
+      "co": "HLS",
+      "l": [
+        "http://ali-m-l.cztv.com/channels/lantian/fm1045/128k.m3u8"
+      ]
+    },
+    {
+      "i": 147,
+      "n": "浙江之声中波",
+      "g": "浙江广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxzjzs/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 148,
+      "n": "安徽经济广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 97.1",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahjjgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 149,
+      "n": "安徽交通广播",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 89.5",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxahjtgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 150,
+      "n": "安徽音乐广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 97.1",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahyygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 151,
+      "n": "安徽老年广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahxspsgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 152,
+      "n": "安徽戏曲广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 90.8",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahxqgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 153,
+      "n": "安徽小说评书广播",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1951/64k.mp3",
+        "http://ls.qingting.fm/live/1951.m3u8"
+      ]
+    },
+    {
+      "i": 154,
+      "n": "安徽旅游广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 90.8",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahlygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 155,
+      "n": "安徽农村广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 90.8",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahncgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 156,
+      "n": "安徽生活广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 90.8",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahshgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 157,
+      "n": "安徽综合广播 高清",
+      "g": "安徽广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "AM 864",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxahxxgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 158,
+      "n": "福建新闻综合广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "AM 810",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1731/64k.mp3",
+        "http://ls.qingting.fm/live/1731.m3u8"
+      ],
+      "gn": -1
+    },
+    {
+      "i": 159,
+      "n": "福州新闻广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 101.4",
+      "co": "HLS",
+      "l": [
+        "https://live.zohi.tv/audio/s10001-FM944/index.m3u8"
+      ],
+      "gn": -4.2
+    },
+    {
+      "i": 160,
+      "n": "泉州刺桐之声",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022360/64k.mp3"
+      ],
+      "gn": -2.7
+    },
+    {
+      "i": 161,
+      "n": "厦门综合广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1737/64k.mp3",
+        "http://ls.qingting.fm/live/1737.m3u8"
+      ]
+    },
+    {
+      "i": 162,
+      "n": "福建经济广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 96.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1732/64k.mp3",
+        "http://live.xmcdn.com/live/789/64.m3u8",
+        "http://ls.qingting.fm/live/1732.m3u8"
+      ],
+      "gn": -3.1
+    },
+    {
+      "i": 163,
+      "n": "福建交通广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 100.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1733/64k.mp3",
+        "http://live.xmcdn.com/live/790/64.m3u8",
+        "http://ls.qingting.fm/live/1733.m3u8"
+      ],
+      "gn": -1.3
+    },
+    {
+      "i": 164,
+      "n": "泉州交通广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/15318189/64k.mp3"
+      ],
+      "gn": -4.2
+    },
+    {
+      "i": 165,
+      "n": "厦门经济交通广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 962",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1738/64k.mp3",
+        "http://ls.qingting.fm/live/1738.m3u8"
+      ]
+    },
+    {
+      "i": 166,
+      "n": "福州音乐广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 89.3",
+      "co": "HLS",
+      "l": [
+        "https://live.zohi.tv/audio/s10001-FM893/index.m3u8"
+      ]
+    },
+    {
+      "i": 167,
+      "n": "厦门音乐广播",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1739/64k.mp3",
+        "http://ls.qingting.fm/live/1739.m3u8"
+      ]
+    },
+    {
+      "i": 168,
+      "n": "福建海峡之声",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1744/64k.mp3",
+        "http://ls.qingting.fm/live/1744.m3u8"
+      ]
+    },
+    {
+      "i": 169,
+      "n": "福州左海之声",
+      "g": "福建广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 90.1",
+      "co": "HLS",
+      "l": [
+        "https://live.zohi.tv/audio/s10001-FM901/index.m3u8"
+      ],
+      "gn": -5
+    },
+    {
+      "i": 171,
+      "n": "江西财经广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/614/64.m3u8"
+      ]
+    },
+    {
+      "i": 172,
+      "n": "江西信息交通广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/609/64.m3u8"
+      ],
+      "gn": -3.3
+    },
+    {
+      "i": 173,
+      "n": "南昌交通音乐广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 105.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1804/64k.mp3",
+        "http://ls.qingting.fm/live/1804.m3u8"
+      ]
+    },
+    {
+      "i": 174,
+      "n": "江西文艺音乐广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "AM 810",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/608/64.m3u8"
+      ]
+    },
+    {
+      "i": 175,
+      "n": "江西故事广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 99.2",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/613/64.m3u8"
+      ]
+    },
+    {
+      "i": 176,
+      "n": "江西旅游广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 97.4",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/1303/64.m3u8"
+      ]
+    },
+    {
+      "i": 177,
+      "n": "江西时尚广播",
+      "g": "江西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20500092/64k.mp3"
+      ]
+    },
+    {
+      "i": 178,
+      "n": "济南新闻综合广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1667/64k.mp3",
+        "http://ls.qingting.fm/live/1667.m3u8"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 179,
+      "n": "青岛新闻广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 91.5",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1673.m3u8",
+        "http://lhttp.qingting.fm/live/1673/64k.mp3"
+      ]
+    },
+    {
+      "i": 180,
+      "n": "山东综合广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20234/64k.mp3",
+        "http://ls.qingting.fm/live/60180.m3u8"
+      ]
+    },
+    {
+      "i": 181,
+      "n": "山东交通广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 101.1",
+      "co": "HLS",
+      "l": [
+        "http://audiolive302.iqilu.com/sdradioJiaotong/sdradio05/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 182,
+      "n": "济南音乐广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 105.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1671/64k.mp3",
+        "http://ls.qingting.fm/live/1671.m3u8"
+      ],
+      "gn": -0.6
+    },
+    {
+      "i": 183,
+      "n": "经典105·山东经典音乐广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "AM 114",
+      "co": "HLS",
+      "l": [
+        "http://audiolive302.iqilu.com/sdradioShenghuo/sdradio04/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 184,
+      "n": "青岛音乐•体育广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1677.m3u8",
+        "http://lhttp.qingting.fm/live/1677/64k.mp3"
+      ]
+    },
+    {
+      "i": 185,
+      "n": "山东音乐广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 99.1",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1665.m3u8",
+        "http://audiolive302.iqilu.com/sdradioYinyue/sdradio07/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 186,
+      "n": "济南故事广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 104.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1672/64k.mp3",
+        "http://ls.qingting.fm/live/1672.m3u8"
+      ],
+      "gn": -4.3
+    },
+    {
+      "i": 187,
+      "n": "济南文艺广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 102.1",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1670.m3u8",
+        "http://lhttp.qingting.fm/live/1670/64k.mp3"
+      ],
+      "gn": -6.2
+    },
+    {
+      "i": 188,
+      "n": "青岛故事广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 95.2",
+      "co": "HLS",
+      "l": [
+        "http://video10.qtv.com.cn/zhibogsgb/manifest.m3u8",
+        "http://ls.qingting.fm/live/4956.m3u8",
+        "http://video11.qtv.com.cn/zhibogsgb/manifest.m3u8"
+      ]
+    },
+    {
+      "i": 189,
+      "n": "青岛老年广播",
+      "g": "山东广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/4956.m3u8",
+        "http://lhttp.qingting.fm/live/4956/64k.mp3"
+      ]
+    },
+    {
+      "i": 190,
+      "n": "河南新闻广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 95.4",
+      "co": "HLS",
+      "l": [
+        "https://stream.hndt.com/live/xinwen/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 191,
+      "n": "郑州人民广播电台 新闻广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1220.m3u8",
+        "http://lhttp.qingting.fm/live/1220/64k.mp3"
+      ]
+    },
+    {
+      "i": 192,
+      "n": "郑州新闻综合广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 102.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1220/64k.mp3",
+        "http://ls.qingting.fm/live/1220.m3u8"
+      ]
+    },
+    {
+      "i": 193,
+      "n": "河南交通广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 104.1",
+      "co": "HLS",
+      "l": [
+        "https://stream.hndt.com/live/jiaotong/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 194,
+      "n": "河南网络广播·摇滚天空台",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://stream3.hndt.com/now/SXJtR4M4/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 195,
+      "n": "河南网络星河音乐台",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "AM 114",
+      "co": "HLS",
+      "l": [
+        "http://stream.hndt.com/live/1061/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 196,
+      "n": "河南星河音乐广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20210755/64k.mp3"
+      ]
+    },
+    {
+      "i": 197,
+      "n": "河南音乐广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 107.4",
+      "co": "HLS",
+      "l": [
+        "https://stream.hndt.com/live/yinyue/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 198,
+      "n": "郑州人民广播电台 音乐广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/4921.m3u8",
+        "http://lhttp.qingting.fm/live/4921/64k.mp3"
+      ]
+    },
+    {
+      "i": 199,
+      "n": "河南戏曲广播",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "AM 114",
+      "co": "HLS",
+      "l": [
+        "https://stream.hndt.com/live/yule/playlist.m3u8"
+      ],
+      "gn": -0.3
+    },
+    {
+      "i": 200,
+      "n": "河南天籁之音",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://stream.hndt.com/live/gudian/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 201,
+      "n": "河南网络经典FM",
+      "g": "河南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://stream3.hndt.com/now/C5NvUpwy/playlist.m3u8"
+      ],
+      "gn": -2.2
+    },
+    {
+      "i": 202,
+      "n": "湖北之声（调频版）",
+      "g": "湖北广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 104.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1303/64k.mp3",
+        "http://ls.qingting.fm/live/1303.m3u8"
+      ]
+    },
+    {
+      "i": 203,
+      "n": "武汉新闻广播",
+      "g": "湖北广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.1",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20198/64k.mp3"
+      ],
+      "gn": -3.7
+    },
+    {
+      "i": 204,
+      "n": "武汉交通广播·武汉市应急广播电台",
+      "g": "湖北广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 107.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4665/64k.mp3",
+        "http://ls.qingting.fm/live/4665.m3u8"
+      ]
+    },
+    {
+      "i": 205,
+      "n": "武汉经典音乐广播·岁月悠长，听见好时光",
+      "g": "湖北广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1297/64k.mp3",
+        "http://ls.qingting.fm/live/1297.m3u8"
+      ],
+      "gn": -2.1
+    },
+    {
+      "i": 206,
+      "n": "湖北之声中波",
+      "g": "湖北广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wx32hubzsgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 209,
+      "n": "长沙新闻广播",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 105.0",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4877/64k.mp3",
+        "http://ls.qingting.fm/live/4877.m3u8"
+      ]
+    },
+    {
+      "i": 212,
+      "n": "长沙交通广播",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 90.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/3967/64k.mp3",
+        "http://ls.qingting.fm/live/3967.m3u8"
+      ]
+    },
+    {
+      "i": 214,
+      "n": "长沙品味音乐广播",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/4930.m3u8",
+        "http://lhttp.qingting.fm/live/4930/64k.mp3"
+      ],
+      "gn": -2.8
+    },
+    {
+      "i": 215,
+      "n": "长沙音乐广播",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 946",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20847/64k.mp3"
+      ],
+      "gn": -7.1
+    },
+    {
+      "i": 217,
+      "n": "长沙市望城区人民广播电台",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/5022076/64k.mp3"
+      ],
+      "gn": -7.4
+    },
+    {
+      "i": 218,
+      "n": "长沙县综合广播",
+      "g": "湖南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/4930/64k.mp3",
+        "http://ls.qingting.fm/live/4930.m3u8"
+      ]
+    },
+    {
+      "i": 219,
+      "n": "惠州综合广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/5016/64k.mp3",
+        "http://ls.qingting.fm/live/5016.m3u8"
+      ]
+    },
+    {
+      "i": 220,
+      "n": "茂名综合广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20500088/64k.mp3"
+      ]
+    },
+    {
+      "i": 221,
+      "n": "广东股市广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 95.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/4847/64k.mp3",
+        "http://ls.qingting.fm/live/4847.m3u8"
+      ]
+    },
+    {
+      "i": 222,
+      "n": "广东珠江经济台",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 97.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1259/64k.mp3",
+        "http://live.xmcdn.com/live/252/64.m3u8",
+        "http://ls.qingting.fm/live/1259.m3u8"
+      ]
+    },
+    {
+      "i": 223,
+      "n": "广东交通之声",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 105.2",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1262/64k.mp3",
+        "http://ls.qingting.fm/live/1262.m3u8"
+      ]
+    },
+    {
+      "i": 224,
+      "n": "广州经济交通广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 106.1",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/4955.m3u8",
+        "http://lhttp.qingting.fm/live/4955/64k.mp3"
+      ]
+    },
+    {
+      "i": 225,
+      "n": "广州汽车音乐电台金曲音乐广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 88.8",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20192/64k.mp3"
+      ]
+    },
+    {
+      "i": 226,
+      "n": "珠海交通875·环保经济广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1275.m3u8",
+        "http://lhttp.qingting.fm/live/1275/64k.mp3"
+      ]
+    },
+    {
+      "i": 227,
+      "n": "广东音乐之声",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 99.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1260/64k.mp3",
+        "http://live.xmcdn.com/live/74/64.m3u8",
+        "http://ls.qingting.fm/live/1260.m3u8"
+      ]
+    },
+    {
+      "i": 228,
+      "n": "东莞畅享1075",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.sun0769.com/dgrtv1/mp4tv11/index.m3u8"
+      ]
+    },
+    {
+      "i": 229,
+      "n": "佛山南海广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_42_audio.m3u8"
+      ]
+    },
+    {
+      "i": 230,
+      "n": "佛山综合广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 94.6",
+      "co": "HLS",
+      "l": [
+        "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_46_audio.m3u8"
+      ]
+    },
+    {
+      "i": 231,
+      "n": "广东城市之声",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/469/64k.mp3",
+        "http://ls.qingting.fm/live/469.m3u8"
+      ]
+    },
+    {
+      "i": 232,
+      "n": "广东南粤之声",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/470/64k.mp3",
+        "http://ls.qingting.fm/live/470.m3u8"
+      ]
+    },
+    {
+      "i": 233,
+      "n": "广东珠江之声",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 105.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/470/64k.mp3",
+        "http://ls.qingting.fm/live/470.m3u8"
+      ]
+    },
+    {
+      "i": 234,
+      "n": "广州青少年广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://rscdn.ajmide.com/r_1090/nglive_1090.m3u8",
+        "http://live.xmcdn.com/live/259/64.m3u8"
+      ]
+    },
+    {
+      "i": 235,
+      "n": "广州市番禺区广播电台",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20212427/64k.mp3"
+      ]
+    },
+    {
+      "i": 236,
+      "n": "中山環保旅遊之聲",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1278.m3u8",
+        "http://lhttp.qingting.fm/live/1278/64k.mp3"
+      ]
+    },
+    {
+      "i": 237,
+      "n": "中山綜合廣播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1277/64k.mp3",
+        "http://ls.qingting.fm/live/1277.m3u8"
+      ]
+    },
+    {
+      "i": 238,
+      "n": "珠海綜合廣播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1274/64k.mp3",
+        "http://ls.qingting.fm/live/1274.m3u8"
+      ]
+    },
+    {
+      "i": 239,
+      "n": "深圳生活广播",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 94.2",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1273/64k.mp3",
+        "http://ls.qingting.fm/live/1273.m3u8"
+      ],
+      "gn": -1.7
+    },
+    {
+      "i": 240,
+      "n": "深圳新聞廣播",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1270.m3u8",
+        "http://lhttp.qingting.fm/live/1270/64k.mp3"
+      ]
+    },
+    {
+      "i": 241,
+      "n": "深圳交通广播",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 106.2",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1272.m3u8",
+        "http://lhttp.qingting.fm/live/1272/64k.mp3"
+      ]
+    },
+    {
+      "i": 242,
+      "n": "深圳音樂廣播",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1271/64k.mp3",
+        "http://ls.qingting.fm/live/1271.m3u8"
+      ]
+    },
+    {
+      "i": 244,
+      "n": "深圳龙岗星光991",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20160/64k.mp3"
+      ]
+    },
+    {
+      "i": 245,
+      "n": "深圳综艺广播",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1271.m3u8",
+        "http://lhttp.qingting.fm/live/1271/64k.mp3"
+      ]
+    },
+    {
+      "i": 246,
+      "n": "深圳飞扬971",
+      "g": "深圳广播电影电视集团",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 97.1",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxszfy971/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 247,
+      "n": "广西综合广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://stream.bbrtv.com:10443/hls/sIoyCf1Gg/sIoyCf1Gg_live.m3u8"
+      ]
+    },
+    {
+      "i": 248,
+      "n": "广西综合广播 新闻910",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1753/64k.mp3",
+        "http://ls.qingting.fm/live/1753.m3u8"
+      ]
+    },
+    {
+      "i": 249,
+      "n": "南宁综合广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 107.1",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20358/64k.mp3"
+      ]
+    },
+    {
+      "i": 250,
+      "n": "广西经济广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://stream.bbrtv.com:10443/hls/wrr24LJGR/wrr24LJGR_live.m3u8"
+      ]
+    },
+    {
+      "i": 251,
+      "n": "广西交通广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 970",
+      "co": "HLS",
+      "l": [
+        "https://stream.bbrtv.com:10443/hls/scGbVLJGR/scGbVLJGR_live.m3u8"
+      ]
+    },
+    {
+      "i": 252,
+      "n": "南宁交通音乐广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 107.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/20767/64k.mp3",
+        "http://hls.nntv.cn/nnradio/FM1074.m3u8",
+        "http://ls.qingting.fm/live/80793.m3u8"
+      ]
+    },
+    {
+      "i": 253,
+      "n": "广西文艺广播 FM950广西音乐台",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM950",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/4875/64k.mp3",
+        "http://ls.qingting.fm/live/4875.m3u8"
+      ]
+    },
+    {
+      "i": 254,
+      "n": "广西文艺广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 97.0",
+      "co": "HLS",
+      "l": [
+        "https://stream.bbrtv.com:10443/hls/rCjJ4Y1MR/rCjJ4Y1MR_live.m3u8"
+      ]
+    },
+    {
+      "i": 255,
+      "n": "南宁故事广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 107.1",
+      "co": "HLS",
+      "l": [
+        "https://hls.nntv.cn/nnradio/895_24.m3u8"
+      ]
+    },
+    {
+      "i": 256,
+      "n": "广西教育广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://stream.bbrtv.com:10443/hls/I7LJVL1Gg/I7LJVL1Gg_live.m3u8"
+      ]
+    },
+    {
+      "i": 257,
+      "n": "广西教育广播 私家车930",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 107.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1756/64k.mp3",
+        "http://ls.qingting.fm/live/1756.m3u8"
+      ]
+    },
+    {
+      "i": 258,
+      "n": "广西旅游广播",
+      "g": "广西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 97.0",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1753/64k.mp3",
+        "http://ls.qingting.fm/live/1753.m3u8"
+      ]
+    },
+    {
+      "i": 259,
+      "n": "海南交通广播",
+      "g": "海南广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 100",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022079/64k.mp3"
+      ],
+      "gn": -9.8
+    },
+    {
+      "i": 260,
+      "n": "海口音乐广播",
+      "g": "海南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 107.4",
+      "co": "HLS",
+      "l": [
+        "https://ls.qingting.fm/live/20010/64k.m3u8",
+        "https://lhttp.qingting.fm/live/20010/64k.mp3"
+      ],
+      "gn": -4.1
+    },
+    {
+      "i": 261,
+      "n": "海口综合广播",
+      "g": "海南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 107.1",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022015/64k.mp3"
+      ]
+    },
+    {
+      "i": 262,
+      "n": "三亚旅游之声103.8",
+      "g": "海南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/15318203/64k.mp3"
+      ]
+    },
+    {
+      "i": 263,
+      "n": "三亚天涯之声",
+      "g": "海南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 104.6",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/68236.m3u8",
+        "http://lhttp.qingting.fm/live/20450/64k.mp3"
+      ]
+    },
+    {
+      "i": 264,
+      "n": "四川新闻广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4906/64k.mp3",
+        "http://ls.qingting.fm/live/4906.m3u8"
+      ]
+    },
+    {
+      "i": 265,
+      "n": "成都经济广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 105.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1121/64k.mp3",
+        "http://ls.qingting.fm/live/1121.m3u8",
+        "http://livecdn.pull.cdbs.com.cn/live/fm1056/playlist.m3u8"
+      ],
+      "gn": -1.1
+    },
+    {
+      "i": 266,
+      "n": "成都交通文艺广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 91.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/4891/64k.mp3",
+        "http://ls.qingting.fm/live/4891.m3u8",
+        "http://livecdn.pull.cdbs.com.cn/live/fm914/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 267,
+      "n": "四川交通广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 101.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4886/64k.mp3",
+        "http://ls.qingting.fm/live/4886.m3u8",
+        "http://live.xmcdn.com/live/752/64.m3u8"
+      ]
+    },
+    {
+      "i": 268,
+      "n": "成都潮台",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live.ximalaya.com/radio-first-page-app/live/2781/64.m3u8"
+      ],
+      "gn": -0.7
+    },
+    {
+      "i": 269,
+      "n": "四川音乐广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1110/64k.mp3",
+        "http://ls.qingting.fm/live/1110.m3u8"
+      ]
+    },
+    {
+      "i": 270,
+      "n": "成都文化休闲广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 94.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4892/64k.mp3",
+        "http://ls.qingting.fm/live/4892.m3u8",
+        "http://livecdn.pull.cdbs.com.cn/live/fm946/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 271,
+      "n": "四川民族广播",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "AM 954",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1115/64k.mp3",
+        "http://ls.qingting.fm/live/1115.m3u8"
+      ]
+    },
+    {
+      "i": 272,
+      "n": "Sichuan News 四川综合广播FM98.1",
+      "g": "四川广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM98.1",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4906/64k.mp3",
+        "http://ls.qingting.fm/live/4906.m3u8"
+      ]
+    },
+    {
+      "i": 273,
+      "n": "贵阳综合广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 90.9",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1773/64k.mp3",
+        "http://ls.qingting.fm/live/1773.m3u8"
+      ]
+    },
+    {
+      "i": 274,
+      "n": "贵州经济广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 98.9",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20065/64k.mp3"
+      ]
+    },
+    {
+      "i": 275,
+      "n": "贵州交通广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 95.2",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20057/64k.mp3"
+      ]
+    },
+    {
+      "i": 276,
+      "n": "贵州音乐广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 91.6",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20067/64k.mp3"
+      ]
+    },
+    {
+      "i": 277,
+      "n": "贵州故事广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 91.6",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wx32gzgsgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 278,
+      "n": "贵州综合广播",
+      "g": "贵州广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 97.2",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wx32gzwxwzhgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 279,
+      "n": "昆明综合广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 101.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1934/64k.mp3",
+        "http://ls.qingting.fm/live/1934.m3u8"
+      ],
+      "gn": -1.4
+    },
+    {
+      "i": 280,
+      "n": "云南新闻广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 105.8",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/xwgb.stream/playlist.m3u8",
+        "http://ls.qingting.fm/live/1926.m3u8"
+      ]
+    },
+    {
+      "i": 281,
+      "n": "云南经济广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 88.8",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/jjgb.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 282,
+      "n": "云南交通之声",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 100.0",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/jtgb.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 283,
+      "n": "云南音乐广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/yygb.stream/playlist.m3u8",
+        "http://ls.qingting.fm/live/1929.m3u8",
+        "http://live.xmcdn.com/live/904/64.m3u8"
+      ]
+    },
+    {
+      "i": 284,
+      "n": "昆明城市管理广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 105",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1936/64k.mp3",
+        "http://ls.qingting.fm/live/1936.m3u8"
+      ]
+    },
+    {
+      "i": 285,
+      "n": "云南国际广播 Yunnan International Radio",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/gjgb.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 286,
+      "n": "云南民族广播",
+      "g": "云南广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://gbw.ynradio.cn/radio/mzgb.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 287,
+      "n": "西藏交通文旅广播",
+      "g": "西藏广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 94.9",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxzdsshgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 288,
+      "n": "西藏藏语广播",
+      "g": "西藏广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxzzygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 289,
+      "n": "西藏汉语广播",
+      "g": "西藏广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 93.3",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxzhygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 290,
+      "n": "西藏康巴话广播",
+      "g": "西藏广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 103.0",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxzzykbfy/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 291,
+      "n": "陕西新闻广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 106.6",
+      "co": "HLS",
+      "l": [
+        "http://radio.snrtv.com/audio/news/index.m3u8"
+      ],
+      "gn": -0.8
+    },
+    {
+      "i": 292,
+      "n": "陕西经济广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 89.6",
+      "co": "HLS",
+      "l": [
+        "http://radio.snrtv.com/audio/encnomy/index.m3u8"
+      ],
+      "gn": -5
+    },
+    {
+      "i": 293,
+      "n": "陕西经济广播·唐诗电台",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM 89.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/1603/64k.mp3",
+        "http://ls.qingting.fm/live/1603.m3u8"
+      ],
+      "gn": -3.5
+    },
+    {
+      "i": 294,
+      "n": "陕西交通广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 91.6",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1601.m3u8",
+        "http://radio.snrtv.com/audio/traffic/index.m3u8"
+      ],
+      "gn": -3.5
+    },
+    {
+      "i": 295,
+      "n": "陕西青少广播好听1055（经典流行金曲）",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4885/64k.mp3",
+        "http://ls.qingting.fm/live/4885.m3u8"
+      ]
+    },
+    {
+      "i": 296,
+      "n": "陕西音乐广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 98.8",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/4873.m3u8",
+        "http://radio.snrtv.com/audio/music/index.m3u8"
+      ]
+    },
+    {
+      "i": 297,
+      "n": "陕西农村广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "AM 900",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1602.m3u8",
+        "http://radio.snrtv.com/audio/country/index.m3u8"
+      ],
+      "gn": -1.5
+    },
+    {
+      "i": 298,
+      "n": "陕西青少广播",
+      "g": "陕西广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 105.5",
+      "co": "HLS",
+      "l": [
+        "http://live.ximalaya.com/radio-first-page-app/live/870/64.m3u8",
+        "http://ls.qingting.fm/live/4885.m3u8"
+      ],
+      "gn": -3.6
+    },
+    {
+      "i": 299,
+      "n": "庆阳新闻综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 95.2",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1712564707088949.m3u8"
+      ]
+    },
+    {
+      "i": 300,
+      "n": "张掖新闻综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/5022096/64k.mp3"
+      ]
+    },
+    {
+      "i": 301,
+      "n": "定西交通广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 106.8",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1745231947900292.m3u8"
+      ]
+    },
+    {
+      "i": 302,
+      "n": "嘉峪关交通广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 97.2",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1677655747873919.m3u8"
+      ]
+    },
+    {
+      "i": 303,
+      "n": "平凉交通广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 101.1",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1694762955080949.m3u8"
+      ]
+    },
+    {
+      "i": 304,
+      "n": "天水交通广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 97.2",
+      "co": "HLS",
+      "l": [
+        "http://play.kankanlive.com/live/1735268253198106.m3u8"
+      ]
+    },
+    {
+      "i": 305,
+      "n": "定西综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 106.8",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1745232015441290.m3u8"
+      ],
+      "gn": -12.3
+    },
+    {
+      "i": 306,
+      "n": "甘肃人民广播电台农村广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/3941/64k.mp3",
+        "http://ls.qingting.fm/live/3941.m3u8"
+      ]
+    },
+    {
+      "i": 307,
+      "n": "嘉峪关综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 97.2",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1677655624984920.m3u8"
+      ]
+    },
+    {
+      "i": 308,
+      "n": "酒泉综合广播 FM101.5",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM101.5",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1743389402991299.m3u8"
+      ],
+      "gn": -6.4
+    },
+    {
+      "i": 309,
+      "n": "平凉综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 100",
+      "co": "HLS",
+      "l": [
+        "https://play.kankanlive.com/live/1750649719216047.m3u8"
+      ]
+    },
+    {
+      "i": 310,
+      "n": "天水综合广播",
+      "g": "甘肃广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 98.2",
+      "co": "HLS",
+      "l": [
+        "http://play.kankanlive.com/live/1735268289979102.m3u8"
+      ],
+      "gn": -1.5
+    },
+    {
+      "i": 311,
+      "n": "青海新闻综合广播",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 98.9",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20063/64k.mp3"
+      ]
+    },
+    {
+      "i": 312,
+      "n": "青海新闻综合广播 青海之声",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "AM 666",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wx32qhwxzhgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 313,
+      "n": "西宁新闻综合广播",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 494.4",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/5022282/64k.mp3"
+      ]
+    },
+    {
+      "i": 314,
+      "n": "青海经济生活广播 FM90.3",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM90.3",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/5008.m3u8",
+        "http://lhttp.qtfm.cn/live/5008/64k.mp3"
+      ],
+      "gn": -10.3
+    },
+    {
+      "i": 315,
+      "n": "青海交通音乐卫星广播",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 99.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/5009/64k.mp3",
+        "http://ls.qingting.fm/live/5009.m3u8"
+      ],
+      "gn": -10.9
+    },
+    {
+      "i": 316,
+      "n": "西宁交通文艺广播",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 106.8",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022283/64k.mp3"
+      ]
+    },
+    {
+      "i": 317,
+      "n": "青海安多藏语广播",
+      "g": "青海广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wx32qhzygb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 318,
+      "n": "宁夏新闻广播",
+      "g": "宁夏广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 106.1",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxnxxwgb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 319,
+      "n": "宁夏交通广播",
+      "g": "宁夏广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 98.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1840/64k.mp3",
+        "http://ls.qingting.fm/live/1840.m3u8"
+      ],
+      "gn": -3.5
+    },
+    {
+      "i": 320,
+      "n": "宁夏音乐广播",
+      "g": "宁夏广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 104.7",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/15318294/64k.mp3",
+        "http://live.xmcdn.com/live/1878/64.m3u8"
+      ],
+      "gn": -8.9
+    },
+    {
+      "i": 321,
+      "n": "乌鲁木齐维语广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1923/64k.mp3",
+        "http://ls.qingting.fm/live/1923.m3u8"
+      ]
+    },
+    {
+      "i": 322,
+      "n": "新疆汉语新闻广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxjxwgb/playlist.m3u8"
+      ],
+      "gn": -1.7
+    },
+    {
+      "i": 323,
+      "n": "乌鲁木齐交通广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 90.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1919/64k.mp3",
+        "http://ls.qingting.fm/live/1919.m3u8"
+      ],
+      "gn": -4.7
+    },
+    {
+      "i": 324,
+      "n": "新疆交通广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 94.9",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1910.m3u8"
+      ]
+    },
+    {
+      "i": 326,
+      "n": "乌鲁木齐旅游音乐广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 106.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1920/64k.mp3",
+        "http://ls.qingting.fm/live/1920.m3u8"
+      ]
+    },
+    {
+      "i": 328,
+      "n": "新疆维语文艺广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "FM 107.4",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20639/64k.mp3"
+      ],
+      "gn": -2.7
+    },
+    {
+      "i": 331,
+      "n": "新疆汉语综合广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://satellitepull.cnr.cn/live/wxxjlsgb/playlist.m3u8"
+      ],
+      "gn": -3.8
+    },
+    {
+      "i": 332,
+      "n": "新疆维语综合广播",
+      "g": "新疆广播电视台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ocj2.kksmg.com/ocj1/ocj1.m3u8"
+      ]
+    },
+    {
+      "i": 333,
+      "n": "香港电台第三台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "新闻",
+      "f": "AM 1584",
+      "co": "HLS",
+      "l": [
+        "https://rthkradio3-live.akamaized.net/hls/live/2040079/radio3/index_64_a.m3u8",
+        "https://rthkradio3-live.akamaized.net/hls/live/2040079/radio3/master.m3u8",
+        "http://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/master.m3u8",
+        "http://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/index_56_a-b.m3u8",
+        "http://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/index_56_a-p.m3u8"
+      ]
+    },
+    {
+      "i": 334,
+      "n": "香港电台第五台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "新闻",
+      "f": "AM 783",
+      "co": "HLS",
+      "l": [
+        "https://rthkradio5-live.akamaized.net/hls/live/2040081/radio5/index_64_a.m3u8",
+        "https://rthkradio5-live.akamaized.net/hls/live/2040081/radio5/master.m3u8",
+        "http://rthkaudio5-lh.akamaihd.net/i/radio5_1@355868/master.m3u8",
+        "http://rthkaudio5-lh.akamaihd.net/i/radio5_1@355868/index_56_a-p.m3u8",
+        "http://rthkaudio5-lh.akamaihd.net/i/radio5_1@355868/index_56_a-b.m3u8"
+      ]
+    },
+    {
+      "i": 335,
+      "n": "香港电台第一台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "新闻",
+      "f": "FM 92.6",
+      "co": "HLS",
+      "l": [
+        "https://rthkradio1-live.akamaized.net/hls/live/2035313/radio1/master.m3u8",
+        "https://rthkradio1-live.akamaized.net/hls/live/2035313/radio1/index_64_a.m3u8",
+        "http://rthkaudio1-lh.akamaihd.net/i/radio1_1@355864/master.m3u8",
+        "http://rthkaudio1-lh.akamaihd.net/i/radio1_1@355864/index_56_a-p.m3u8",
+        "http://rthkaudio1-lh.akamaihd.net/i/radio1_1@355864/index_56_a-b.m3u8"
+      ]
+    },
+    {
+      "i": 336,
+      "n": "香港电台第八台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://rthkradiocmgrgb-live.akamaized.net/hls/live/2046112/radiocmgrgb/master.m3u8"
+      ]
+    },
+    {
+      "i": 337,
+      "n": "香港电台第二台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "综合",
+      "f": "FM 94.8",
+      "co": "HLS",
+      "l": [
+        "https://rthkradio2-live.akamaized.net/hls/live/2040078/radio2/index_64_a.m3u8",
+        "https://rthkradio2-live.akamaized.net/hls/live/2040078/radio2/master.m3u8",
+        "http://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/master.m3u8",
+        "http://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/index_56_a-b.m3u8",
+        "http://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/index_56_a-p.m3u8"
+      ]
+    },
+    {
+      "i": 338,
+      "n": "香港电台第四台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "综合",
+      "f": "FM 97.6",
+      "co": "HLS",
+      "l": [
+        "https://rthkradio4-live.akamaized.net/hls/live/2040080/radio4/index_64_a.m3u8",
+        "https://rthkradio4-live.akamaized.net/hls/live/2040080/radio4/master.m3u8",
+        "http://rthkaudio4-lh.akamaihd.net/i/radio4_1@355867/master.m3u8",
+        "http://rthkaudio4-lh.akamaihd.net/i/radio4_1@355867/index_56_a-p.m3u8",
+        "http://rthkaudio4-lh.akamaihd.net/i/radio4_1@355867/index_56_a-b.m3u8"
+      ]
+    },
+    {
+      "i": 339,
+      "n": "香港电台普通话台",
+      "g": "香港电台（RTHK）",
+      "r": "香港",
+      "c": "综合",
+      "f": "AM 621",
+      "co": "HLS",
+      "l": [
+        "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/index_64_a.m3u8",
+        "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+        "http://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/index_56_a-p.m3u8",
+        "http://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/master.m3u8",
+        "http://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/index_56_a-b.m3u8"
+      ]
+    },
+    {
+      "i": 340,
+      "n": "香港新城电台知讯台",
+      "g": "香港新城电台",
+      "r": "香港",
+      "c": "新闻",
+      "f": "FM 99.7",
+      "co": "HLS",
+      "l": [
+        "https://1603884249.rsc.cdn77.org/1603884249/index.m3u8"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 341,
+      "n": "香港新城电台财经台",
+      "g": "香港新城电台",
+      "r": "香港",
+      "c": "财经",
+      "f": "FM 104",
+      "co": "HLS",
+      "l": [
+        "https://1716664847.rsc.cdn77.org/1716664847/tracks-a1/mono.ts.m3u8"
+      ],
+      "gn": -0.7
+    },
+    {
+      "i": 343,
+      "n": "Universal Health Radio (粵語)",
+      "g": "香港其他电台",
+      "r": "香港",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://radio.universalhealthradio.org/uhr-yue.mp3"
+      ]
+    },
+    {
+      "i": 344,
+      "n": "大嶼山廣播電台 RADIO LANTAU",
+      "g": "香港其他电台",
+      "r": "香港",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://radio.dripfeed.net/listen/radiolantau/radio.mp3"
+      ],
+      "gn": -10.6
+    },
+    {
+      "i": 345,
+      "n": "台山電台",
+      "g": "香港其他电台",
+      "r": "香港",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022062/64k.mp3"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 346,
+      "n": "澳门城市广播 CityFM 90.5",
+      "g": "澳门其他电台",
+      "r": "澳门",
+      "c": "综合",
+      "f": "FM90.5",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20500153/64k.mp3"
+      ],
+      "gn": -2.2
+    },
+    {
+      "i": 347,
+      "n": "澳門綠邨電台",
+      "g": "澳门其他电台",
+      "r": "澳门",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://macaofm995.com/hls1/fm995.m3u8"
+      ]
+    },
+    {
+      "i": 348,
+      "n": "Radio Top 80 Macau 強電台 - 89.9 FM",
+      "g": "澳门其他电台",
+      "r": "澳门",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://live.top80.fm:8086/;"
+      ],
+      "gn": -4.8
+    },
+    {
+      "i": 349,
+      "n": "SZR 城市 FM 97.1 Macau - HD2",
+      "g": "澳门其他电台",
+      "r": "澳门",
+      "c": "综合",
+      "f": "FM97.1",
+      "co": "HLS",
+      "l": [
+        "https://stream-hls.bauermedia.pt/cidade.aac/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 352,
+      "n": "中廣音樂網",
+      "g": "台湾中广",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "FM 96.1",
+      "co": "AAC",
+      "l": [
+        "http://n06-us1.rcs.revma.com/ndk05tyy2tzuv"
+      ],
+      "gn": -5.3
+    },
+    {
+      "i": 355,
+      "n": "飛碟聯播網 飛碟電台",
+      "g": "飞碟联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "https://n06-us1.rcs.revma.com/em90w4aeewzuv"
+      ],
+      "gn": -2.3
+    },
+    {
+      "i": 356,
+      "n": "飛碟聯播網 南台灣之聲",
+      "g": "飞碟联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://cast.uforadio.com.tw:8000/kao-stream"
+      ]
+    },
+    {
+      "i": 357,
+      "n": "飛碟聯播網 台中真善美",
+      "g": "飞碟联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://cast.uforadio.com.tw:8000/tai-stream"
+      ]
+    },
+    {
+      "i": 358,
+      "n": "台北流行音樂廣播",
+      "g": "台北广播电台",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000080/chunklist.m3u8"
+      ]
+    },
+    {
+      "i": 359,
+      "n": "台北廣播電台",
+      "g": "台北广播电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/fm/playlist.m3u8"
+      ],
+      "gn": -6.2
+    },
+    {
+      "i": 360,
+      "n": "台北健康電台",
+      "g": "台北广播电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM 102",
+      "co": "MP3",
+      "l": [
+        "http://fm901.cityfm.tw:8080/901.mp3"
+      ]
+    },
+    {
+      "i": 361,
+      "n": "台灣廣播 台北一台",
+      "g": "台北广播电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TP.AM1323"
+      ]
+    },
+    {
+      "i": 362,
+      "n": "臺北電台AM",
+      "g": "台北广播电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/am/playlist.m3u8"
+      ],
+      "gn": -6.8
+    },
+    {
+      "i": 363,
+      "n": "正聲廣播電台FM104",
+      "g": "正声广播",
+      "r": "台湾",
+      "c": "新闻",
+      "f": "FM104",
+      "co": "HLS",
+      "l": [
+        "https://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live1/chunklist_w872521607.m3u8"
+      ]
+    },
+    {
+      "i": 364,
+      "n": "正聲廣播公司",
+      "g": "正声广播",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live1/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 365,
+      "n": "正聲綜合",
+      "g": "正声广播",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM 100.7",
+      "co": "HLS",
+      "l": [
+        "http://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live2/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 366,
+      "n": "佳音經典音樂網",
+      "g": "佳音电台",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0119lo-p4rb/_definst_/classic/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 367,
+      "n": "佳音音樂網",
+      "g": "佳音电台",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0119lo-p4rb/_definst_/modern/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 368,
+      "n": "佳音電台 90.9 FM",
+      "g": "佳音电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0119lo-p4rb/_definst_/fm909/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 369,
+      "n": "漢聲調頻",
+      "g": "汉声广播",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000076/chunklist.m3u8"
+      ],
+      "gn": -0.4
+    },
+    {
+      "i": 370,
+      "n": "漢聲中波",
+      "g": "汉声广播",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000074/chunklist.m3u8"
+      ]
+    },
+    {
+      "i": 371,
+      "n": "城市廣播網-城市廣播",
+      "g": "城市广播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://fm929.cityfm.tw:8080/929.mp3"
+      ]
+    },
+    {
+      "i": 373,
+      "n": "城市廣播網-南投廣播",
+      "g": "城市广播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://fm997.cityfm.com.tw:8083/997"
+      ]
+    },
+    {
+      "i": 374,
+      "n": "城市廣播網-台南知音",
+      "g": "城市广播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://fm971.cityfm.tw:8080/971.mp3"
+      ],
+      "gn": -1.1
+    },
+    {
+      "i": 375,
+      "n": "好事聯播網 高雄港都",
+      "g": "好事联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000012/chunklist.m3u8"
+      ],
+      "gn": -1.9
+    },
+    {
+      "i": 376,
+      "n": "好事聯播網 蓮花電台",
+      "g": "好事联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000011/chunklist.m3u8"
+      ],
+      "gn": -5.4
+    },
+    {
+      "i": 377,
+      "n": "人人電台 好事聯播網FM98.9",
+      "g": "好事联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM98.9",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000013/chunklist.m3u8"
+      ],
+      "gn": -3
+    },
+    {
+      "i": 378,
+      "n": "寶島客家廣播電台",
+      "g": "宝岛联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://taiwan-radio.tw:8000/TP.FM93.7"
+      ]
+    },
+    {
+      "i": 379,
+      "n": "寶島聯播網",
+      "g": "宝岛联播网",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://125.227.87.206:8000/FM98.5"
+      ]
+    },
+    {
+      "i": 380,
+      "n": "海峽之聲廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1744/64k.mp3",
+        "http://ls.qingting.fm/live/1744.m3u8"
+      ]
+    },
+    {
+      "i": 381,
+      "n": "金聲廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://60.249.186.105:9000/;"
+      ],
+      "gn": -4.2
+    },
+    {
+      "i": 382,
+      "n": "Ai Radio TAIWAN 台灣AI電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "新闻",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "https://n03-us2.rcs.revma.com/h4ta80hbqwuvv"
+      ]
+    },
+    {
+      "i": 383,
+      "n": "好家庭廣播電台（Classical 台中古典音樂台）",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TC.FM97.7"
+      ]
+    },
+    {
+      "i": 384,
+      "n": "Classical 古典音樂台 FM 97.7",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "音乐",
+      "f": "FM97.7",
+      "co": "MP3",
+      "l": [
+        "http://59.120.88.155:8000/live.mp3"
+      ]
+    },
+    {
+      "i": 385,
+      "n": "潮州之聲",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://59.120.255.170:8081/"
+      ],
+      "gn": -6.5
+    },
+    {
+      "i": 386,
+      "n": "大愛網路電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM 90.9",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/DaAiRadio"
+      ]
+    },
+    {
+      "i": 387,
+      "n": "大千電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM 90.9",
+      "co": "MP3",
+      "l": [
+        "http://taiwan-radio.tw:8000/ML.FM97.1"
+      ]
+    },
+    {
+      "i": 388,
+      "n": "都會聲音FM99.7",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM99.7",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TN.FM99.7"
+      ]
+    },
+    {
+      "i": 390,
+      "n": "噶瑪蘭廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM 97.9",
+      "co": "MP3",
+      "l": [
+        "http://61.220.209.152:8081/"
+      ],
+      "gn": -2.9
+    },
+    {
+      "i": 391,
+      "n": "高雄港都廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "https://n03-us2.rcs.revma.com/q2m07dc59duvv"
+      ]
+    },
+    {
+      "i": 394,
+      "n": "嘉義環球廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://60.248.53.115:8081/"
+      ]
+    },
+    {
+      "i": 395,
+      "n": "凱旋廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://59.125.209.209:8081/"
+      ],
+      "gn": -8.1
+    },
+    {
+      "i": 396,
+      "n": "每日廣播公司SAKURA RADIO",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TC.FM98.7"
+      ]
+    },
+    {
+      "i": 397,
+      "n": "美聲廣播電臺",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://1.34.23.16:8080/broadwavehigh.mp3"
+      ]
+    },
+    {
+      "i": 398,
+      "n": "苗栗正義電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://211.20.119.103:8081/"
+      ],
+      "gn": -6.2
+    },
+    {
+      "i": 399,
+      "n": "民本電台-1",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://streamak0134.akamaized.net/live0134lh-5gst/_definst_/am1296/chunklist.m3u8"
+      ],
+      "gn": -5.7
+    },
+    {
+      "i": 400,
+      "n": "民本電台-2",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://streamak0134.akamaized.net/live0134lh-5gst/_definst_/am855/chunklist.m3u8"
+      ],
+      "gn": -5.8
+    },
+    {
+      "i": 401,
+      "n": "農鄉廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/YL.FM106.3"
+      ]
+    },
+    {
+      "i": 402,
+      "n": "屏東大武山廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://59.120.255.171:8081/"
+      ],
+      "gn": -5.2
+    },
+    {
+      "i": 403,
+      "n": "屏東之聲廣播電台FM92.5",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM92.5",
+      "co": "MP3",
+      "l": [
+        "http://59.120.255.169:8081/"
+      ],
+      "gn": -3.5
+    },
+    {
+      "i": 404,
+      "n": "牽手之聲網路台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://us3.internet-radio.com:8232/stream"
+      ]
+    },
+    {
+      "i": 405,
+      "n": "勝利之聲台南1台AM774",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM774",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TN.AM774"
+      ]
+    },
+    {
+      "i": 406,
+      "n": "勝利之聲台南2台AM1188",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM1188",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TN.AM1188"
+      ]
+    },
+    {
+      "i": 407,
+      "n": "世新廣播電台-1",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0115lo-89xv/_definst_/fm881/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 408,
+      "n": "世新廣播電台-2",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://stream.ginnet.cloud/live0115lo-89xv/_definst_/am729/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 409,
+      "n": "台海之聲",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://satellitepull.cnr.cn/live/wxzhzs/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 410,
+      "n": "台南建國廣播公司",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TN.AM801"
+      ]
+    },
+    {
+      "i": 411,
+      "n": "台灣廣播 松嶺台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/NT.AM630"
+      ]
+    },
+    {
+      "i": 412,
+      "n": "台灣廣播 台中台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TC.AM774"
+      ]
+    },
+    {
+      "i": 413,
+      "n": "台灣廣播 中興台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/NT.AM963"
+      ]
+    },
+    {
+      "i": 414,
+      "n": "台中廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://211.20.119.101:8081/"
+      ],
+      "gn": -5
+    },
+    {
+      "i": 415,
+      "n": "台中歡喜之聲FM105.5",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM105.5",
+      "co": "MP3",
+      "l": [
+        "http://59.125.41.65:8081/"
+      ]
+    },
+    {
+      "i": 416,
+      "n": "太陽電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://211.20.119.102:8081/"
+      ]
+    },
+    {
+      "i": 417,
+      "n": "桃園先聲廣播AM774",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM774",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/TY.AM774"
+      ]
+    },
+    {
+      "i": 418,
+      "n": "天聲AM1215",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM1215",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/ML.AM1215"
+      ]
+    },
+    {
+      "i": 419,
+      "n": "天聲AM1314",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM1314",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/ML.AM1314"
+      ]
+    },
+    {
+      "i": 420,
+      "n": "下港之聲FM90.5",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM90.5",
+      "co": "MP3",
+      "l": [
+        "http://59.120.255.155:8081/"
+      ],
+      "gn": -4.7
+    },
+    {
+      "i": 421,
+      "n": "新客家廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://live.fm935newhakka.com.tw:5006/live"
+      ]
+    },
+    {
+      "i": 422,
+      "n": "新聲廣播FM99.3",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM99.3",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/HC.FM99.3"
+      ]
+    },
+    {
+      "i": 423,
+      "n": "新竹好聽廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000124/chunklist.m3u8"
+      ]
+    },
+    {
+      "i": 424,
+      "n": "新竹勞工之聲",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000101/chunklist.m3u8"
+      ],
+      "gn": -4.7
+    },
+    {
+      "i": 425,
+      "n": "幸福廣播電台TR Radio FM102.5",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM102.5",
+      "co": "MP3",
+      "l": [
+        "http://61.218.61.251:8080/"
+      ]
+    },
+    {
+      "i": 426,
+      "n": "燕聲AM1044",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM1044",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/HL.AM1044"
+      ]
+    },
+    {
+      "i": 427,
+      "n": "陽光電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000079/chunklist.m3u8"
+      ]
+    },
+    {
+      "i": 428,
+      "n": "雲端新廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/KS.FM99.5"
+      ]
+    },
+    {
+      "i": 429,
+      "n": "彰化花園廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/CH.FM88.7"
+      ]
+    },
+    {
+      "i": 430,
+      "n": "中國華藝廣播公司 AM873",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "AM873",
+      "co": "MP3",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/20500139/64k.mp3"
+      ]
+    },
+    {
+      "i": 431,
+      "n": "竹塹廣播電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://211.72.230.118:8081/"
+      ],
+      "gn": -4
+    },
+    {
+      "i": 432,
+      "n": "濁水溪FM90.1",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM90.1",
+      "co": "MP3",
+      "l": [
+        "http://test.taiwan-radio.tw:8000/YL.FM90.1"
+      ],
+      "gn": -0.7
+    },
+    {
+      "i": 433,
+      "n": "A-Line Radio",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://202.39.43.67:1935/live/RA000001/chunklist.m3u8"
+      ],
+      "gn": -3.9
+    },
+    {
+      "i": 436,
+      "n": "B&B RADIO 幫幫廣播網",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://cdn280.ccdntech.com/live-http/_definst_/vod280_Live/bb/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 437,
+      "n": "FM 90.5 大樹下電台",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "FM90.5",
+      "co": "MP3",
+      "l": [
+        "http://60.250.148.112:8000/live"
+      ]
+    },
+    {
+      "i": 438,
+      "n": "M Radio 全國廣播",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://n02-us1.rcs.revma.com/044q61ha7a0uv"
+      ],
+      "gn": -1.7
+    },
+    {
+      "i": 439,
+      "n": "Needs Radio 全球華語廣播網",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://cdn280.ccdntech.com/live-http/_definst_/vod280_Live/needs/chunklist.m3u8"
+      ]
+    },
+    {
+      "i": 440,
+      "n": "Stars RADIO星蹤之愛廣播網",
+      "g": "台湾其他电台",
+      "r": "台湾",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://cdn280.ccdntech.com/live-http/_definst_/vod280_Live/stars/playlist.m3u8"
+      ]
+    },
+    {
+      "i": 442,
+      "n": "Radi.fm 中文古典音乐",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "音乐",
+      "f": "FM 104.5",
+      "co": "HLS",
+      "l": [
+        "https://live.radi.fm/live/stn%3A5a8b2c0eb17b4d64/index.m3u8"
+      ]
+    },
+    {
+      "i": 443,
+      "n": "华夏之声China FM·西班牙马德里FM92.9",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "FM92.9",
+      "co": "AAC",
+      "l": [
+        "https://radioserver12.profesionalhosting.com/proxy/pkg152387/stream"
+      ],
+      "gn": -6.7
+    },
+    {
+      "i": 444,
+      "n": "华夏之声China FM·意大利罗马FM89.5",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "FM89.5",
+      "co": "AAC",
+      "l": [
+        "https://radioserver12.profesionalhosting.com/proxy/pkg152492/stream"
+      ],
+      "gn": -6.2
+    },
+    {
+      "i": 445,
+      "n": "蒙古之声",
+      "g": "海外华语电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://www.vom.mn/uploads/audio/2026-11/2026_11_14-05_00_08.mp3"
+      ]
+    },
+    {
+      "i": 446,
+      "n": "全澳华语广播华厦之声",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://46.4.40.246:8059/stream"
+      ],
+      "gn": -3.8
+    },
+    {
+      "i": 447,
+      "n": "塞浦路斯中文广播",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://cdn.istoikona.com/ccnradio/ccnradio/icecast.audio"
+      ],
+      "gn": -0.5
+    },
+    {
+      "i": 449,
+      "n": "AC878 澳洲华语FM电台",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://stream4.rcast.net/71937/"
+      ]
+    },
+    {
+      "i": 452,
+      "n": "KVTO AM1400 FM93.7 旧金山湾区中文电台",
+      "g": "海外华语电台",
+      "r": "海外",
+      "c": "综合",
+      "f": "FM93.7",
+      "co": "MP3",
+      "l": [
+        "https://us2.maindigitalstream.com/ssl/KVTO"
+      ]
+    },
+    {
+      "i": 454,
+      "n": "曹县人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/3477644.m3u8",
+        "http://lhttp.qingting.fm/live/5022340/64k.mp3"
+      ],
+      "gn": -1.5
+    },
+    {
+      "i": 455,
+      "n": "大同新闻综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 101.8",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20211690/64k.mp3"
+      ],
+      "gn": -1
+    },
+    {
+      "i": 456,
+      "n": "斗门人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/15318432/64k.mp3"
+      ]
+    },
+    {
+      "i": 457,
+      "n": "鹤山人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1286/64k.mp3",
+        "http://ls.qingting.fm/live/1286.m3u8"
+      ],
+      "gn": -4.2
+    },
+    {
+      "i": 458,
+      "n": "花都人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qingting.fm/live/1263/64k.mp3",
+        "http://ls.qingting.fm/live/1263.m3u8"
+      ]
+    },
+    {
+      "i": 459,
+      "n": "普宁人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022527/64k.mp3",
+        "http://ls.qingting.fm/live/3976130.m3u8"
+      ]
+    },
+    {
+      "i": 460,
+      "n": "沈阳新闻广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 104.5",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20024/64k.mp3",
+        "http://live.xmcdn.com/live/328/64.m3u8",
+        "http://ls.qingting.fm/live/23891.m3u8"
+      ]
+    },
+    {
+      "i": 462,
+      "n": "太原综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 101.9",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/888/64.m3u8"
+      ]
+    },
+    {
+      "i": 463,
+      "n": "襄阳综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1307/64k.mp3",
+        "http://ls.qingting.fm/live/1307.m3u8"
+      ],
+      "gn": -0.9
+    },
+    {
+      "i": 464,
+      "n": "扬中人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/2645/64.m3u8"
+      ],
+      "gn": -2.5
+    },
+    {
+      "i": 465,
+      "n": "伊犁维语广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022688/64k.mp3"
+      ]
+    },
+    {
+      "i": 466,
+      "n": "英德综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022392/64k.mp3"
+      ]
+    },
+    {
+      "i": 467,
+      "n": "增城人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20211702/64k.mp3"
+      ],
+      "gn": -3.6
+    },
+    {
+      "i": 468,
+      "n": "长春新闻综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM 90.4",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5013/64k.mp3",
+        "http://ls.qingting.fm/live/5013.m3u8"
+      ]
+    },
+    {
+      "i": 469,
+      "n": "REPLAY NEWS - 中文 每5分钟播报一次新闻的电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://replaynewszh.ice.infomaniak.ch/replaynewszh-128.mp3"
+      ],
+      "gn": -7.6
+    },
+    {
+      "i": 470,
+      "n": "长春经济广播U FM88.0",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "财经",
+      "f": "FM88.0",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4850/64k.mp3",
+        "http://ls.qingting.fm/live/4850.m3u8"
+      ]
+    },
+    {
+      "i": 471,
+      "n": "包头交通广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 89.2",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1890/64k.mp3",
+        "http://ls.qingting.fm/live/1890.m3u8"
+      ],
+      "gn": -0.8
+    },
+    {
+      "i": 472,
+      "n": "鄂尔多斯交通文体广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20352/64k.mp3"
+      ]
+    },
+    {
+      "i": 473,
+      "n": "衡水交通评书广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5021940/64k.mp3"
+      ]
+    },
+    {
+      "i": 474,
+      "n": "晋城交通广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1189/64k.mp3",
+        "http://ls.qingting.fm/live/1189.m3u8"
+      ]
+    },
+    {
+      "i": 475,
+      "n": "廊坊交通长书广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM 100.3",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/3948/64k.mp3",
+        "http://ls.qingting.fm/live/3948.m3u8"
+      ]
+    },
+    {
+      "i": 476,
+      "n": "黔东南交通广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022285/64k.mp3"
+      ]
+    },
+    {
+      "i": 478,
+      "n": "Auto FM汽车联播网",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/15318569/64k.mp3"
+      ],
+      "gn": -7.3
+    },
+    {
+      "i": 479,
+      "n": "FM89.8烟台汽车音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "交通",
+      "f": "FM89.8",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/5022382/64k.mp3"
+      ]
+    },
+    {
+      "i": 481,
+      "n": "沧州长书文艺广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5021902/64k.mp3"
+      ]
+    },
+    {
+      "i": 482,
+      "n": "格莱美音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://play-radio-stream3.hndt.com/now/yorSd1X2/chunklist.m3u8"
+      ],
+      "gn": -4.4
+    },
+    {
+      "i": 483,
+      "n": "怀集音乐之声",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 90.0",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4804/64k.mp3",
+        "http://live.xmcdn.com/live/1205/64.m3u8",
+        "http://ls.qingting.fm/live/4804.m3u8"
+      ],
+      "gn": -2.4
+    },
+    {
+      "i": 484,
+      "n": "怀旧音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live.ximalaya.com/radio-first-page-app/live/2629/64.m3u8"
+      ],
+      "gn": -4.7
+    },
+    {
+      "i": 485,
+      "n": "九江年代音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20212210/64k.mp3"
+      ]
+    },
+    {
+      "i": 486,
+      "n": "开封音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/4569/64k.mp3",
+        "http://ls.qingting.fm/live/4569.m3u8"
+      ],
+      "gn": -4.9
+    },
+    {
+      "i": 487,
+      "n": "两广之声音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20500149/64k.mp3"
+      ],
+      "gn": -1.2
+    },
+    {
+      "i": 488,
+      "n": "郫都综合广播亚洲音乐965",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://asiafm.vip:8000/fm965"
+      ],
+      "gn": -8.4
+    },
+    {
+      "i": 489,
+      "n": "沈阳经典音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022520/64k.mp3"
+      ]
+    },
+    {
+      "i": 491,
+      "n": "顺德音乐之声",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 90.0",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20500150/64k.mp3"
+      ],
+      "gn": -2.5
+    },
+    {
+      "i": 492,
+      "n": "太原音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM 102.6",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1185/64k.mp3",
+        "http://ls.qingting.fm/live/1185.m3u8"
+      ]
+    },
+    {
+      "i": 493,
+      "n": "烟台经典音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/20500097/64k.mp3"
+      ],
+      "gn": -4.9
+    },
+    {
+      "i": 494,
+      "n": "烟台音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/2716/64.m3u8"
+      ],
+      "gn": -1.7
+    },
+    {
+      "i": 495,
+      "n": "云梦音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20500187/64k.mp3"
+      ],
+      "gn": -5.4
+    },
+    {
+      "i": 496,
+      "n": "涿州综合广播年代音乐959",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5021381/64k.mp3"
+      ],
+      "gn": -0.8
+    },
+    {
+      "i": 497,
+      "n": "Anison动漫音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://pool.anison.fm:9000/AniSonFM(320)"
+      ],
+      "gn": -4
+    },
+    {
+      "i": 498,
+      "n": "AsiaFM HD音樂臺",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://asiafm.hk:8000/asiahd"
+      ],
+      "gn": -7.3
+    },
+    {
+      "i": 499,
+      "n": "AsiaFM亚洲音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live.xmcdn.com/live/764/64.m3u8",
+        "https://lhttp.qtfm.cn/live/4581/64k.mp3",
+        "http://ls.qingting.fm/live/4581.m3u8"
+      ],
+      "gn": -7.6
+    },
+    {
+      "i": 500,
+      "n": "AsiaFM亚洲音乐台(新)",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live.xmcdn.com/live/764/64.m3u8",
+        "https://lhttp.qingting.fm/live/4581/64k.mp3",
+        "http://ls.qingting.fm/live/4581.m3u8"
+      ],
+      "gn": -6.9
+    },
+    {
+      "i": 503,
+      "n": "Fm891线上音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "FM891",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qingting.fm/live/20500215/64k.mp3"
+      ],
+      "gn": -6.1
+    },
+    {
+      "i": 505,
+      "n": "故事广播-阿基米德故事会",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "AM 112",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20500182/64k.mp3"
+      ]
+    },
+    {
+      "i": 506,
+      "n": "合肥故事广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1961.m3u8",
+        "http://lhttp.qingting.fm/live/1961/64k.mp3"
+      ]
+    },
+    {
+      "i": 507,
+      "n": "廊坊戏曲广播·飞扬105",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20211678/64k.mp3"
+      ]
+    },
+    {
+      "i": 508,
+      "n": "太原老年之声",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "文艺",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20211701/64k.mp3"
+      ],
+      "gn": -3.4
+    },
+    {
+      "i": 509,
+      "n": "90.7mixfm",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/15318146/64k.mp3"
+      ]
+    },
+    {
+      "i": 510,
+      "n": "包头综合广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1889/64k.mp3",
+        "http://ls.qingting.fm/live/1889.m3u8"
+      ],
+      "gn": -2.9
+    },
+    {
+      "i": 511,
+      "n": "大兴区人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5021739/64k.mp3"
+      ]
+    },
+    {
+      "i": 512,
+      "n": "桂林飞扬频率",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/1760.m3u8",
+        "http://lhttp.qingting.fm/live/1760/64k.mp3"
+      ]
+    },
+    {
+      "i": 513,
+      "n": "幻想乡电台Gensokyo Radio",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://stream.gensokyoradio.net/3/"
+      ]
+    },
+    {
+      "i": 514,
+      "n": "健康广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM 106.2",
+      "co": "MP3",
+      "l": [
+        "https://lhttp-hw.qtfm.cn/live/20470/64k.mp3"
+      ]
+    },
+    {
+      "i": 515,
+      "n": "江夏女主播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022716/64k.mp3"
+      ]
+    },
+    {
+      "i": 516,
+      "n": "金堂人民广播电台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/20211686/64k.mp3"
+      ],
+      "gn": -5.4
+    },
+    {
+      "i": 517,
+      "n": "南方生活广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://ls.qingting.fm/live/468.m3u8",
+        "http://lhttp.qtfm.cn/live/468/64k.mp3"
+      ]
+    },
+    {
+      "i": 518,
+      "n": "铜山县人民广播电台FM94.2",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "FM94.2",
+      "co": "MP3",
+      "l": [
+        "http://lhttp.qingting.fm/live/15318160/64k.mp3"
+      ]
+    },
+    {
+      "i": 519,
+      "n": "阿拉善汉语广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://lhttp.qtfm.cn/live/5022521/64k.mp3"
+      ],
+      "gn": -8.8
+    },
+    {
+      "i": 520,
+      "n": "AsiaFM 亚洲经典台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://goldfm.cn:8000/goldfm"
+      ],
+      "gn": -8
+    },
+    {
+      "i": 521,
+      "n": "AsiaFM 亚洲热歌台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "http://hot.asiafm.net:8000/asiafm"
+      ],
+      "gn": -8.5
+    },
+    {
+      "i": 522,
+      "n": "AsiaFM 亚洲粤语台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://live.xmcdn.com/live/764/64.m3u8",
+        "http://yyt.asiafm.net:8000/asiafm"
+      ],
+      "gn": -7.3
+    },
+    {
+      "i": 523,
+      "n": "AsiaFM亚洲天空台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "AAC",
+      "l": [
+        "http://funradio.cn:8000/funradio"
+      ],
+      "gn": -8.1
+    },
+    {
+      "i": 525,
+      "n": "Fred Film Radio - 普通话",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://s10.webradio-hosting.com/proxy/fredradiocn/stream/;"
+      ],
+      "gn": -1.4
+    },
+    {
+      "i": 526,
+      "n": "Fred Film Radio(中文)",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://s10.webradio-hosting.com/proxy/fredradiocn/stream"
+      ],
+      "gn": -1.3
+    },
+    {
+      "i": 527,
+      "n": "Hotse Music Radio",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://live.hznet.tv:1935/live/live918/32K/tzwj_video.m3u8"
+      ]
+    },
+    {
+      "i": 528,
+      "n": "江苏经典流行音乐台",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/2wtSfrS/92/live.m3u8"
+      ],
+      "gn": -2.8
+    },
+    {
+      "i": 529,
+      "n": "江苏文艺广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/pL6NkZo/92/live.m3u8"
+      ],
+      "gn": -3.7
+    },
+    {
+      "i": 530,
+      "n": "江苏新闻广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8"
+      ],
+      "gn": -2.4
+    },
+    {
+      "i": 531,
+      "n": "Phate Radio 飛特電台 - anime, games and pop",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "MP3",
+      "l": [
+        "https://stream.phate.io/phateio.mp3"
+      ],
+      "gn": -4.5
+    },
+    {
+      "i": 532,
+      "n": "山东音乐广播",
+      "g": "其他电台",
+      "r": "中国大陆",
+      "c": "综合",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://lhttp.qtfm.cn/live/1665/64k.mp3",
+        "http://ls.qingting.fm/live/1665.m3u8"
+      ]
+    },
+    {
+      "i": 533,
+      "n": "广州新闻电台",
+      "g": "广州广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM96.2",
+      "co": "HLS",
+      "l": [
+        "https://live.xmcdn.com/live/256/64.m3u8",
+        "https://lhttp.qtfm.cn/live/4848/64k.mp3",
+        "http://ls.qingting.fm/live/4848.m3u8"
+      ]
+    },
+    {
+      "i": 534,
+      "n": "广东新闻广播",
+      "g": "广东广播电视台",
+      "r": "中国大陆",
+      "c": "新闻",
+      "f": "FM91.4",
+      "co": "HLS",
+      "l": [
+        "http://live.xmcdn.com/live/245/64.m3u8"
+      ]
+    },
+    {
+      "i": 535,
+      "n": "清晨音乐台",
+      "g": "网络电台",
+      "r": "中国大陆",
+      "c": "音乐",
+      "f": "",
+      "co": "HLS",
+      "l": [
+        "https://ls.qingting.fm/live/4915.m3u8",
+        "http://lhttp.qingting.fm/live/4915/64k.mp3"
+      ]
+    }
+  ]
+}

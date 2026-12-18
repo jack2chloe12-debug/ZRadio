@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZRadio</string>
+    <string name="notif_channel_name">ZRadio 播放控制</string>
+    <string name="schedule_starting">正在连接定时节目</string>
+</resources>
