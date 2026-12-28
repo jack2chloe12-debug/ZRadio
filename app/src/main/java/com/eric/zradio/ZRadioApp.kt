@@ -5,6 +5,7 @@ import com.eric.zradio.data.StationRepository
 import com.eric.zradio.data.UserPreferences
 import com.eric.zradio.diag.DiagLogger
 import com.eric.zradio.player.RadioEngine
+import com.eric.zradio.replay.ReplayController
 
 class ZRadioApp : Application() {
 
@@ -14,6 +15,8 @@ class ZRadioApp : Application() {
         private set
     lateinit var engine: RadioEngine
         private set
+    lateinit var replayController: ReplayController
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -21,6 +24,7 @@ class ZRadioApp : Application() {
         preferences = UserPreferences(this)
         stationRepository = StationRepository(this)
         engine = RadioEngine(this, preferences)
+        replayController = ReplayController(this)
 
         val prevHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->

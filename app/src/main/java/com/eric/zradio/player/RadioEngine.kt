@@ -1,7 +1,10 @@
 package com.eric.zradio.player
 
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.Uri
@@ -9,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
@@ -17,13 +21,17 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.common.util.Util
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.LoadControl
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioTrackBufferSizeProvider
+import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.LoadEventInfo
 import androidx.media3.exoplayer.source.MediaLoadData
@@ -44,8 +52,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -98,10 +110,24 @@ class RadioEngine(
     private val _snapshot = MutableStateFlow(PlaybackSnapshot())
     val snapshot: StateFlow<PlaybackSnapshot> = _snapshot.asStateFlow()
 
+    // Emits the TARGET stationId of sequential next/prev steps (steering wheel, media keys, transport prev/next).
+    // Uses the synchronously advanced queue target (not the async line-probing _snapshot), so rapid presses
+    // always land on the exact Nth station. Direct station taps via playStation() never emit here.
+    private val _sequentialSkipFlow = MutableSharedFlow<Int>(
+        extraBufferCapacity = 32,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+    val sequentialSkipFlow: SharedFlow<Int> = _sequentialSkipFlow.asSharedFlow()
+
     @Volatile var carModeActive: Boolean = false
         private set
+    @Volatile var largeAudioBufferActive: Boolean = true
+        private set
+
+    var onPlayerReplaced: ((ExoPlayer) -> Unit)? = null
 
     private var exoPlayer: ExoPlayer? = null
+    private var playerBuiltWithLargeAudioBuffer: Boolean = true
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var queue: List<Station> = emptyList()
     private var currentStation: Station? = null
@@ -117,24 +143,72 @@ class RadioEngine(
     private var lastGainPersistMs = 0L
     private var lastHeartbeatMs = 0L
     private var bufferingEnteredAtMs = 0L
+    private var pausedAtElapsedMs = 0L
     private var reconnectAttempt = 0
+
+    private val engineCreatedAtElapsedMs = SystemClock.elapsedRealtime()
+    @Volatile private var wakeGuardUntilElapsedMs = engineCreatedAtElapsedMs + PlaybackBufferPolicy.COLD_START_GUARD_MS
+    private var lastClockElapsedMs = engineCreatedAtElapsedMs
+    private var lastClockUptimeMs = SystemClock.uptimeMillis()
+    private var pendingWakeResetOnResume = false
+    private var pendingSoftFadeIn = false
 
     private var sleepEndAtMs = 0L
     private var raceJob: Job? = null
     private var reconnectJob: Job? = null
     private var tickerJob: Job? = null
     private var noticeClearJob: Job? = null
+    private var fadeInJob: Job? = null
 
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
+    private var screenWakeReceiver: BroadcastReceiver? = null
     @Volatile private var lastNetwork: Network? = null
 
     init {
         registerNetworkCallback()
+        registerScreenWakeReceiver()
+    }
+
+    private fun isInColdOrWakeGuard(nowElapsedMs: Long = SystemClock.elapsedRealtime()): Boolean =
+        nowElapsedMs < wakeGuardUntilElapsedMs
+
+    private inner class AdaptiveLiveLoadControl : DefaultLoadControl(
+        DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE),
+        /* minBufferMs = */ 30_000,
+        /* maxBufferMs = */ 90_000,
+        /* bufferForPlaybackMs = */ 1_800,
+        /* bufferForPlaybackAfterRebufferMs = */ 2_400,
+        /* targetBufferBytes = */ DEFAULT_TARGET_BUFFER_BYTES,
+        /* prioritizeTimeOverSizeThresholds = */ DEFAULT_PRIORITIZE_TIME_OVER_SIZE_THRESHOLDS,
+        /* backBufferDurationMs = */ 20_000,
+        /* retainBackBufferFromKeyframe = */ false
+    ) {
+        override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean {
+            val requiredMs = PlaybackBufferPolicy.requiredStartBufferMs(
+                carMode = carModeActive,
+                largeAudioBuffer = largeAudioBufferActive,
+                coldOrWakeGuard = isInColdOrWakeGuard(),
+                rebuffering = parameters.rebuffering
+            )
+            val requiredUs = PlaybackBufferPolicy.effectiveStartBufferUs(requiredMs, parameters.targetLiveOffsetUs)
+            val speed = parameters.playbackSpeed.takeIf { it > 0f } ?: 1f
+            val playoutBufferedUs = Util.getPlayoutDurationForMediaDuration(parameters.bufferedDurationUs, speed)
+            if (requiredUs > 0L && playoutBufferedUs < requiredUs) return false
+            return super.shouldStartPlayback(parameters)
+        }
     }
 
     fun getOrCreatePlayer(): ExoPlayer {
         exoPlayer?.let { return it }
-        val loadControl = buildLoadControl(carModeActive)
+        val loadControl = AdaptiveLiveLoadControl()
+        val useLargeAudioBuffer = largeAudioBufferActive
+        val profile = PlaybackBufferPolicy.audioTrackProfile(useLargeAudioBuffer)
+        val bufferSizeProvider = DefaultAudioTrackBufferSizeProvider.Builder()
+            .setMinPcmBufferDurationUs(profile.minPcmBufferDurationUs)
+            .setMaxPcmBufferDurationUs(profile.maxPcmBufferDurationUs)
+            .setPcmBufferMultiplicationFactor(profile.pcmBufferMultiplicationFactor)
+            .build()
+
         val renderersFactory = object : DefaultRenderersFactory(appCtx) {
             override fun buildAudioSink(
                 context: Context,
@@ -143,6 +217,7 @@ class RadioEngine(
             ): AudioSink {
                 return DefaultAudioSink.Builder(context)
                     .setAudioProcessors(arrayOf(loudnessProcessor))
+                    .setAudioTrackBufferSizeProvider(bufferSizeProvider)
                     .build()
             }
         }.setEnableDecoderFallback(true)
@@ -162,21 +237,35 @@ class RadioEngine(
         player.addListener(playerListener)
         player.addAnalyticsListener(analyticsListener)
         exoPlayer = player
+        playerBuiltWithLargeAudioBuffer = useLargeAudioBuffer
         ensureMetricsTicker()
-        DiagLogger.log("ENGINE", "ExoPlayer Media3 initialized (carMode=$carModeActive, readTimeout=12s)")
+        DiagLogger.log(
+            "ENGINE",
+            "ExoPlayer Media3 initialized (carMode=$carModeActive, largeAudioBuf=$useLargeAudioBuffer[${profile.minPcmBufferDurationUs / 1000}..${profile.maxPcmBufferDurationUs / 1000}ms], readTimeout=12s)"
+        )
         return player
     }
 
-    private fun buildLoadControl(car: Boolean): DefaultLoadControl {
-        // Strictly cap rebuffer threshold <= 3000ms so 1x progressive live streams NEVER deadlock!
-        val startMs = if (car) 2500 else 1800
-        val rebufferMs = if (car) 3000 else 2400
-        val minBufMs = if (car) 30_000 else 25_000
-        val maxBufMs = 90_000
-        return DefaultLoadControl.Builder()
-            .setBufferDurationsMs(minBufMs, maxBufMs, startMs, rebufferMs)
-            .setBackBuffer(20_000, false)
-            .build()
+    private fun rebuildPlayerForAudioBuffer() {
+        val old = exoPlayer ?: return
+        val wasActive = !userPaused && currentStation != null && _snapshot.value.isActive
+        val resumeStation = currentStation
+        val resumeLineIdx = currentLineIndex
+        fadeInJob?.cancel()
+        old.removeListener(playerListener)
+        old.removeAnalyticsListener(analyticsListener)
+        exoPlayer = null
+
+        val replacement = getOrCreatePlayer()
+        onPlayerReplaced?.invoke(replacement)
+        runCatching {
+            old.stop()
+            old.release()
+        }
+        DiagLogger.log("ENGINE", "rebuilt ExoPlayer for largeAudioBuf=$largeAudioBufferActive (wasActive=$wasActive)")
+        if (wasActive && resumeStation != null) {
+            playStation(resumeStation, forcedLineIndex = resumeLineIdx.takeIf { it in resumeStation.lines.indices })
+        }
     }
 
     fun attachMediaSessionService() {
@@ -195,19 +284,35 @@ class RadioEngine(
 
     fun hasSelectedStation(): Boolean = currentStation != null
 
-    fun applySettings(dynEq: Boolean, offsetDb: Float, carMode: Boolean) {
+    fun applySettings(
+        dynEq: Boolean,
+        offsetDb: Float,
+        carMode: Boolean,
+        largeAudioBuffer: Boolean = largeAudioBufferActive
+    ) {
         loudnessProcessor.enabled = dynEq
         loudnessProcessor.offsetDb = offsetDb
         carModeActive = carMode
+        largeAudioBufferActive = largeAudioBuffer
+        if (exoPlayer != null && playerBuiltWithLargeAudioBuffer != largeAudioBuffer) {
+            rebuildPlayerForAudioBuffer()
+        }
     }
 
     fun playStation(station: Station, forcedLineIndex: Int? = null) {
         if (station.lines.isEmpty()) return
+        // 选直播电台 = 退出回放：先停回放并把同一个 MediaSession 还给直播 Player。
+        (appCtx as? com.eric.zradio.ZRadioApp)?.replayController?.let { if (it.state.value.isEngaged) it.stop() }
+        RadioPlaybackService.requestLivePlayer(appCtx)
+        checkAndHandleSleepWake("play")
         attachMediaSessionService()
         userPaused = false
+        pausedAtElapsedMs = 0L
+        pendingWakeResetOnResume = false
         reconnectAttempt = 0
         reconnectJob?.cancel()
         raceJob?.cancel()
+        fadeInJob?.cancel()
 
         val stationChanged = currentStation?.id != station.id
         if (stationChanged) {
@@ -259,8 +364,11 @@ class RadioEngine(
 
     fun pause() {
         userPaused = true
+        pausedAtElapsedMs = SystemClock.elapsedRealtime()
         raceJob?.cancel()
         reconnectJob?.cancel()
+        fadeInJob?.cancel()
+        pendingSoftFadeIn = false
         pauseListenClock()
         exoPlayer?.apply {
             volume = 1f
@@ -272,27 +380,50 @@ class RadioEngine(
 
     fun resume() {
         val st = currentStation ?: return
+        val sleepDelta = checkAndHandleSleepWake("resume")
+        val nowElapsed = SystemClock.elapsedRealtime()
+        val resetReason = PlaybackBufferPolicy.evaluateResumeReset(
+            pausedElapsedMs = pausedAtElapsedMs,
+            nowElapsedMs = nowElapsed,
+            deepSleepDeltaMs = sleepDelta,
+            pendingWakeReset = pendingWakeResetOnResume
+        )
         attachMediaSessionService()
         userPaused = false
+        pausedAtElapsedMs = 0L
+        pendingWakeResetOnResume = false
         reconnectAttempt = 0
         reconnectJob?.cancel()
+        fadeInJob?.cancel()
         val p = getOrCreatePlayer()
-        p.volume = 1f
         val state = p.playbackState
-        if (state == Player.STATE_IDLE || state == Player.STATE_ENDED || currentLine == null) {
+        val needCleanReset = state == Player.STATE_IDLE || state == Player.STATE_ENDED ||
+            currentLine == null || resetReason != PlaybackBufferPolicy.ResumeResetReason.NONE
+        if (needCleanReset) {
+            if (resetReason != PlaybackBufferPolicy.ResumeResetReason.NONE) {
+                DiagLogger.log("CTRL", "resume reset ($resetReason, sleep=${sleepDelta}ms) -> clean live reconnect")
+                p.stop()
+                p.clearMediaItems()
+                lineRacer.clearCache()
+                scope.launch(Dispatchers.IO) {
+                    runCatching { okHttpClient.connectionPool.evictAll() }
+                }
+            }
             playStation(st, forcedLineIndex = currentLineIndex.takeIf { it in st.lines.indices })
         } else {
-            bufferingEnteredAtMs = SystemClock.elapsedRealtime()
+            pendingSoftFadeIn = true
+            if (!isSleepFadingNow()) p.volume = SOFT_FADE_START_VOL
+            bufferingEnteredAtMs = nowElapsed
             transferStats.reset()
             p.playWhenReady = true
             p.play()
             if (p.isPlaying) {
-                dispatch(PlaybackEvent.PlayerReadyPlaying(p.totalBufferedDuration.coerceAtLeast(0L)))
+                onEnteredPlaying(p.totalBufferedDuration.coerceAtLeast(0L))
             } else {
                 dispatch(PlaybackEvent.PlayerBuffering(p.totalBufferedDuration.coerceAtLeast(0L)))
             }
         }
-        DiagLogger.log("CTRL", "resume station=${st.name}")
+        DiagLogger.log("CTRL", "resume station=${st.name} reset=$resetReason")
     }
 
     fun nextStation() {
@@ -301,6 +432,7 @@ class RadioEngine(
         val idx = if (cur == null) -1 else queue.indexOfFirst { it.id == cur.id }
         val next = queue[(idx + 1).mod(queue.size)]
         playStation(next)
+        _sequentialSkipFlow.tryEmit(next.id)
     }
 
     fun prevStation() {
@@ -309,6 +441,7 @@ class RadioEngine(
         val idx = if (cur == null) 0 else queue.indexOfFirst { it.id == cur.id }.coerceAtLeast(0)
         val prev = queue[(idx - 1).mod(queue.size)]
         playStation(prev)
+        _sequentialSkipFlow.tryEmit(prev.id)
     }
 
     fun setSleepTimerMinutes(minutes: Int) {
@@ -320,8 +453,11 @@ class RadioEngine(
 
     fun stopAll() {
         userPaused = true
+        pausedAtElapsedMs = SystemClock.elapsedRealtime()
         raceJob?.cancel()
         reconnectJob?.cancel()
+        fadeInJob?.cancel()
+        pendingSoftFadeIn = false
         pauseListenClock()
         exoPlayer?.stop()
         dispatch(PlaybackEvent.Stopped)
@@ -335,16 +471,20 @@ class RadioEngine(
         linePlayedCleanly = false
         bufferingEnteredAtMs = SystemClock.elapsedRealtime()
         transferStats.reset()
+        fadeInJob?.cancel()
+        pendingSoftFadeIn = true
 
         dispatch(PlaybackEvent.StartBuffering(station, lineIdx, line, latencyMs))
         DiagLogger.log(
             "PLAY",
             "station=${station.name}(id=${station.id}) L${lineIdx + 1}/${station.lines.size} " +
-                "[${line.protocol.badge}/${line.clusterId}] lat=${latencyMs ?: -1}ms"
+                "[${line.protocol.badge}/${line.clusterId}] lat=${latencyMs ?: -1}ms guard=${isInColdOrWakeGuard()}"
         )
 
         val player = getOrCreatePlayer()
-        player.volume = 1f
+        if (!isSleepFadingNow()) {
+            player.volume = SOFT_FADE_START_VOL
+        }
         val mediaSource = buildMediaSource(station, line)
         player.setMediaSource(mediaSource)
         player.prepare()
@@ -374,7 +514,8 @@ class RadioEngine(
             .setMediaMetadata(metadata)
 
         if (isHls) {
-            // Native Media3 live playback speed control: smoothly preserves cushion without forced seekBack!
+            // Native Media3 live playback speed control: keep targetOffsetMs UNSET so HLS preserves
+            // the playlist's natural 3x targetDuration (18~30s) live cushion!
             itemBuilder.setLiveConfiguration(
                 MediaItem.LiveConfiguration.Builder()
                     .setMinPlaybackSpeed(0.97f)
@@ -501,9 +642,32 @@ class RadioEngine(
         }
         linePlayedCleanly = true
         reconnectAttempt = 0
+        if (pendingSoftFadeIn) {
+            pendingSoftFadeIn = false
+            startSoftFadeIn()
+        }
         resumeListenClock()
         dispatch(PlaybackEvent.PlayerReadyPlaying(bufMs))
         DiagLogger.log("PLAYING", "L${currentLineIndex + 1} buf=${bufMs}ms")
+    }
+
+    private fun isSleepFadingNow(): Boolean =
+        sleepEndAtMs > 0L && (sleepEndAtMs - System.currentTimeMillis()) <= 5_000L
+
+    private fun startSoftFadeIn() {
+        fadeInJob?.cancel()
+        val p = exoPlayer ?: return
+        if (isSleepFadingNow()) return
+        fadeInJob = scope.launch {
+            val steps = 7
+            val stepMs = 40L
+            for (i in 1..steps) {
+                if (userPaused || isSleepFadingNow() || exoPlayer !== p) return@launch
+                val frac = i.toFloat() / steps.toFloat()
+                p.volume = SOFT_FADE_START_VOL + (1f - SOFT_FADE_START_VOL) * frac
+                if (i < steps) delay(stepMs)
+            }
+        }
     }
 
     private fun handleStreamFailure(reason: String, immediateTrip: Boolean) {
@@ -565,15 +729,35 @@ class RadioEngine(
         if (tickerJob?.isActive == true) return
         tickerJob = scope.launch {
             while (isActive) {
-                delay(500L)
+                val idle = userPaused && sleepEndAtMs == 0L && !_snapshot.value.isActive
+                delay(if (idle) 1500L else 500L)
                 val p = exoPlayer
                 val nowElapsed = SystemClock.elapsedRealtime()
+                val sleepDelta = checkAndHandleSleepWake("ticker")
+                val sinceByteNow = System.currentTimeMillis() - transferStats.lastByteAtMs.get()
+                if (p != null && currentStation != null && PlaybackBufferPolicy.shouldReconnectActiveOnWake(
+                        deepSleepDeltaMs = sleepDelta,
+                        playWhenReady = p.playWhenReady,
+                        isPlaying = p.isPlaying,
+                        userPaused = userPaused,
+                        msSinceLastByte = sinceByteNow
+                    )
+                ) {
+                    DiagLogger.log("WAKE", "stalled active playback after STR (${sleepDelta}ms, silence=${sinceByteNow}ms) -> clean reconnect")
+                    p.stop()
+                    p.clearMediaItems()
+                    playStation(currentStation!!, forcedLineIndex = currentLineIndex.takeIf { it in currentStation!!.lines.indices })
+                    continue
+                }
                 val bufMs = p?.totalBufferedDuration?.coerceAtLeast(0L) ?: 0L
 
-                // Mark cluster healthy after 12s of sustained clean playback
+                // Mark cluster healthy after 12s of sustained clean playback, and release cold/wake guard once stable
                 if (linePlayedCleanly && playingStartedAtMs > 0L && nowElapsed - playingStartedAtMs >= 12_000L) {
                     currentLine?.let { circuitBreaker.recordSuccess(it.clusterId) }
                     playingStartedAtMs = 0L
+                    if (nowElapsed >= wakeGuardUntilElapsedMs) {
+                        wakeGuardUntilElapsedMs = 0L
+                    }
                 }
 
                 // Persist learned loudness gain every 15s during active play
@@ -627,6 +811,7 @@ class RadioEngine(
                     } else {
                         sleepRemSec = (leftMs + 999L) / 1000L
                         if (leftMs <= 5000L && p != null) {
+                            fadeInJob?.cancel()
                             p.volume = (leftMs / 5000f).coerceIn(0.05f, 1f)
                         }
                     }
@@ -702,7 +887,73 @@ class RadioEngine(
     private fun currentListenedMs(): Long =
         listenedAccumMs + if (listenAnchorMs > 0L) SystemClock.elapsedRealtime() - listenAnchorMs else 0L
 
+    private fun checkAndHandleSleepWake(trigger: String): Long {
+        val nowElapsed = SystemClock.elapsedRealtime()
+        val nowUptime = SystemClock.uptimeMillis()
+        val delta = PlaybackBufferPolicy.deepSleepDeltaMs(
+            prevElapsedMs = lastClockElapsedMs,
+            prevUptimeMs = lastClockUptimeMs,
+            nowElapsedMs = nowElapsed,
+            nowUptimeMs = nowUptime
+        )
+        lastClockElapsedMs = nowElapsed
+        lastClockUptimeMs = nowUptime
+        if (delta >= PlaybackBufferPolicy.STR_DEEP_SLEEP_THRESHOLD_MS) {
+            wakeGuardUntilElapsedMs = maxOf(wakeGuardUntilElapsedMs, nowElapsed + PlaybackBufferPolicy.WAKE_GUARD_MS)
+            val activelyPlaying = exoPlayer?.isPlaying == true
+            if (!activelyPlaying) {
+                pendingWakeResetOnResume = true
+                lineRacer.clearCache()
+                scope.launch(Dispatchers.IO) {
+                    runCatching { okHttpClient.connectionPool.evictAll() }
+                }
+            }
+            DiagLogger.log("WAKE", "STR sleep detected (${delta}ms) via $trigger (playing=$activelyPlaying)")
+        }
+        return delta
+    }
+
+    private fun registerScreenWakeReceiver() {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent?.action != Intent.ACTION_SCREEN_ON) return
+                mainHandler.post {
+                    val delta = checkAndHandleSleepWake("screen_on")
+                    val st = currentStation
+                    val p = exoPlayer
+                    val sinceByte = System.currentTimeMillis() - transferStats.lastByteAtMs.get()
+                    if (p != null && st != null && PlaybackBufferPolicy.shouldReconnectActiveOnWake(
+                            deepSleepDeltaMs = delta,
+                            playWhenReady = p.playWhenReady,
+                            isPlaying = p.isPlaying,
+                            userPaused = userPaused,
+                            msSinceLastByte = sinceByte
+                        )
+                    ) {
+                        DiagLogger.log("WAKE", "screen_on after STR (${delta}ms, silence=${sinceByte}ms) -> clean reconnect")
+                        p.stop()
+                        p.clearMediaItems()
+                        playStation(st, forcedLineIndex = currentLineIndex.takeIf { it in st.lines.indices })
+                    }
+                }
+            }
+        }
+        runCatching {
+            ContextCompat.registerReceiver(
+                appCtx,
+                receiver,
+                IntentFilter(Intent.ACTION_SCREEN_ON),
+                ContextCompat.RECEIVER_NOT_EXPORTED
+            )
+            screenWakeReceiver = receiver
+        }
+    }
+
     private fun dispatch(event: PlaybackEvent) {
         _snapshot.update { PlaybackStateReducer.reduce(it, event) }
+    }
+
+    companion object {
+        private const val SOFT_FADE_START_VOL = 0.12f
     }
 }

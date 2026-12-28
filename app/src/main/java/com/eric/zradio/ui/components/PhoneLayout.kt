@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Pause
@@ -94,6 +95,8 @@ import com.eric.zradio.model.PlaybackSnapshot
 import com.eric.zradio.model.PlaybackStatus
 import com.eric.zradio.model.Station
 import com.eric.zradio.model.StationTab
+import com.eric.zradio.replay.ReplayPlaybackState
+import com.eric.zradio.replay.ReplayPlaybackStatus
 import com.eric.zradio.ui.RadioUiState
 import com.eric.zradio.ui.RadioViewModel
 import com.eric.zradio.ui.theme.LocalRadioPalette
@@ -125,6 +128,9 @@ fun PhoneLayout(
     onOpenLines: () -> Unit,
     onOpenSleep: () -> Unit,
     onOpenSchedule: () -> Unit,
+    onOpenReplay: () -> Unit,
+    replayStationIds: Set<Int>,
+    onOpenStationReplay: (Station) -> Unit,
     onOpenNextProgram: () -> Unit,
     onScheduleStation: (Station) -> Unit,
     onOpenSettings: () -> Unit,
@@ -136,6 +142,12 @@ fun PhoneLayout(
     val playback = state.playback
     val haptic = LocalHapticFeedback.current
     val listState = rememberLazyListState()
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val releaseSearchFocus = {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+    }
 
     val isFavoritesTab = state.selectedTab == StationTab.FAVORITES
     val canDragReorder = isFavoritesTab && state.searchQuery.isEmpty() && state.visibleStations.size > 1
@@ -157,47 +169,31 @@ fun PhoneLayout(
             .background(Brush.verticalGradient(listOf(palette.bg, palette.surface)))
             .windowInsetsPadding(WindowInsets.statusBars)
     ) {
-        // 1. Compact single-row Top Bar (no duplicate status pill!)
+        // 1. Clean single-row Top Bar (BrandTunerMark + 心遇电台 + 4 spacious frameless icons)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(palette.amberSoft)
-                    .border(1.dp, palette.amber.copy(alpha = 0.45f), RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Rounded.Radio, null, tint = palette.amber, modifier = Modifier.size(18.dp))
-            }
-            Spacer(Modifier.width(10.dp))
+            BrandTunerMark(size = 28.dp)
+            Spacer(Modifier.width(9.dp))
             Text(
-                text = "ZRadio",
+                text = "心遇电台",
                 color = palette.textPrimary,
-                fontSize = 18.sp,
+                fontSize = 17.5.sp,
                 fontWeight = FontWeight.Bold
             )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "${state.allStations.size} 台",
-                color = palette.textSecondary,
-                fontSize = 11.5.sp,
-                fontFamily = FontFamily.Monospace
-            )
             Spacer(Modifier.weight(1f))
-            SmallActionIcon(Icons.Rounded.DirectionsCar, "驾驶模式", onToggleCarMode)
+            SmallActionIcon(Icons.Rounded.DirectionsCar, "车机模式", onToggleCarMode)
             SmallActionIcon(
                 if (palette.isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                "切换主题",
+                "昼夜切换",
                 onCycleTheme
             )
-            SmallActionIcon(Icons.Rounded.Add, "添加自定义台", onOpenAddCustom)
             SmallActionIcon(Icons.Rounded.Schedule, "节目单", onOpenSchedule, active = state.prefs.scheduleAutoEnabled)
-            SmallActionIcon(Icons.Rounded.Settings, "设置与诊断", onOpenSettings)
+            SmallActionIcon(Icons.Rounded.History, "节目回放", onOpenReplay)
+            SmallActionIcon(Icons.Rounded.Settings, "设置与配色", onOpenSettings)
         }
 
         // Failover live notice banner
@@ -267,40 +263,38 @@ fun PhoneLayout(
             }
         }
 
-        // 3. Primary Tabs (★ 收藏, 最近, 全部, 大陆, 港澳, 台湾, 海外, 自定义)
+        // 3. Frameless Primary Tabs with System A accent indicator bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             StationTab.entries.forEach { tab ->
                 val active = state.selectedTab == tab
-                val count = state.tabCounts[tab] ?: 0
-                val label = when (tab) {
-                    StationTab.FAVORITES -> "★ ${tab.label} $count"
-                    else -> "${tab.label} $count"
-                }
-                Box(
+                Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(if (active) palette.amberSoft else palette.surfaceElevated)
-                        .border(
-                            1.dp,
-                            if (active) palette.amber.copy(alpha = 0.65f) else palette.border,
-                            RoundedCornerShape(50)
-                        )
                         .clickable { onSelectTab(tab) }
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .padding(vertical = 3.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = label,
-                        color = if (active) palette.amber else palette.textSecondary,
-                        fontSize = 12.5.sp,
+                        text = tab.label,
+                        color = if (active) palette.textPrimary else palette.textSecondary,
+                        fontSize = 14.sp,
                         fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         softWrap = false
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(16.dp)
+                            .height(2.5.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(if (active) palette.accent else Color.Transparent)
                     )
                 }
             }
@@ -341,7 +335,29 @@ fun PhoneLayout(
                     softWrap = false
                 )
             }
-        } else if (state.selectedTab != StationTab.RECENT && state.selectedTab != StationTab.CUSTOM) {
+        } else if (state.selectedTab == StationTab.CUSTOM) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ToolbarChip(
+                    icon = Icons.Rounded.Add,
+                    label = "添加自定义电台",
+                    active = true,
+                    activeColor = palette.accent,
+                    onClick = onOpenAddCustom
+                )
+                Spacer(Modifier.weight(1f))
+                Text(
+                    text = "支持 M3U8 / MP3 / AAC",
+                    color = palette.textDim,
+                    fontSize = 11.sp
+                )
+            }
+        } else if (state.selectedTab != StationTab.RECENT) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -354,10 +370,10 @@ fun PhoneLayout(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (active) palette.emeraldSoft else Color.Transparent)
+                            .background(if (active) palette.accentSoft else palette.chipBg)
                             .border(
                                 1.dp,
-                                if (active) palette.emerald.copy(alpha = 0.55f) else palette.border.copy(alpha = 0.6f),
+                                if (active) Color.Transparent else palette.border,
                                 RoundedCornerShape(10.dp)
                             )
                             .clickable { onSelectCategory(cat) }
@@ -365,9 +381,9 @@ fun PhoneLayout(
                     ) {
                         Text(
                             text = cat,
-                            color = if (active) palette.emerald else palette.textSecondary,
+                            color = if (active) palette.accent else palette.textSecondary,
                             fontSize = 11.5.sp,
-                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                             maxLines = 1,
                             softWrap = false
                         )
@@ -378,6 +394,19 @@ fun PhoneLayout(
 
         // 5. Station List — strictly bounded ABOVE BottomPlayerDock via Modifier.weight(1f)
         val displayedList = if (canDragReorder) workingList else state.visibleStations
+        val displayedIds = remember(displayedList) { displayedList.map { it.id } }
+        StationSequentialSkipFollowEffect(
+            listState = listState,
+            displayedIds = displayedIds,
+            playingId = playback.station?.id,
+            selectedTab = state.selectedTab,
+            cycleFavoritesOnly = state.prefs.cycleFavoritesOnly,
+            favoriteIds = state.prefs.favorites,
+            isReorderMode = shouldSuppressStationFollow(state.reorderFavoritesMode, draggingId),
+            searchQuery = state.searchQuery,
+            onSelectTab = onSelectTab,
+            onClearSearch = { onSearchChange("") }
+        )
         if (displayedList.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -393,7 +422,7 @@ fun PhoneLayout(
                             state.searchQuery.isNotEmpty() -> "未找到「${state.searchQuery}」"
                             state.selectedTab == StationTab.FAVORITES -> "还没有收藏电台，点星标即可置顶"
                             state.selectedTab == StationTab.RECENT -> "最近收听过的电台会出现在这里"
-                            state.selectedTab == StationTab.CUSTOM -> "点右上角 ＋ 添加自定义直播流"
+                            state.selectedTab == StationTab.CUSTOM -> "点上方「添加自定义电台」输入直播流"
                             else -> "当前分类暂无电台"
                         },
                         color = palette.textSecondary,
@@ -481,9 +510,11 @@ fun PhoneLayout(
                         canMoveDown = index < displayedList.lastIndex,
                         isDragging = isDragging,
                         dragTranslationY = if (isDragging) dragOffsetY else 0f,
-                        onClick = { onPlayStation(station) },
+                        onClick = { releaseSearchFocus(); onPlayStation(station) },
                         onToggleFav = { onToggleFavorite(station) },
                         onSchedule = { onScheduleStation(station) },
+                        hasReplay = station.id in replayStationIds,
+                        onOpenReplay = { releaseSearchFocus(); onOpenStationReplay(station) },
                         onPinTop = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onPinFavoriteToTop(station.id)
@@ -513,7 +544,7 @@ fun PhoneLayout(
         }
 
         // 6. Clean physical separation + Bottom Player Dock (ZERO list overlap!)
-        HorizontalDivider(thickness = 1.dp, color = palette.border.copy(alpha = 0.85f))
+        HorizontalDivider(thickness = 1.dp, color = palette.border)
         BottomPlayerDock(
             state = state,
             onExpand = onOpenNowPlaying,
@@ -598,13 +629,15 @@ private fun StationRowCard(
     onClick: () -> Unit,
     onToggleFav: () -> Unit,
     onSchedule: () -> Unit,
+    hasReplay: Boolean,
+    onOpenReplay: () -> Unit,
     onPinTop: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
 
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .zIndex(if (isDragging) 2f else 0f)
@@ -612,23 +645,42 @@ private fun StationRowCard(
                 translationY = dragTranslationY
                 scaleX = if (isDragging) 1.02f else 1f
                 scaleY = if (isDragging) 1.02f else 1f
-                shadowElevation = if (isDragging) 18f else 0f
+                shadowElevation = if (isDragging) 14f else 0f
             }
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (isCurrent || isDragging) palette.cardActive else palette.card)
-            .border(
-                width = if (isCurrent || isDragging) 1.5.dp else 1.dp,
-                color = when {
-                    isDragging -> palette.amber
-                    isCurrent -> palette.amber.copy(alpha = 0.7f)
-                    else -> palette.border.copy(alpha = 0.65f)
-                },
-                shape = RoundedCornerShape(16.dp)
+            .then(
+                if (isCurrent || isDragging) {
+                    Modifier.microSurface(
+                        topColor = palette.cardActive,
+                        bottomColor = palette.cardActiveBottom,
+                        borderColor = if (isDragging) palette.accent else palette.border,
+                        topHighlight = palette.rimTop,
+                        cornerRadius = 15.dp
+                    )
+                } else {
+                    Modifier
+                        .clip(RoundedCornerShape(15.dp))
+                        .background(Brush.verticalGradient(listOf(palette.card, palette.cardBottom)))
+                        .border(0.75.dp, palette.border, RoundedCornerShape(15.dp))
+                }
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
     ) {
+        if (isCurrent) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .width(3.dp)
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
+                    .background(palette.accent)
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
         if (reorderMode) {
             Icon(
                 imageVector = Icons.Rounded.DragHandle,
@@ -669,13 +721,7 @@ private fun StationRowCard(
                 )
                 // Minimal "currently on air" marker: one 4dp breathing dot right of the name.
                 // Nothing else (protocol / line count / agency) is ever shown on non-current rows.
-                if (isCurrent) {
-                    Spacer(Modifier.width(6.dp))
-                    BreathingDot(
-                        color = if (isPlaying) palette.amber else palette.textSecondary,
-                        size = 4.dp
-                    )
-                }
+
             }
         }
 
@@ -686,6 +732,16 @@ private fun StationRowCard(
                 ReorderIconButton(Icons.Rounded.ArrowDownward, "下移", enabled = canMoveDown, onClick = onMoveDown)
             }
         } else {
+            if (hasReplay) {
+                IconButton(onClick = onOpenReplay, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        imageVector = Icons.Rounded.History,
+                        contentDescription = "听回放",
+                        tint = palette.accent,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
             IconButton(onClick = onToggleFav, modifier = Modifier.size(38.dp)) {
                 Icon(
                     imageVector = if (isFavorite) Icons.Rounded.Star else Icons.Rounded.StarOutline,
@@ -694,13 +750,14 @@ private fun StationRowCard(
                     modifier = Modifier.size(22.dp)
                 )
             }
-            StationMoreButton(onSchedule)
+            StationMoreButton(onSchedule, showReplay = hasReplay, onReplay = onOpenReplay)
+        }
         }
     }
 }
 
 @Composable
-private fun StationMoreButton(onSchedule: () -> Unit) {
+private fun StationMoreButton(onSchedule: () -> Unit, showReplay: Boolean, onReplay: () -> Unit) {
     val palette = LocalRadioPalette.current
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -708,6 +765,16 @@ private fun StationMoreButton(onSchedule: () -> Unit) {
             Icon(Icons.Rounded.MoreVert, "电台更多", tint = palette.textSecondary, modifier = Modifier.size(20.dp))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            if (showReplay) {
+                DropdownMenuItem(
+                    text = { Text("听回放") },
+                    leadingIcon = { Icon(Icons.Rounded.History, null) },
+                    onClick = {
+                        expanded = false
+                        onReplay()
+                    }
+                )
+            }
             DropdownMenuItem(
                 text = { Text("加入节目单") },
                 leadingIcon = { Icon(Icons.Rounded.Schedule, null) },
@@ -750,7 +817,7 @@ private fun ScheduleReminderRow(text: String, onOpen: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(palette.emeraldSoft)
+            .background(palette.accentSoft)
             .clickable(onClick = onOpen)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -782,6 +849,11 @@ private fun BottomPlayerDock(
     val pb = state.playback
     val st = pb.station
     val isPlaying = pb.status is PlaybackStatus.Playing
+    val replay = state.replayPlayback
+    if (replay.isEngaged) {
+        ReplayBottomDock(replay, onExpand, onTogglePlayPause)
+        return
+    }
 
     var accumSwipeX by remember { mutableFloatStateOf(0f) }
 
@@ -890,19 +962,16 @@ private fun BottomPlayerDock(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     ProtocolLatencyPill(
                         snapshot = pb,
-                        onClick = onOpenLines,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    Spacer(Modifier.weight(0.01f))
-                    MiniChip(
-                        icon = Icons.Rounded.SwapHoriz,
-                        label = "线路",
-                        active = false,
                         onClick = onOpenLines
+                    )
+                    MiniTunerScale(
+                        isPlaying = isPlaying,
+                        audioLevel = pb.audioLevel,
+                        modifier = Modifier.weight(1f)
                     )
                     val sleepMin = if (pb.sleepRemainingSec > 0) ((pb.sleepRemainingSec + 59) / 60).toInt() else 0
                     MiniChip(
@@ -984,14 +1053,15 @@ private fun TransportControlGroup(
             modifier = Modifier
                 .size(hit)
                 .clip(CircleShape)
-                .background(palette.amber)
+                .background(Brush.verticalGradient(listOf(palette.btnTop, palette.btnBottom)))
+                .border(1.dp, palette.rimTop, CircleShape)
                 .clickable(onClick = onTogglePlayPause),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = if (isActive) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                 contentDescription = if (isActive) "暂停" else "播放",
-                tint = Color(0xFF1A1100),
+                tint = palette.onAccent,
                 modifier = Modifier.size(28.dp)
             )
         }
@@ -1037,4 +1107,81 @@ private fun dockInfoCandidates(state: RadioUiState, st: Station?, pb: PlaybackSn
         }
         add(duration)
     }
+}
+
+/** 主界面的底部小播放条：回放模式下明确写「回放」、节目名、昨天/今天+时段，并与既有 dock 同尺寸。 */
+@Composable
+private fun ReplayBottomDock(
+    playback: ReplayPlaybackState,
+    onExpand: () -> Unit,
+    onTogglePlayPause: () -> Unit
+) {
+    val palette = LocalRadioPalette.current
+    val duration = playback.durationMs
+    val fraction = if (duration > 0L) (playback.positionMs.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
+    val active = playback.status == ReplayPlaybackStatus.PLAYING || playback.status == ReplayPlaybackStatus.BUFFERING
+    val statusPrefix = when (playback.status) {
+        ReplayPlaybackStatus.PLAYING -> "正在回放"
+        ReplayPlaybackStatus.BUFFERING -> "回放缓冲中"
+        ReplayPlaybackStatus.PAUSED -> "回放已暂停"
+        ReplayPlaybackStatus.ENDED -> "回放已结束"
+        ReplayPlaybackStatus.ERROR -> "回放失败"
+        ReplayPlaybackStatus.IDLE -> ""
+    }
+    val meta = listOf(playback.stationName, playback.dayLabel, playback.timeLabel).filter { it.isNotBlank() }.joinToString(" · ")
+    Surface(modifier = Modifier.fillMaxWidth().clickable(onClick = onExpand), color = palette.surfaceElevated) {
+        Column(
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MiniDockLayout.HORIZONTAL_PADDING_DP.dp, vertical = 8.dp)
+        ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = onTogglePlayPause,
+                    modifier = Modifier.size(48.dp).clip(CircleShape).background(palette.accent)
+                ) {
+                    Icon(
+                        imageVector = if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (active) "暂停回放" else "播放回放",
+                        tint = palette.onAccent,
+                        modifier = Modifier.size(27.dp)
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier.clip(RoundedCornerShape(7.dp)).background(palette.accentSoft).padding(horizontal = 7.dp, vertical = 2.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Icon(Icons.Rounded.History, null, tint = palette.accent, modifier = Modifier.size(12.dp))
+                                Text("回放", color = palette.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Text(playback.title, color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text("$statusPrefix · $meta", color = if (playback.status == ReplayPlaybackStatus.ERROR) palette.coral else palette.textSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            Spacer(Modifier.height(5.dp))
+            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(palette.border)) {
+                Box(Modifier.fillMaxWidth(fraction).height(3.dp).background(palette.accent))
+            }
+            Spacer(Modifier.height(3.dp))
+            Row(Modifier.fillMaxWidth()) {
+                Text(formatClockSec(playback.positionMs), color = palette.textSecondary, fontSize = 10.sp)
+                Spacer(Modifier.weight(1f))
+                Text(formatClockSec(playback.durationMs), color = palette.textSecondary, fontSize = 10.sp)
+            }
+        }
+    }
+}
+
+private fun formatClockSec(ms: Long): String {
+    val total = ms.coerceAtLeast(0L) / 1000L
+    val h = total / 3600L
+    val m = (total % 3600L) / 60L
+    val s = total % 60L
+    return if (h > 0L) String.format(java.util.Locale.ROOT, "%d:%02d:%02d", h, m, s) else String.format(java.util.Locale.ROOT, "%d:%02d", m, s)
 }

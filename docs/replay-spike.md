@@ -1,0 +1,151 @@
+# 第三方电台回放 · 实验分支记录
+
+> 分支：`spike/replay-radio`（从 `main` 的 `1e25e3d` 新建；工作区原有 2.2.6 未提交改动全部保留）。
+> 目的：验证能否拿到类似喜马拉雅 / 蜻蜓 FM 的电台目录、节目单与已播节目回放，并在 ZRadio 里做一条可用的最小闭环。
+> 结论先行：**两家的回放都能拿到，且都能直接流式播放。** 喜马拉雅在本次抽样中更稳；蜻蜓 FM 的地址需要按网页播放器规则签名，且有单台 403。
+
+## 1. 实测结论（2026-12-28 00:05–00:14 CST，本机网络）
+
+| 平台 | 目录 | 节目单 | 回放地址 | 抽样结果 |
+|---|---|---|---|---|
+| 喜马拉雅 | 手机网页接口，公开、免登录，`total=300`，可分页 | `getPlayPageInfo` 返回昨天 / 今天 / 明天，每个节目带 `radioPlayUrlDTO` | 直接给出历史 HLS 点播列表（`.m3u8`，`VOD` + `ENDLIST`） | 抽首屏 30 台：30/30 详情成功、30/30 昨天有回放地址、30/30 首个历史 m3u8 返回 200 且为完整 VOD |
+| 蜻蜓 FM | 手机网页接口，公开、免登录，首屏 20 台（另有地区/分类筛选项） | `api/mobile/radio/channels/{id}` 返回 `playBill.yesterday/today/tomorrow` | 网页播放器用 `msite_id` + 内置常量做 HMAC-MD5 后拼出渐进式 M4A 地址 | 抽目录 20 台：20/20 节目单成功、20/20 昨天有节目、19/20 首个回放 Range 请求返回 206 且文件头为 M4A `ftyp`；1 台返回 403 |
+
+两家的接口都是**移动网页自己在用的非官方接口**，不是开放平台正式 API，没有稳定性承诺；没有调用需要登录的 App 私有接口，没有绕过付费或 DRM，只读取免登录可见的免费电台回放。
+
+## 2. 接口与媒体证据
+
+### 2.1 喜马拉雅
+
+- 目录：`GET https://m.ximalaya.com/radio-first-page-app/search?locationId=0&locationTypeId=0&pageNum=1&pageSize=30&categoryId=0`
+  - `ret=0`，`data.total=300`，本次返回 30 台，含 `id/name/categoryName/coverLarge/playUrl` 等字段。
+- 节目单：`GET https://m.ximalaya.com/radio-first-page-app/radio/getPlayPageInfo?radioId=1789`
+  - 返回 `radio`、`currentProgram`、`yesterdayPrograms`、`todayPrograms`、`tomorrowPrograms`。
+  - 每个节目含 `name/startTime/endTime/programScheduledId`，历史地址在 `radioPlayUrlDTO.aac64`（或 `aac24`）：
+    `http://live.ximalaya.com/radio-first-page-app/history/{streamId}/64.m3u8?start={epochMs}&end={epochMs}`，实测改为 `https://` 可直接取。
+  - `streamId` 不一定等于 `radioId`（如北京新闻广播 `radioId=1789`，流为 `1994`），App 直接使用接口返回的 URL，不自行拼接。
+- 播放验证：北京新闻广播 2026-12-27 00:00–01:00
+  - `https://live.ximalaya.com/radio-first-page-app/history/1994/64.m3u8?start=1798300800000&end=1798304400000` → HTTP 200，`application/vnd.apple.mpegurl`。
+  - `#EXTM3U / #EXT-X-VERSION:3 / #EXT-X-PLAYLIST-TYPE:VOD / #EXT-X-ENDLIST`，505 个分片，`#EXTINF` 合计 3535 秒。
+  - 首、次、中、尾分片均 HTTP 200 `audio/x-aac`，约 57 KB/片；`ffprobe`：AAC，44.1 kHz，双声道，约 64.9 kbps，单片 7.027 秒，可直接解码。
+- 口径：`todayPrograms` 里也会带尚未结束时段的 URL，App 以 `end <= 当前时间` 过滤，只展示已结束节目；`tomorrowPrograms` 不使用。
+
+### 2.2 蜻蜓 FM
+
+- 目录：`GET https://webapi.qtfm.cn/api/mobile/radio/list/0/0` → `radioList` 20 台（`content_id/title/categories/region/nowplaying` 等）。
+  - `https://webapi.qtfm.cn/api/mobile/radio/filter` 可拿到 32 个地区与 14 个分类，后续可按 `radio/list/{filterId}/{regionId}` 扩目录（本分支先接首屏 20 台）。
+- 节目单：`GET https://webapi.qtfm.cn/api/mobile/radio/channels/{channelId}` → `playBill.yesterday/today/tomorrow`。
+  - 每条含 `title/broadcasterNames/programId/startTime/endTime`（ISO UTC）及 `mediaParams{channelId,date,startTime,endTime}`。
+- 回放地址（与 `m.qtfm.cn` 公开播放器脚本同款）：
+  - 先访问 `https://m.qtfm.cn/categories/5/`，从 `Set-Cookie` 取 `msite_id`（UUID）。
+  - `sig = hex(HMAC-MD5(key = 网页播放器内置常量, message = channelId + date + startTime + endTime + msite_id))`。
+  - `https://webapi.qtfm.cn/media/live/{channelId}/{date}/{startTime}/{endTime}/{sig}.m4a?msite_id={msite_id}`。
+  - 实测向量：`4804 / 20261227 / 000000 / 010000 / aeb44732-cecd-4e7b-826f-e92f5a29b083` → `1a27ad7f6d04c2d0df11d3b528bc70af`（已写入单测防止回归）。
+- 播放验证：怀集音乐之声 `4804`，2026-12-27 00:00–01:00《（都市夜归人）》
+  - Range `bytes=0-2047` → HTTP 206；完整 GET → HTTP 200，响应头写 `audio/mpeg`，实际字节是 `ftypM4A `。
+  - 完整文件 11,442,594 字节；`ffprobe`：容器 `mov/mp4/m4a`，AAC-LC，44.1 kHz，双声道，约 24 kbps，时长 3597.37 秒；`ffmpeg` 解码前 20 秒退出码 0。
+  - 同一台在 12-27 23:4x 还验证了「昨天」4 段 +「今天」已结束 4 段，8/8 均 HTTP 206。
+  - **重定向坑（模拟器实测）**：签名入口返回 `302`，`Location: http://lcache.qtfm.cn/cache/...m4a`。Media3 `DefaultHttpDataSource` 默认拒绝 HTTPS→HTTP 跨协议跳转，首轮模拟器报 `InvalidResponseCodeException: Response code: 302`；改为 `setAllowCrossProtocolRedirects(true)` 后复测正常播放。
+- 边界：
+  - 节目单只列出昨天 / 今天 / 明天；只回放已结束的昨天与今天时段，明天及进行中时段不展示。没有找到比昨天更早的公开回放入口，本分支不承诺 7 天回放。
+  - 抽样 20 台中 `清晨音乐台(4915)` 的首段回放返回 HTTP 403 `application/xml`（目录与节目单正常），App 会显示源站拒绝/失效错误，不崩溃。
+
+## 3. 分支里实际嫁接了什麼
+
+新增 `com.eric.zradio.replay`，与原有直播 `Station / RadioEngine` 隔离，原直播选台、节目单、音效管线不改：
+
+- `ReplayModels.kt`：平台、回放电台、回放节目、界面与播放状态。
+- `ReplayParsers.kt`：两家目录/节目单解析、只保留已结束节目、蜻蜓签名；不依赖 Android 框架，可 JVM 单测。
+- `ReplayRepository.kt`：OkHttp 访问公开接口；媒体地址只交给播放器流式请求，不落盘。
+- `ReplayController.kt`：独立 Media3 `ExoPlayer` 点播 HLS / 渐进式 M4A，支持缓冲、播放、暂停、拖动、播完、错误提示；申请音频焦点。
+- `ReplayViewModel.kt`：平台切换、目录分页/搜索、选台加载节目、播放协调。
+- `ui/replay/ReplayScreen.kt`：手机竖屏（平台切换 + 搜索 + 横向电台条 + 节目列表 + 底部播放条），宽屏/车机（左侧电台目录 + 右侧节目单 + 单行紧凑播放条；横屏实测后专门压缩过高度）。
+- 入口分两级：
+  - **对应电台的入口**：手机电台行在收藏星标左侧新增蓝色历史时钟「听回放」；手机行「…」菜单也有「听回放」；车机电台行同样在收藏前新增「听回放」。只给已映射的 228 个内置台显示。
+  - **全局入口**：手机顶栏「节目回放」、车机左侧工具行「回放」仍在，打开平台完整目录。
+
+### 3.1 内置电台 → 回放电台的对应表（离线维护，运行时按 ID 不按名字）
+
+上一版只有全局入口，这一轮把「对应电台自己的入口」补上了。不能直接在运行时按名字字符串匹配：把 `经典音乐广播` 规范化后会同时命中 `经典音乐广播FM94.8`、`经典音乐调频`、`经典音乐 FM90.5` 三个不同台；`CCTV-13 新闻` 也会误中 `新闻881`。所以对应表是构建时生成、逐条人工复核的静态资产 `app/src/main/assets/replay_station_map.json`：
+
+- **覆盖**：495 个内置台中有 **228 个**（46%）给出至少一家平台的对应；喜马拉雅 **134** 个、蜻蜓 FM **216** 个、两家都有 **122** 个；中国大陆 226/391。其余 **267 个**在两家目录中找不到可靠对应，不显示逐台入口，仍可进平台总目录按名称搜索。
+- **350 条外部引用**：274 条 `canonical`（NFKC、繁转简、去括号口号、去频率数字和「广播/电台/频率」等通用后缀后，名称唯一命中）；76 条 `alias`（同台别名或同城同频人工判断）。例：`上海流行音乐广播 动感101 FM101.7` → 上海动感101；`上海经典音乐广播` → 上海经典947；`上海第一财经广播 FM90.9` → 第一财经广播；`广州经济交通广播` → 广州交通广播。
+- **防错配**：自动匹配必须唯一命中；有歧义的（如 4 经典音乐广播、17 CCTV-13 新闻、20 CCTV-15 音乐）一律不自动采用，宁可没有逐台入口。每条引用固化外部数字 `remoteId`（如 北京新闻广播 → 喜马拉雅 1789 / 蜻蜓 339），App 运行时只查表、不按名字猜。
+- **锁定态**：从某个台的「听回放」进入后，回放页只选中该台并显示它的节目；切到另一平台时若该台也有映射就仍停在同一个台（北京新闻广播：喜马拉雅 15 段 / 蜻蜓 16 段）。再点顶栏全局「节目回放」才回到完整平台目录。
+
+交互闭环：进入回放页前暂停正在直播的 `RadioEngine`；点已结束节目即播；同一节目再点或点底部按钮可暂停/继续；底部滑杆可拖动定位；返回直播页会停止回放。
+
+### 本分支刻意没做的（实验边界）
+
+- ~~只做前台回放：退后台/锁屏不继续，不接通知栏、蓝牙按键、车机 MediaSession，也不与直播的定时节目单联动。~~ 已在第 6 节改为与直播共享 MediaSessionService：回放可锁屏继续、通知栏/系统媒体键可控制；回放期间跳过节目单自动切台。
+- 不缓存目录/节目单，不支持收藏/下载/倍速/跳过片头；没有做蜻蜓全地区目录；没有做喜马拉雅搜索（其 PC 搜索接口实测触发风控 `risk invalid`，本分支只用电台目录）。
+- 蜻蜓签名常量来自公开网页脚本，源站改版/轮换即可能失效；喜马拉雅节目名可能返回「无节目 / 歌曲 / 未知节目」等原始占位名，App 原样展示。
+- 第三方内容版权、服务条款与地区可用性由源站决定；本分支只做技术验证，未发布正式包。
+
+## 4. 构建与验证
+
+- 单元测试：`gradlew.bat testDebugUnitTest -PzradioBuildRoot=C:/build/zradio` → 15 个测试类 64 项全部通过；`ReplayParsersTest` 5 项（两家目录解析、只保留已结束节目、蜻蜓签名向量、URL 拼接），`ReplayStationMappingTest` 2 项（对应表解析、内置资产 228 条）。
+- 调试包：`gradlew.bat assembleDebug -PzradioBuildRoot=C:/build/zradio` → `BUILD SUCCESSFUL`，产物在 ASCII 构建目录 `C:/build/zradio/app/outputs/apk/debug/app-debug.apk`（约 21.0 MB，未提交，未签名发布）。
+- 实测环境：JDK 17，Android SDK Platform 34 / Build Tools 37.0.0，依赖使用本机已有 Gradle 缓存。
+- 运行时检查：见下方「模拟器验收」小节。
+
+## 5. 模拟器验收
+
+环境：本机 `zradio_test` AVD，Android 14（API 34，x86_64），1080×2340 / 420 dpi，无窗口且 `-no-audio` 启动；安装的是本次 `assembleDebug` 调试包。因为模拟器关闭了音频输出，下面的「正在播放」是 Media3 实际进入 PLAYING、音频焦点被申请、进度持续推进的观测，不等同于人工听到了扬声器声音；文件可解码性由上面的 ffprobe / ffmpeg 单独证明。
+
+1. **手机竖屏 · 喜马拉雅**：点顶栏「节目回放」→ 自动加载真实目录（清晨音乐台、北京新闻广播、怀集音乐之声…）并选中清晨音乐台，显示「昨天 10 段可回放」。点《清晨广播剧》→ 行内与底栏均显示「播放中 / 正在播放 · 清晨音乐台」，底部进度 `0:12 / 59:58`；点底栏暂停 → 「已暂停」、进度停在 `0:23`，按钮变为「播放回放」。
+2. **手机竖屏 · 蜻蜓 FM**：切到「蜻蜓FM」→ 加载两广之声音乐台、怀集音乐之声、河北新闻广播等 20 台，首台显示「昨天 13 段可回放」。修复重定向后点《都市夜眠人》→ 「播放中 / 正在播放 · 两广之声音乐台」，进度 `0:11`，Media3 报告该段实际时长 `38:41`（短于节目单标称的 59:00，播放器以实际文件为准）。暂停到 `0:24` → 再点恢复，4 秒后 `0:30`；点进度条约一半 → 跳到 `19:24` 并继续推进；按 Home 退后台再回来 → 自动变为「已暂停」`19:32`。
+3. **403 错误闭环**：在蜻蜓目录滑到并选择 `清晨音乐台(4915)`，节目单正常显示 8 段；点《清晨剧场》→ 行内「失败」、底栏「源站未提供这段回放（HTTP 403）」，应用未崩溃；logcat 为 `InvalidResponseCodeException: Response code: 403`，与接口抽样一致。
+4. **车机横屏 / 宽屏**：旋转到 2340×1080 后进入车机布局，左侧工具行出现「回放」入口；回放页变为左目录右节目单两栏。首版底部大播放条在横屏挤得只剩一行，已改为单行紧凑播放条并复测：喜马拉雅《清晨广播剧》在横屏显示「正在播放 · 清晨音乐台」`0:10 / 59:58`，同时可见多个电台与多条节目。
+5. **与直播互斥**：在直播页播放《中国交通广播》时点「节目回放」→ 进入回放页；从回放页返回后直播页停在「播放」按钮与「暂停」状态，没有自动续播；回放底栏消失（`closeReplay()` 已 stop + clear）。
+6. **逐台入口（手机，复测）**：滚到 `北京新闻广播` 行，星标左侧出现蓝色历史时钟「听回放」；点它进入后回放页只选中 `北京新闻广播`（喜马拉雅 · 新闻台 · 今天 15 段可回放），不是目录首台。切到「蜻蜓FM」仍是 `北京新闻广播`（资讯台 · 北京 · 今天 16 段）；点《整点快报》→「正在播放 · 北京新闻广播」`0:09 / 13:57`。返回后再点顶栏「节目回放」→ 恢复完整蜻蜓 FM 目录（两广之声音乐台等），说明全局入口不受锁定态影响。
+7. **逐台入口（车机，复测）**：车机布局滚到 `Shanghai FM 101 上海动感101` 行，收藏星标左侧出现同款蓝色「听回放」图标；点它进入回放页，左栏电台目录只剩 `上海动感101`，右栏显示「喜马拉雅 · 音乐台 · 今天 1 段可回放 / 昨天 9 段」，证明用的是该台的远程 ID 而非目录首台。截图：`replay-spike-mapped-car.png`。
+
+| 喜马拉雅 · 手机竖屏回放 | 蜻蜓 FM · 手机竖屏回放 | 喜马拉雅 · 车机横屏回放 |
+|---|---|---|
+| ![喜马拉雅手机回放](replay-spike-ximalaya-phone.png) | ![蜻蜓FM手机回放](replay-spike-qingting-phone.png) | ![喜马拉雅横屏回放](replay-spike-ximalaya-car.png) |
+
+| 手机电台行的「听回放」图标 | 从该台进入后的锁定回放页 | 车机电台上「听回放」图标 |
+|---|---|---|
+| ![手机逐台入口](replay-spike-mapped-phone.png) | ![手机锁定北京新闻广播](replay-spike-focused.png) | ![车机逐台入口](replay-spike-mapped-car.png) |
+
+## 6. v2 整合：按现有 UI / 播放逻辑重做（2026-12-28）
+
+上一轮留下的三个问题这一轮全部处理：日期二选一、回放明面提示、锁屏停止。方向不再做独立实验页+独立 ExoPlayer，而是并回现有收听体系。
+
+### 6.1 日期：今天 / 昨天 是两个选项，不是小标题
+
+`EpisodesList` 去掉了按天分组的两行 header，改成等宽两段选择条：`今天 · 18 段` / `昨天 · 48 段`（数字实时）。默认今天；今天为空自动落昨天；点选项只过滤列表、不打断正在播的节目；正在播的节目属于哪一天，该选项会显示圆点 +「回放中」（即使你在看另一天也能找到它）。某天为 0 时给对应空态。`ReplayStationSheet`、全量 `ReplayScreen` 共用这一组件。截图：`replay-spike-v2-sheet.png`。
+
+### 6.2 明面提示：四处都能一眼看出是回放
+
+- **底部小播放条**（手机主界面，取代回放专属大底栏）：新增实心「回放」徽标（历史时钟图标），标题用节目名，第二行`正在回放 · 北京新闻广播 · 昨天 · 23:12–00:00`，下面有细进度线与 `0:10 / 48:04`。回放态默认取代原直播 dock，正在直播的旧状态不会冒充回放。点击进入回放 NowPlaying。
+- **正在回放页**（沿用 NowPlayingSheet 的 ModalBottomSheet 外形）：顶部「正在回放」，显示节目名、电台 · 昨天 23:12–00:00、`回放 · 喜马拉雅 · 已结束节目` 标签、可拖动进度条、`结束回放，回到直播`。直播专属的线路健康度、实时响度、协议延迟在回放态不出现。截图：`replay-spike-v2-now.png`。
+- **系统通知 / 锁屏**：MediaMetadata title = `回放 · 声音档案`，artist = `北京新闻广播 · 昨天 23:12–00:00`，MediaSession 显示 Pause 动作。
+- **车机横屏**：回放时整屏进入 `CarReplayStage`：`回放模式` 徽标、`回放 · 喜马拉雅`、节目名、`北京新闻广播 · 今天 10:15–10:25`、`正在回放`、可拖的进度条和暂停键；`返回直播列表` 即退出回放。截图：`replay-spike-v2-car.png`。
+- 原全屏 `ReplayScreen`（顶栏「节目回放」进入的完整平台目录）保留为找台兜底，它的 `ReplayPlayerBar` 也改成「回放 · 节目名」/「正在回放 · …」文字。
+
+### 6.3 锁屏：并回现有 MediaSessionService，而不是给 ReplayController 再开服务
+
+- `ReplayController` 提升为 `ZRadioApp.replayController`（app 级单例）。`ReplayViewModel` 不再 `onCleared()` 释放它；`ReplayScreen` 的 `ON_STOP -> onPauseForBackground()` 已删除。
+- `RadioPlaybackService`（现有那个 `MediaSessionService`）新增 `ACTION_USE_REPLAY` / `ACTION_USE_LIVE`：`mediaSession.setPlayer(replayController.playerOrNull())` 接管回放 Player，返回时换回直播 `livePlayer`；继续走原通知渠道 `zradio2_media_playback`、原 `DefaultMediaNotificationProvider`、原 MediaSession。`onTaskRemoved` 现在同时看 `replayController.state.value.isEngaged`，不会因直播不活跃而停服务。
+- `RadioEngine.playStation()` 开头：如果回放在播则 `replayController.stop()`；并 `requestLivePlayer()` 把会话交回直播。`ProgramAlarms.playIfDue()` 在回放在播时直接返回 false，避免定时节目单打断回放。
+- 回放 MediaItem 带 MediaMetadata（标题带「回放 ·」+ 电台/日期），ExoPlayer 的 onPlaybackStateChanged 仍驱动同一个 `ReplayPlaybackState` 给 UI；`RadioUiState` 新增 `replayPlayback`，MainActivity 用 `stateWithReplay = state.copy(replayPlayback = replayPlayback)` 喂给 PhoneLayout/CarLayout。
+- 从电台行「听回放」进入改成 `ReplayStationSheet` 的 `ModalBottomSheet`（同 NowPlayingSheet 的用法），只显示该台；两家都有映射时才出现「来源」喜马拉雅/蜻蜓FM 切换；选完节目面板收起回主界面底部 dock。点顶栏「节目回放」仍是 `ReplayScreen` 全局目录。
+
+### 6.4 模拟器复测（Android 14 AVD，no-audio）
+
+1. **日期选项**：北京新闻广播 → 听回放 → sheet 顶部显示 `今天 18 段` / `昨天 48 段`；点昨天后列表第一条变为《声音档案》23:12–00:00，点今天返回《北广生活时间》等，切换未退出 sheet。
+2. **底部 dock 明面提示**：点《声音档案》后 sheet 收起，主界面底部出现 `回放` 徽标 + `声音档案` + `正在回放 · 北京新闻广播 · 昨天 · 23:12–00:00` + 0:09/48:04，并持续走。截图：`replay-spike-v2-dock.png`。
+3. **正在回放页**：点 dock 打开：`正在回放`、`声音档案`、`北京新闻广播 · 昨天 23:12–00:00`、`回放 · 喜马拉雅 · 已结束节目`、进度条、`结束回放，回到直播`。截图：`replay-spike-v2-now.png`。
+4. **锁屏 / 系统媒体**：屏幕关闭（`dumpsys power`：mWakefulness=Asleep）20 秒后 `dumpsys media_session` 仍 `state=PLAYING(3), position=61048`（锁屏前 40071，20 秒前进约 21 秒）；通知 `android.title=String (回放 · 声音档案)` 且有 `Pause` 动作。`cmd media_session dispatch pause` → `PAUSED`（position 126477），`dispatch play` → `PLAYING`（129515）。说明同一个 MediaSession 的锁屏播放与媒体键控制生效，不再被 ON_STOP 暂停。
+5. **车机回放舞台**：回放中旋到 2340×1080 → `回放模式`、`回放 · 喜马拉雅`、`北广生活时间`、`北京新闻广播 · 今天 10:15–10:25`、`正在回放`、进度 0:15/10:02、暂停键，`返回直播列表` 可见。截图：`replay-spike-v2-car.png`。
+6. **退出回放**：回放中点直播电台行（同一 `RadioEngine.playStation` 路径）→ 回放 dock 消失，底栏回到直播电台状态（HLS · 1/3 · 缓冲），证明 session 回到 livePlayer；先前 live 流来源错误由源站偶发，非本次改动。
+
+复测后 `gradlew.bat testDebugUnitTest` → 15 个测试类 64 项全部通过；`assembleDebug` → BUILD SUCCESSFUL（APK ≈21.2 MB）。
+
+![v2 日期选项](replay-spike-v2-sheet.png)
+
+| v2 底部回放 dock | v2 正在回放页 | v2 车机回放舞台 |
+|---|---|---|
+| ![v2 底部回放 dock](replay-spike-v2-dock.png) | ![v2 正在回放页](replay-spike-v2-now.png) | ![v2 车机回放舞台](replay-spike-v2-car.png) |

@@ -1,0 +1,4683 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-28",
+ "note": "ZRadio 内置电台 -> 喜马拉雅/蜻蜓FM 回放电台对应表。canonical=名称规范化后唯一命中；alias=同台别名/同城同频人工核对。非官方接口，目录变化需重跑核对。",
+ "mappings": {
+  "38": {
+   "zradioName": "北京新闻广播",
+   "group": "北京广播电视台",
+   "frequency": "FM 100.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1789",
+     "name": "北京新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "339",
+     "name": "北京新闻广播",
+     "category": "资讯台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "39": {
+   "zradioName": "北京交通广播",
+   "group": "北京广播电视台",
+   "frequency": "FM 103.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "93",
+     "name": "北京交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "336",
+     "name": "北京交通广播",
+     "category": "交通台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "40": {
+   "zradioName": "北京音乐广播",
+   "group": "北京广播电视台",
+   "frequency": "FM 97.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "95",
+     "name": "北京音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "332",
+     "name": "北京音乐广播",
+     "category": "音乐台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "41": {
+   "zradioName": "北京文艺广播",
+   "group": "北京广播电视台",
+   "frequency": "FM 87.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "94",
+     "name": "北京文艺广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "333",
+     "name": "北京文艺广播",
+     "category": "文艺台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "42": {
+   "zradioName": "北京城市广播",
+   "group": "北京广播电视台",
+   "frequency": "FM 107.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "345",
+     "name": "北京城市广播",
+     "category": "都市台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "45": {
+   "zradioName": "京津冀之声",
+   "group": "北京广播电视台",
+   "frequency": "FM 100.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "91",
+     "name": "京津冀之声",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022463",
+     "name": "京津冀之声",
+     "category": "综合台",
+     "region": "北京",
+     "match": "canonical"
+    }
+   ]
+  },
+  "47": {
+   "zradioName": "上海浦东FM106.5东上海之声",
+   "group": "上海广播电视台",
+   "frequency": "FM106.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1239",
+     "name": "东上海之声",
+     "category": "其他台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "21355",
+     "name": "东上海之声FM106.5",
+     "category": "综合台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "48": {
+   "zradioName": "上海新闻广播",
+   "group": "上海广播电视台",
+   "frequency": "FM93.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "58",
+     "name": "上海新闻广播",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "270",
+     "name": "上海新闻广播",
+     "category": "资讯台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "49": {
+   "zradioName": "第一财经",
+   "group": "上海广播电视台",
+   "frequency": "FM 99.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "56",
+     "name": "第一财经广播",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "276",
+     "name": "第一财经广播",
+     "category": "经济台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "50": {
+   "zradioName": "上海第一财经广播 FM90.9",
+   "group": "上海广播电视台",
+   "frequency": "FM90.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "56",
+     "name": "第一财经广播",
+     "category": "经济台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "276",
+     "name": "第一财经广播",
+     "category": "经济台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "第一财经 ≈ 第一财经广播（上海）"
+  },
+  "51": {
+   "zradioName": "上海交通广播 FM105.7",
+   "group": "上海广播电视台",
+   "frequency": "FM105.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "59",
+     "name": "上海交通广播电台",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "266",
+     "name": "上海交通广播电台",
+     "category": "交通台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "52": {
+   "zradioName": "米东广播电台（新疆990音乐广播）",
+   "group": "上海广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "21001",
+     "name": "新疆990音乐广播",
+     "category": "音乐台",
+     "region": "新疆",
+     "match": "alias"
+    }
+   ],
+   "evidence": "名称含 新疆990音乐广播"
+  },
+  "53": {
+   "zradioName": "上海经典金曲广播 FM103.7",
+   "group": "上海广播电视台",
+   "frequency": "FM103.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "55",
+     "name": "上海Love Radio",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "273",
+     "name": "上海流行音乐LoveRadio",
+     "category": "音乐台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "上海 FM103.7 Love Radio：同城同频，外部名 上海Love Radio / 上海流行音乐LoveRadio"
+  },
+  "54": {
+   "zradioName": "上海经典音乐广播",
+   "group": "上海广播电视台",
+   "frequency": "FM94.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "54",
+     "name": "上海经典947",
+     "category": "",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "267",
+     "name": "上海经典947",
+     "category": "音乐台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "上海经典音乐广播 FM94.7 ≈ 上海经典947"
+  },
+  "55": {
+   "zradioName": "上海流行音乐广播 动感101 FM101.7",
+   "group": "上海广播电视台",
+   "frequency": "FM101.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "53",
+     "name": "上海动感101",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "274",
+     "name": "上海动感101",
+     "category": "音乐台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "动感101 FM101.7 ≈ 上海动感101"
+  },
+  "56": {
+   "zradioName": "Shanghai FM 101 上海动感101",
+   "group": "上海广播电视台",
+   "frequency": "FM101",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "53",
+     "name": "上海动感101",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "274",
+     "name": "上海动感101",
+     "category": "音乐台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "57": {
+   "zradioName": "上海浦东FM100.1新娱乐广播",
+   "group": "上海广播电视台",
+   "frequency": "FM100.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1236",
+     "name": "上海城市沸点FM100.1",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022341",
+     "name": "上海沸点100音乐广播",
+     "category": "都市台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "上海浦东 FM100.1：新娱乐广播为旧名，外部名 上海城市沸点FM100.1 / 上海沸点100音乐广播"
+  },
+  "58": {
+   "zradioName": "上海戏剧曲艺广播",
+   "group": "上海广播电视台",
+   "frequency": "FM97.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "60",
+     "name": "上海戏剧曲艺广播",
+     "category": "曲艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "269",
+     "name": "上海戏曲广播",
+     "category": "曲艺台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "上海戏剧曲艺广播 ≈ 上海戏曲广播（FM97.2）"
+  },
+  "60": {
+   "zradioName": "浦东综合广播 东上海之声FM106.5",
+   "group": "上海广播电视台",
+   "frequency": "FM106.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1239",
+     "name": "东上海之声",
+     "category": "其他台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "21355",
+     "name": "东上海之声FM106.5",
+     "category": "综合台",
+     "region": "上海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "61": {
+   "zradioName": "上海长三角之声广播 FM89.9",
+   "group": "上海广播电视台",
+   "frequency": "FM89.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "52",
+     "name": "长三角之声",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "275",
+     "name": "长三角之声",
+     "category": "资讯台",
+     "region": "上海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "上海长三角之声广播 FM89.9 ≈ 长三角之声"
+  },
+  "64": {
+   "zradioName": "重庆之声",
+   "group": "重庆广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "128",
+     "name": "重庆之声",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1498",
+     "name": "重庆之声",
+     "category": "资讯台",
+     "region": "重庆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "65": {
+   "zradioName": "重庆交通广播",
+   "group": "重庆广播电视台",
+   "frequency": "FM 95.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "130",
+     "name": "重庆交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1500",
+     "name": "重庆交通广播",
+     "category": "交通台",
+     "region": "重庆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "66": {
+   "zradioName": "重庆音乐广播",
+   "group": "重庆广播电视台",
+   "frequency": "FM 88.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "131",
+     "name": "重庆音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "647",
+     "name": "重庆音乐广播",
+     "category": "音乐台",
+     "region": "重庆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "67": {
+   "zradioName": "北碚综合广播·重庆嘉陵之声FM88.7",
+   "group": "重庆广播电视台",
+   "frequency": "FM88.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20211692",
+     "name": "重庆嘉陵之声FM88.7",
+     "category": "交通台",
+     "region": "重庆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "69": {
+   "zradioName": "重庆私家车广播",
+   "group": "重庆广播电视台",
+   "frequency": "FM 92.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "132",
+     "name": "938重庆私家车广播",
+     "category": "都市台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1502",
+     "name": "938重庆私家车广播",
+     "category": "都市台",
+     "region": "重庆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "72": {
+   "zradioName": "河北交通广播",
+   "group": "河北广播电视台",
+   "frequency": "FM 99.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "498",
+     "name": "河北交通广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1646",
+     "name": "河北交通广播",
+     "category": "交通台",
+     "region": "河北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "74": {
+   "zradioName": "河北音乐广播",
+   "group": "河北广播电视台",
+   "frequency": "FM 102.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "494",
+     "name": "河北音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1649",
+     "name": "河北音乐广播",
+     "category": "音乐台",
+     "region": "河北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "75": {
+   "zradioName": "河北旅游文化广播",
+   "group": "河北广播电视台",
+   "frequency": "FM 100.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1651",
+     "name": "河北旅游文化广播",
+     "category": "旅游台",
+     "region": "河北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "77": {
+   "zradioName": "河北旅游广播Hopei Travel Radio",
+   "group": "河北广播电视台",
+   "frequency": "FM 100.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1651",
+     "name": "河北旅游文化广播",
+     "category": "旅游台",
+     "region": "河北",
+     "match": "alias"
+    }
+   ],
+   "evidence": "河北旅游广播 Hopei Travel Radio ≈ 河北旅游文化广播（同频 FM100.3）"
+  },
+  "79": {
+   "zradioName": "河北生活广播 高清",
+   "group": "河北广播电视台",
+   "frequency": "FM 104.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4867",
+     "name": "河北生活广播",
+     "category": "生活台",
+     "region": "河北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "82": {
+   "zradioName": "山西经济广播",
+   "group": "山西广播电视台",
+   "frequency": "FM 95.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "891",
+     "name": "958电台山西经济广播",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20501",
+     "name": "958电台山西经济广播",
+     "category": "经济台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "83": {
+   "zradioName": "山西交通广播",
+   "group": "山西广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "885",
+     "name": "山西交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20007",
+     "name": "880山西交通广播",
+     "category": "交通台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "84": {
+   "zradioName": "山西故事广播",
+   "group": "山西广播电视台",
+   "frequency": "FM 88.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1568",
+     "name": "山西故事广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022511",
+     "name": "山西故事广播",
+     "category": "综合台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "85": {
+   "zradioName": "山西文艺广播",
+   "group": "山西广播电视台",
+   "frequency": "FM 101.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "887",
+     "name": "山西文艺广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20485",
+     "name": "FM101.5山西文艺广播",
+     "category": "文艺台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "86": {
+   "zradioName": "山西农村广播",
+   "group": "山西广播电视台",
+   "frequency": "AM 603",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "894",
+     "name": "山西农村广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1186",
+     "name": "山西农村广播",
+     "category": "文艺台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "87": {
+   "zradioName": "内蒙古新闻综合广播",
+   "group": "内蒙古广播电视台",
+   "frequency": "FM 105.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1883",
+     "name": "内蒙古新闻综合广播",
+     "category": "资讯台",
+     "region": "内蒙古",
+     "match": "canonical"
+    }
+   ]
+  },
+  "88": {
+   "zradioName": "内蒙古交通之声",
+   "group": "内蒙古广播电视台",
+   "frequency": "FM 95.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1884",
+     "name": "内蒙古交通之声",
+     "category": "交通台",
+     "region": "内蒙古",
+     "match": "canonical"
+    }
+   ]
+  },
+  "92": {
+   "zradioName": "FM103.3 AM882 大连新闻综合广播",
+   "group": "辽宁广播电视台",
+   "frequency": "FM103.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2168",
+     "name": "大连新闻综合广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1089",
+     "name": "大连新闻广播",
+     "category": "资讯台",
+     "region": "辽宁",
+     "match": "alias"
+    }
+   ],
+   "evidence": "FM103.3 AM882 大连新闻综合广播 ≈ 大连新闻广播"
+  },
+  "93": {
+   "zradioName": "大连交通广播",
+   "group": "辽宁广播电视台",
+   "frequency": "FM 100.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2253",
+     "name": "大连交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "3997",
+     "name": "大连交通广播",
+     "category": "交通台",
+     "region": "辽宁",
+     "match": "canonical"
+    }
+   ]
+  },
+  "94": {
+   "zradioName": "辽宁经典流行音乐广播",
+   "group": "辽宁广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20021",
+     "name": "辽宁经典音乐广播",
+     "category": "文艺台",
+     "region": "辽宁",
+     "match": "alias"
+    }
+   ],
+   "evidence": "辽宁经典流行音乐广播 ≈ 辽宁经典音乐广播（同台同品类）"
+  },
+  "98": {
+   "zradioName": "大连都市之声",
+   "group": "辽宁广播电视台",
+   "frequency": "FM 99.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2255",
+     "name": "大连都市之声广播",
+     "category": "都市台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1086",
+     "name": "大连都市广播",
+     "category": "都市台",
+     "region": "辽宁",
+     "match": "alias"
+    }
+   ],
+   "evidence": "大连都市之声 ≈ 大连都市广播"
+  },
+  "99": {
+   "zradioName": "大连体育广播",
+   "group": "辽宁广播电视台",
+   "frequency": "FM 105.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "334",
+     "name": "大连体育广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1085",
+     "name": "大连体育广播",
+     "category": "体育台",
+     "region": "辽宁",
+     "match": "canonical"
+    }
+   ]
+  },
+  "100": {
+   "zradioName": "大連都市之聲廣播",
+   "group": "辽宁广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2255",
+     "name": "大连都市之声广播",
+     "category": "都市台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1086",
+     "name": "大连都市广播",
+     "category": "都市台",
+     "region": "辽宁",
+     "match": "alias"
+    }
+   ],
+   "evidence": "大連都市之聲廣播（繁体重复条目）≈ 大连都市广播"
+  },
+  "101": {
+   "zradioName": "DLR-3 大连体育广播",
+   "group": "辽宁广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "334",
+     "name": "大连体育广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1085",
+     "name": "大连体育广播",
+     "category": "体育台",
+     "region": "辽宁",
+     "match": "canonical"
+    }
+   ]
+  },
+  "102": {
+   "zradioName": "FM99.1大连都市之声广播",
+   "group": "辽宁广播电视台",
+   "frequency": "FM99.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2255",
+     "name": "大连都市之声广播",
+     "category": "都市台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1086",
+     "name": "大连都市广播",
+     "category": "都市台",
+     "region": "辽宁",
+     "match": "alias"
+    }
+   ],
+   "evidence": "FM99.1大连都市之声广播 ≈ 大连都市广播"
+  },
+  "103": {
+   "zradioName": "吉林新闻综合广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 91.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4953",
+     "name": "吉林新闻综合广播",
+     "category": "资讯台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "104": {
+   "zradioName": "吉林资讯广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 100.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3978",
+     "name": "吉林资讯广播",
+     "category": "综合台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "106": {
+   "zradioName": "吉林经济广播 老年频率",
+   "group": "吉林广播电视台",
+   "frequency": "FM 95.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3976",
+     "name": "吉林经济广播FM95.3AM846",
+     "category": "经济台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "107": {
+   "zradioName": "吉林交通广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 103.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4945",
+     "name": "吉林交通广播",
+     "category": "交通台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "108": {
+   "zradioName": "吉林市交通广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 105.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1819",
+     "name": "吉林市交通台 FM939",
+     "category": "交通台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "109": {
+   "zradioName": "吉林市音乐广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 89.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20211679",
+     "name": "吉林市音乐广播",
+     "category": "音乐台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "110": {
+   "zradioName": "吉林音乐广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 92.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1831",
+     "name": "吉林音乐广播",
+     "category": "音乐台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "111": {
+   "zradioName": "吉林音乐广播 东北亚音乐台",
+   "group": "吉林广播电视台",
+   "frequency": "FM 95.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1831",
+     "name": "吉林音乐广播",
+     "category": "音乐台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "113": {
+   "zradioName": "吉林旅游广播",
+   "group": "吉林广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "436",
+     "name": "吉林旅游广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20487",
+     "name": "吉林旅游广播",
+     "category": "旅游台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "114": {
+   "zradioName": "吉林乡村广播",
+   "group": "吉林广播电视台",
+   "frequency": "FM 99.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3977",
+     "name": "吉林乡村广播",
+     "category": "综合台",
+     "region": "吉林",
+     "match": "canonical"
+    }
+   ]
+  },
+  "115": {
+   "zradioName": "哈尔滨综合广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 94.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20077",
+     "name": "哈尔滨广播电视台综合广播",
+     "category": "资讯台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "116": {
+   "zradioName": "哈尔滨经济广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 102.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "387",
+     "name": "哈尔滨经济广播",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "837",
+     "name": "哈尔滨经济广播",
+     "category": "经济台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "117": {
+   "zradioName": "哈尔滨交通广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 92.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "385",
+     "name": "哈尔滨交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "838",
+     "name": "哈尔滨交通广播",
+     "category": "交通台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "118": {
+   "zradioName": "黑龙江交通广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 101.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4973",
+     "name": "黑龙江交通广播",
+     "category": "交通台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "119": {
+   "zradioName": "哈尔滨古典音乐广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 102.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022338",
+     "name": "冰城1026哈尔滨古典音乐广播",
+     "category": "音乐台",
+     "region": "黑龙江",
+     "match": "alias"
+    }
+   ],
+   "evidence": "哈尔滨古典音乐广播 FM102.6 ≈ 冰城1026哈尔滨古典音乐广播"
+  },
+  "120": {
+   "zradioName": "哈尔滨音乐广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 102.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "386",
+     "name": "哈尔滨音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "839",
+     "name": "哈尔滨音乐广播",
+     "category": "音乐台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "121": {
+   "zradioName": "黑龙江音乐广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 88.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4969",
+     "name": "黑龙江音乐广播",
+     "category": "音乐台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "122": {
+   "zradioName": "Heart FM冰城102.6·哈尔滨古典音乐广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022338",
+     "name": "冰城1026哈尔滨古典音乐广播",
+     "category": "音乐台",
+     "region": "黑龙江",
+     "match": "alias"
+    }
+   ],
+   "evidence": "Heart FM冰城102.6·哈尔滨古典音乐广播 ≈ 冰城1026哈尔滨古典音乐广播"
+  },
+  "123": {
+   "zradioName": "哈尔滨文艺广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 102.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "390",
+     "name": "哈尔滨文艺广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20083",
+     "name": "哈尔滨文艺广播",
+     "category": "文艺台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "124": {
+   "zradioName": "黑龙江都市·女性广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "378",
+     "name": "龙广都市女性台",
+     "category": "都市台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4968",
+     "name": "龙广都市女性台",
+     "category": "都市台",
+     "region": "黑龙江",
+     "match": "alias"
+    }
+   ],
+   "evidence": "黑龙江都市·女性广播 ≈ 龙广都市女性台"
+  },
+  "125": {
+   "zradioName": "黑龙江高校广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4976",
+     "name": "黑龙江高校广播",
+     "category": "综合台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "126": {
+   "zradioName": "黑龙江生活广播",
+   "group": "黑龙江广播电视台",
+   "frequency": "FM 99.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4970",
+     "name": "黑龙江生活广播",
+     "category": "生活台",
+     "region": "黑龙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "127": {
+   "zradioName": "南京新闻综合广播",
+   "group": "江苏广播电视台",
+   "frequency": "FM 107.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "68",
+     "name": "南京新闻综合广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "128": {
+   "zradioName": "苏州新闻广播",
+   "group": "江苏广播电视台",
+   "frequency": "FM 91.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "63",
+     "name": "苏州新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "2808",
+     "name": "苏州新闻广播",
+     "category": "资讯台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "129": {
+   "zradioName": "江苏交通广播网",
+   "group": "江苏广播电视台",
+   "frequency": "FM 104.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "536",
+     "name": "江苏交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4054",
+     "name": "江苏交通广播",
+     "category": "交通台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "130": {
+   "zradioName": "江苏音乐广播",
+   "group": "江苏广播电视台",
+   "frequency": "FM 89.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "537",
+     "name": "江苏音乐广播PlayFM89.7",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4936",
+     "name": "江苏音乐广播PlayFM897",
+     "category": "音乐台",
+     "region": "江苏",
+     "match": "alias"
+    }
+   ],
+   "evidence": "江苏音乐广播 FM89.7 ≈ 江苏音乐广播PlayFM89.7"
+  },
+  "131": {
+   "zradioName": "南京音乐广播",
+   "group": "江苏广播电视台",
+   "frequency": "FM 107.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "71",
+     "name": "南京音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4963",
+     "name": "南京音乐广播",
+     "category": "音乐台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "132": {
+   "zradioName": "苏州都市音乐广播",
+   "group": "江苏广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "65",
+     "name": "苏州音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "2803",
+     "name": "苏州音乐广播",
+     "category": "音乐台",
+     "region": "江苏",
+     "match": "alias"
+    }
+   ],
+   "evidence": "苏州都市音乐广播 ≈ 苏州音乐广播（苏州台同品类音乐频率）"
+  },
+  "133": {
+   "zradioName": "无锡音乐广播",
+   "group": "江苏广播电视台",
+   "frequency": "FM 91.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "561",
+     "name": "无锡音乐广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "2779",
+     "name": "无锡音乐广播",
+     "category": "音乐台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "134": {
+   "zradioName": "江苏故事广播",
+   "group": "江苏广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "540",
+     "name": "江苏故事广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20012",
+     "name": "江苏故事广播",
+     "category": "文艺台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "135": {
+   "zradioName": "苏州戏曲广播",
+   "group": "江苏广播电视台",
+   "frequency": "AM 846",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "576",
+     "name": "苏州戏曲广播",
+     "category": "曲艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20211622",
+     "name": "苏州戏曲广播",
+     "category": "曲艺台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "138": {
+   "zradioName": "宁波经济广播",
+   "group": "浙江广播电视台",
+   "frequency": "FM 102.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "661",
+     "name": "宁波经济广播",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1152",
+     "name": "宁波经济广播",
+     "category": "经济台",
+     "region": "浙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "140": {
+   "zradioName": "温州交通广播",
+   "group": "浙江广播电视台",
+   "frequency": "FM 103.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "641",
+     "name": "温州交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1156",
+     "name": "温州交通广播",
+     "category": "交通台",
+     "region": "浙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "141": {
+   "zradioName": "浙江交通之声",
+   "group": "浙江广播电视台",
+   "frequency": "FM 104.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "634",
+     "name": "FM93浙江交通之声",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4522",
+     "name": "FM93浙江交通之声",
+     "category": "交通台",
+     "region": "浙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "142": {
+   "zradioName": "杭州城市资讯广播 FM90.7杭州潮流音乐电台",
+   "group": "浙江广播电视台",
+   "frequency": "FM90.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1735",
+     "name": "杭州FM90.7",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "15318146",
+     "name": "杭州FM90.7",
+     "category": "音乐台",
+     "region": "浙江",
+     "match": "alias"
+    }
+   ],
+   "evidence": "杭州城市资讯广播 FM90.7 ≈ 杭州FM90.7"
+  },
+  "143": {
+   "zradioName": "浙江音乐调频",
+   "group": "浙江广播电视台",
+   "frequency": "FM 96.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "637",
+     "name": "浙江音乐调频",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4866",
+     "name": "浙江音乐调频",
+     "category": "音乐台",
+     "region": "浙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "145": {
+   "zradioName": "浙江城市之声",
+   "group": "浙江广播电视台",
+   "frequency": "FM 107",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "638",
+     "name": "浙江城市之声",
+     "category": "都市台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "146": {
+   "zradioName": "浙江旅游之声",
+   "group": "浙江广播电视台",
+   "frequency": "FM 99.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "636",
+     "name": "FM104.5旅游之声",
+     "category": "",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4524",
+     "name": "FM104.5旅游之声",
+     "category": "生活台",
+     "region": "浙江",
+     "match": "alias"
+    }
+   ],
+   "evidence": "浙江旅游之声 ≈ FM104.5旅游之声（浙江/生活台）"
+  },
+  "147": {
+   "zradioName": "浙江之声中波",
+   "group": "浙江广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "633",
+     "name": "浙江之声",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4518",
+     "name": "浙江之声",
+     "category": "资讯台",
+     "region": "浙江",
+     "match": "canonical"
+    }
+   ]
+  },
+  "149": {
+   "zradioName": "安徽交通广播",
+   "group": "安徽广播电视台",
+   "frequency": "FM 89.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "138",
+     "name": "安徽交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1949",
+     "name": "安徽交通广播",
+     "category": "交通台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "150": {
+   "zradioName": "安徽音乐广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "FM 97.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "136",
+     "name": "安徽音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1947",
+     "name": "安徽音乐广播",
+     "category": "音乐台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "151": {
+   "zradioName": "安徽老年广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "140",
+     "name": "安徽老年广播",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1951",
+     "name": "安徽老年广播",
+     "category": "文艺台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "152": {
+   "zradioName": "安徽戏曲广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "FM 90.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "141",
+     "name": "安徽戏曲广播",
+     "category": "曲艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1952",
+     "name": "安徽戏曲广播",
+     "category": "曲艺台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "155": {
+   "zradioName": "安徽农村广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "FM 90.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "139",
+     "name": "安徽农村广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1950",
+     "name": "安徽农村广播",
+     "category": "综合台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "156": {
+   "zradioName": "安徽生活广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "FM 90.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "137",
+     "name": "安徽生活广播",
+     "category": "生活台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1948",
+     "name": "安徽生活广播",
+     "category": "生活台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "157": {
+   "zradioName": "安徽综合广播 高清",
+   "group": "安徽广播电视台",
+   "frequency": "AM 864",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2269",
+     "name": "安徽综合广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4919",
+     "name": "安徽综合广播",
+     "category": "资讯台",
+     "region": "安徽",
+     "match": "canonical"
+    }
+   ]
+  },
+  "158": {
+   "zradioName": "福建新闻综合广播",
+   "group": "福建广播电视台",
+   "frequency": "AM 810",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "792",
+     "name": "福建新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1731",
+     "name": "福建新闻广播",
+     "category": "资讯台",
+     "region": "福建",
+     "match": "alias"
+    }
+   ],
+   "evidence": "福建新闻综合广播 ≈ 福建新闻广播"
+  },
+  "159": {
+   "zradioName": "福州新闻广播",
+   "group": "福建广播电视台",
+   "frequency": "FM 101.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5025",
+     "name": "福州新闻广播",
+     "category": "资讯台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "160": {
+   "zradioName": "泉州刺桐之声",
+   "group": "福建广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022360",
+     "name": "泉州刺桐之声",
+     "category": "方言台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "161": {
+   "zradioName": "厦门综合广播",
+   "group": "福建广播电视台",
+   "frequency": "FM 88.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1737",
+     "name": "厦门综合广播",
+     "category": "资讯台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "162": {
+   "zradioName": "福建经济广播",
+   "group": "福建广播电视台",
+   "frequency": "FM 96.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1732",
+     "name": "福建经济广播",
+     "category": "经济台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "163": {
+   "zradioName": "福建交通广播",
+   "group": "福建广播电视台",
+   "frequency": "FM 100.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "790",
+     "name": "福建交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1733",
+     "name": "福建交通广播",
+     "category": "交通台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "164": {
+   "zradioName": "泉州交通广播",
+   "group": "福建广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "15318189",
+     "name": "泉州904交通之声",
+     "category": "交通台",
+     "region": "福建",
+     "match": "alias"
+    }
+   ],
+   "evidence": "泉州交通广播 ≈ 泉州904交通之声（泉州地区交通频率）"
+  },
+  "167": {
+   "zradioName": "厦门音乐广播",
+   "group": "福建广播电视台",
+   "frequency": "FM 88.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1739",
+     "name": "厦门音乐广播",
+     "category": "音乐台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "168": {
+   "zradioName": "福建海峡之声",
+   "group": "福建广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1744",
+     "name": "海峡之声广播电台",
+     "category": "资讯台",
+     "region": "福建",
+     "match": "alias"
+    }
+   ],
+   "evidence": "福建海峡之声 ≈ 海峡之声广播电台（福建/资讯台）"
+  },
+  "169": {
+   "zradioName": "福州左海之声",
+   "group": "福建广播电视台",
+   "frequency": "FM 90.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3937",
+     "name": "福州人民广播电台左海之声",
+     "category": "方言台",
+     "region": "福建",
+     "match": "canonical"
+    }
+   ]
+  },
+  "171": {
+   "zradioName": "江西财经广播",
+   "group": "江西广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5021665",
+     "name": "江西财经广播（成功992）",
+     "category": "经济台",
+     "region": "江西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "172": {
+   "zradioName": "江西信息交通广播",
+   "group": "江西广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1811",
+     "name": "江西交通广播",
+     "category": "交通台",
+     "region": "江西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "江西信息交通广播 ≈ 江西交通广播"
+  },
+  "173": {
+   "zradioName": "南昌交通音乐广播",
+   "group": "江西广播电视台",
+   "frequency": "FM 105.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "618",
+     "name": "南昌交通音乐广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1804",
+     "name": "南昌交通广播",
+     "category": "交通台",
+     "region": "江西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "南昌交通音乐广播 ≈ 南昌交通广播（同城同品类）"
+  },
+  "174": {
+   "zradioName": "江西文艺音乐广播",
+   "group": "江西广播电视台",
+   "frequency": "AM 810",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "608",
+     "name": "江西音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1802",
+     "name": "江西音乐广播",
+     "category": "音乐台",
+     "region": "江西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "江西文艺音乐广播 ≈ 江西音乐广播"
+  },
+  "176": {
+   "zradioName": "江西旅游广播",
+   "group": "江西广播电视台",
+   "frequency": "FM 97.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20133",
+     "name": "江西旅游广播FM97.4",
+     "category": "旅游台",
+     "region": "江西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "178": {
+   "zradioName": "济南新闻综合广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 107.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1667",
+     "name": "济南新闻广播",
+     "category": "资讯台",
+     "region": "山东",
+     "match": "alias"
+    }
+   ],
+   "evidence": "济南新闻综合广播 ≈ 济南新闻广播"
+  },
+  "179": {
+   "zradioName": "青岛新闻广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 91.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1673",
+     "name": "青岛新闻广播",
+     "category": "资讯台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "180": {
+   "zradioName": "山东综合广播",
+   "group": "山东广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20234",
+     "name": "山东广播电视台综合广播",
+     "category": "资讯台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "182": {
+   "zradioName": "济南音乐广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 105.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1671",
+     "name": "济南音乐广播FM88.7",
+     "category": "音乐台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "183": {
+   "zradioName": "经典105·山东经典音乐广播",
+   "group": "山东广播电视台",
+   "frequency": "AM 114",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "802",
+     "name": "山东经典音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20240",
+     "name": "山东经典音乐广播",
+     "category": "音乐台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "185": {
+   "zradioName": "山东音乐广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 99.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "794",
+     "name": "山东音乐频道",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1665",
+     "name": "山东音乐广播",
+     "category": "音乐台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "186": {
+   "zradioName": "济南故事广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 104.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1672",
+     "name": "济南故事广播",
+     "category": "文艺台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "188": {
+   "zradioName": "青岛故事广播",
+   "group": "山东广播电视台",
+   "frequency": "FM 95.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4956",
+     "name": "FM95.2青岛故事广播",
+     "category": "文艺台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "191": {
+   "zradioName": "郑州人民广播电台 新闻广播",
+   "group": "河南广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "470",
+     "name": "郑州新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1220",
+     "name": "郑州新闻广播",
+     "category": "资讯台",
+     "region": "河南",
+     "match": "canonical"
+    }
+   ],
+   "evidence": "郑州人民广播电台 新闻广播 ≈ 郑州新闻广播"
+  },
+  "192": {
+   "zradioName": "郑州新闻综合广播",
+   "group": "河南广播电视台",
+   "frequency": "FM 102.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "470",
+     "name": "郑州新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1220",
+     "name": "郑州新闻广播",
+     "category": "资讯台",
+     "region": "河南",
+     "match": "alias"
+    }
+   ],
+   "evidence": "郑州新闻综合广播 ≈ 郑州新闻广播"
+  },
+  "193": {
+   "zradioName": "河南交通广播",
+   "group": "河南广播电视台",
+   "frequency": "FM 104.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "463",
+     "name": "河南交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "197": {
+   "zradioName": "河南音乐广播",
+   "group": "河南广播电视台",
+   "frequency": "FM 107.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "465",
+     "name": "河南音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "198": {
+   "zradioName": "郑州人民广播电台 音乐广播",
+   "group": "河南广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "475",
+     "name": "郑州音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4921",
+     "name": "郑州音乐广播",
+     "category": "音乐台",
+     "region": "河南",
+     "match": "alias"
+    }
+   ],
+   "evidence": "郑州人民广播电台 音乐广播 ≈ 郑州音乐广播"
+  },
+  "202": {
+   "zradioName": "湖北之声（调频版）",
+   "group": "湖北广播电视台",
+   "frequency": "FM 104.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1303",
+     "name": "湖北之声",
+     "category": "资讯台",
+     "region": "湖北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "203": {
+   "zradioName": "武汉新闻广播",
+   "group": "湖北广播电视台",
+   "frequency": "FM 107.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "713",
+     "name": "武汉新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20198",
+     "name": "武汉新闻广播",
+     "category": "资讯台",
+     "region": "湖北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "204": {
+   "zradioName": "武汉交通广播·武汉市应急广播电台",
+   "group": "湖北广播电视台",
+   "frequency": "FM 107.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "716",
+     "name": "武汉交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4665",
+     "name": "武汉交通广播",
+     "category": "交通台",
+     "region": "湖北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "205": {
+   "zradioName": "武汉经典音乐广播·岁月悠长，听见好时光",
+   "group": "湖北广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1297",
+     "name": "武汉经典音乐广播",
+     "category": "音乐台",
+     "region": "湖北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "206": {
+   "zradioName": "湖北之声中波",
+   "group": "湖北广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1303",
+     "name": "湖北之声",
+     "category": "资讯台",
+     "region": "湖北",
+     "match": "canonical"
+    }
+   ]
+  },
+  "209": {
+   "zradioName": "长沙新闻广播",
+   "group": "湖南广播电视台",
+   "frequency": "FM 105.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4877",
+     "name": "FM105.0长沙新闻广播",
+     "category": "资讯台",
+     "region": "湖南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "212": {
+   "zradioName": "长沙交通广播",
+   "group": "湖南广播电视台",
+   "frequency": "FM 90.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3967",
+     "name": "1061长沙交通广播",
+     "category": "交通台",
+     "region": "湖南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "215": {
+   "zradioName": "长沙音乐广播",
+   "group": "湖南广播电视台",
+   "frequency": "FM 946",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20847",
+     "name": "FM88.6长沙音乐广播",
+     "category": "音乐台",
+     "region": "湖南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "221": {
+   "zradioName": "广东股市广播",
+   "group": "广东广播电视台",
+   "frequency": "FM 95.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2332",
+     "name": "股市广播",
+     "category": "经济台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4847",
+     "name": "投资传媒（股市广播）",
+     "category": "经济台",
+     "region": "广东",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广东股市广播 ≈ 股市广播 / 投资传媒（股市广播）（广东/经济台）"
+  },
+  "222": {
+   "zradioName": "广东珠江经济台",
+   "group": "广东广播电视台",
+   "frequency": "FM 97.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "252",
+     "name": "广东珠江经济电台",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1259",
+     "name": "广东珠江经济电台",
+     "category": "经济台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "223": {
+   "zradioName": "广东交通之声",
+   "group": "广东广播电视台",
+   "frequency": "FM 105.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "248",
+     "name": "广东交通之声",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1262",
+     "name": "广东交通之声",
+     "category": "交通台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "224": {
+   "zradioName": "广州经济交通广播",
+   "group": "广东广播电视台",
+   "frequency": "FM 106.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "258",
+     "name": "广州交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4955",
+     "name": "广州交通广播",
+     "category": "交通台",
+     "region": "广东",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广州经济交通广播 FM106.1 ≈ 广州交通广播（同城同频交通台）"
+  },
+  "225": {
+   "zradioName": "广州汽车音乐电台金曲音乐广播",
+   "group": "广东广播电视台",
+   "frequency": "FM 88.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "257",
+     "name": "广州金曲音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广州汽车音乐电台金曲音乐广播 ≈ 广州金曲音乐广播"
+  },
+  "227": {
+   "zradioName": "广东音乐之声",
+   "group": "广东广播电视台",
+   "frequency": "FM 99.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "74",
+     "name": "广东音乐之声",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1260",
+     "name": "广东音乐之声",
+     "category": "音乐台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "231": {
+   "zradioName": "广东城市之声",
+   "group": "广东广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "247",
+     "name": "广东城市之声",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "469",
+     "name": "广东城市之声",
+     "category": "综合台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "233": {
+   "zradioName": "广东珠江之声",
+   "group": "广东广播电视台",
+   "frequency": "FM 105.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "255",
+     "name": "广东广播电视台珠江之声",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "239": {
+   "zradioName": "深圳生活广播",
+   "group": "深圳广播电影电视集团",
+   "frequency": "FM 94.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "265",
+     "name": "深圳生活广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1273",
+     "name": "深圳生活广播",
+     "category": "生活台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "241": {
+   "zradioName": "深圳交通广播",
+   "group": "深圳广播电影电视集团",
+   "frequency": "FM 106.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "264",
+     "name": "深圳交通频率",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1272",
+     "name": "深圳交通频率",
+     "category": "交通台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "246": {
+   "zradioName": "深圳飞扬971",
+   "group": "深圳广播电影电视集团",
+   "frequency": "FM 97.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "263",
+     "name": "深圳飞扬971",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1271",
+     "name": "深圳飞扬971",
+     "category": "音乐台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "247": {
+   "zradioName": "广西综合广播",
+   "group": "广西广播电视台",
+   "frequency": "FM 107.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "299",
+     "name": "广西电台新闻910",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1753",
+     "name": "广西电台新闻910",
+     "category": "资讯台",
+     "region": "广西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广西综合广播 ≈ 广西电台新闻910"
+  },
+  "248": {
+   "zradioName": "广西综合广播 新闻910",
+   "group": "广西广播电视台",
+   "frequency": "FM 107.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "299",
+     "name": "广西电台新闻910",
+     "category": "新闻台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1753",
+     "name": "广西电台新闻910",
+     "category": "资讯台",
+     "region": "广西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广西综合广播 新闻910 ≈ 广西电台新闻910"
+  },
+  "251": {
+   "zradioName": "广西交通广播",
+   "group": "广西广播电视台",
+   "frequency": "FM 970",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "304",
+     "name": "广西交通台",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1758",
+     "name": "广西交通台",
+     "category": "交通台",
+     "region": "广西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "252": {
+   "zradioName": "南宁交通音乐广播",
+   "group": "广西广播电视台",
+   "frequency": "FM 107.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20767",
+     "name": "南宁1074交通台",
+     "category": "交通台",
+     "region": "广西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "南宁交通音乐广播 FM107.4 ≈ 南宁1074交通台"
+  },
+  "253": {
+   "zradioName": "广西文艺广播 FM950广西音乐台",
+   "group": "广西广播电视台",
+   "frequency": "FM950",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "301",
+     "name": "FM950广西音乐台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4875",
+     "name": "FM950广西音乐台",
+     "category": "音乐台",
+     "region": "广西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "257": {
+   "zradioName": "广西教育广播 私家车930",
+   "group": "广西广播电视台",
+   "frequency": "FM 107.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "302",
+     "name": "广西私家车930",
+     "category": "交通台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1756",
+     "name": "广西私家车930",
+     "category": "交通台",
+     "region": "广西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "广西教育广播 私家车930 ≈ 广西私家车930"
+  },
+  "259": {
+   "zradioName": "海南交通广播",
+   "group": "海南广播电视台",
+   "frequency": "FM 100",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4911",
+     "name": "海南交通广播",
+     "category": "交通台",
+     "region": "海南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "260": {
+   "zradioName": "海口音乐广播",
+   "group": "海南广播电视台",
+   "frequency": "FM 107.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20010",
+     "name": "海口音乐广播",
+     "category": "音乐台",
+     "region": "海南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "261": {
+   "zradioName": "海口综合广播",
+   "group": "海南广播电视台",
+   "frequency": "FM 107.1",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022015",
+     "name": "FM101.8海口综合广播",
+     "category": "资讯台",
+     "region": "海南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "262": {
+   "zradioName": "三亚旅游之声103.8",
+   "group": "海南广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "15318203",
+     "name": "三亚之声",
+     "category": "旅游台",
+     "region": "海南",
+     "match": "alias"
+    }
+   ],
+   "evidence": "三亚旅游之声103.8 ≈ 三亚之声（海南/旅游台）"
+  },
+  "263": {
+   "zradioName": "三亚天涯之声",
+   "group": "海南广播电视台",
+   "frequency": "FM 104.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20450",
+     "name": "三亚天涯之声",
+     "category": "综合台",
+     "region": "海南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "264": {
+   "zradioName": "四川新闻广播",
+   "group": "四川广播电视台",
+   "frequency": "FM 88.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2235",
+     "name": "四川新闻广播FM106.1",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4906",
+     "name": "四川新闻广播FM106.1",
+     "category": "资讯台",
+     "region": "四川",
+     "match": "canonical"
+    }
+   ]
+  },
+  "265": {
+   "zradioName": "成都经济广播",
+   "group": "四川广播电视台",
+   "frequency": "FM 105.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "758",
+     "name": "成都经济广播",
+     "category": "经济台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1121",
+     "name": "成都经济广播",
+     "category": "经济台",
+     "region": "四川",
+     "match": "canonical"
+    }
+   ]
+  },
+  "266": {
+   "zradioName": "成都交通文艺广播",
+   "group": "四川广播电视台",
+   "frequency": "FM 91.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "757",
+     "name": "成都交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4891",
+     "name": "成都交通文艺广播FM91.4",
+     "category": "交通台",
+     "region": "四川",
+     "match": "canonical"
+    }
+   ],
+   "evidence": "成都交通文艺广播 ≈ 成都交通广播（成都台交通频率）"
+  },
+  "267": {
+   "zradioName": "四川交通广播",
+   "group": "四川广播电视台",
+   "frequency": "FM 101.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "752",
+     "name": "四川交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4886",
+     "name": "四川交通广播FM101.7",
+     "category": "交通台",
+     "region": "四川",
+     "match": "canonical"
+    }
+   ]
+  },
+  "270": {
+   "zradioName": "成都文化休闲广播",
+   "group": "四川广播电视台",
+   "frequency": "FM 94.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4892",
+     "name": "成都电台FM946",
+     "category": "文艺台",
+     "region": "四川",
+     "match": "alias"
+    }
+   ],
+   "evidence": "成都文化休闲广播 FM94.6 ≈ 成都电台FM946"
+  },
+  "273": {
+   "zradioName": "贵阳综合广播",
+   "group": "贵州广播电视台",
+   "frequency": "FM 90.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "365",
+     "name": "贵阳综合广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1773",
+     "name": "贵阳综合广播",
+     "category": "资讯台",
+     "region": "贵州",
+     "match": "canonical"
+    }
+   ]
+  },
+  "274": {
+   "zradioName": "贵州经济广播",
+   "group": "贵州广播电视台",
+   "frequency": "FM 98.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20065",
+     "name": "贵州经济广播",
+     "category": "经济台",
+     "region": "贵州",
+     "match": "canonical"
+    }
+   ]
+  },
+  "275": {
+   "zradioName": "贵州交通广播",
+   "group": "贵州广播电视台",
+   "frequency": "FM 95.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "362",
+     "name": "贵州交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20057",
+     "name": "贵州交通广播",
+     "category": "交通台",
+     "region": "贵州",
+     "match": "canonical"
+    }
+   ]
+  },
+  "276": {
+   "zradioName": "贵州音乐广播",
+   "group": "贵州广播电视台",
+   "frequency": "FM 91.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20067",
+     "name": "贵州FM91.6音乐广播",
+     "category": "音乐台",
+     "region": "贵州",
+     "match": "canonical"
+    }
+   ]
+  },
+  "278": {
+   "zradioName": "贵州综合广播",
+   "group": "贵州广播电视台",
+   "frequency": "FM 97.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20063",
+     "name": "贵州广播电视台综合广播",
+     "category": "资讯台",
+     "region": "贵州",
+     "match": "canonical"
+    }
+   ]
+  },
+  "280": {
+   "zradioName": "云南新闻广播",
+   "group": "云南广播电视台",
+   "frequency": "FM 105.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1926",
+     "name": "云南新闻广播",
+     "category": "资讯台",
+     "region": "云南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "282": {
+   "zradioName": "云南交通之声",
+   "group": "云南广播电视台",
+   "frequency": "FM 100.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1928",
+     "name": "云南交通之声",
+     "category": "交通台",
+     "region": "云南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "283": {
+   "zradioName": "云南音乐广播",
+   "group": "云南广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "904",
+     "name": "云南音乐广播",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1929",
+     "name": "云南音乐广播",
+     "category": "音乐台",
+     "region": "云南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "284": {
+   "zradioName": "昆明城市管理广播",
+   "group": "云南广播电视台",
+   "frequency": "FM 105",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "908",
+     "name": "FM105昆明城市生活广播",
+     "category": "",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1937",
+     "name": "FM105城市资讯",
+     "category": "都市台",
+     "region": "云南",
+     "match": "alias"
+    }
+   ],
+   "evidence": "昆明城市管理广播 FM105 ≈ FM105昆明城市生活广播 / FM105城市资讯"
+  },
+  "286": {
+   "zradioName": "云南民族广播",
+   "group": "云南广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1933",
+     "name": "云南民族广播",
+     "category": "综合台",
+     "region": "云南",
+     "match": "canonical"
+    }
+   ]
+  },
+  "291": {
+   "zradioName": "陕西新闻广播",
+   "group": "陕西广播电视台",
+   "frequency": "FM 106.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1600",
+     "name": "陕西新闻广播",
+     "category": "资讯台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "293": {
+   "zradioName": "陕西经济广播·唐诗电台",
+   "group": "陕西广播电视台",
+   "frequency": "FM 89.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "868",
+     "name": "唐诗电台",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1603",
+     "name": "唐诗电台",
+     "category": "交通台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "294": {
+   "zradioName": "陕西交通广播",
+   "group": "陕西广播电视台",
+   "frequency": "FM 91.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "869",
+     "name": "陕西交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1601",
+     "name": "陕西交通广播",
+     "category": "交通台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "295": {
+   "zradioName": "陕西青少广播好听1055（经典流行金曲）",
+   "group": "陕西广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "870",
+     "name": "陕西青少广播",
+     "category": "",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4885",
+     "name": "陕西青少广播·1055青春有我",
+     "category": "音乐台",
+     "region": "陕西",
+     "match": "alias"
+    }
+   ],
+   "evidence": "陕西青少广播好听1055 ≈ 陕西青少广播（Ximalaya 870 / 蜻蜓 1055青春有我）"
+  },
+  "296": {
+   "zradioName": "陕西音乐广播",
+   "group": "陕西广播电视台",
+   "frequency": "FM 98.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "867",
+     "name": "陕西音乐广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4873",
+     "name": "陕西音乐广播",
+     "category": "音乐台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "297": {
+   "zradioName": "陕西农村广播",
+   "group": "陕西广播电视台",
+   "frequency": "AM 900",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1602",
+     "name": "陕西农村广播",
+     "category": "综合台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "298": {
+   "zradioName": "陕西青少广播",
+   "group": "陕西广播电视台",
+   "frequency": "FM 105.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "870",
+     "name": "陕西青少广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4885",
+     "name": "陕西青少广播·1055青春有我",
+     "category": "音乐台",
+     "region": "陕西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "300": {
+   "zradioName": "张掖新闻综合广播",
+   "group": "甘肃广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022096",
+     "name": "张掖新闻综合广播",
+     "category": "资讯台",
+     "region": "甘肃",
+     "match": "canonical"
+    }
+   ]
+  },
+  "301": {
+   "zradioName": "定西交通广播",
+   "group": "甘肃广播电视台",
+   "frequency": "FM 106.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20212230",
+     "name": "定西交通广播",
+     "category": "交通台",
+     "region": "甘肃",
+     "match": "canonical"
+    }
+   ]
+  },
+  "306": {
+   "zradioName": "甘肃人民广播电台农村广播",
+   "group": "甘肃广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "3941",
+     "name": "甘肃农村广播",
+     "category": "综合台",
+     "region": "甘肃",
+     "match": "canonical"
+    }
+   ]
+  },
+  "310": {
+   "zradioName": "天水综合广播",
+   "group": "甘肃广播电视台",
+   "frequency": "FM 98.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20460",
+     "name": "天水综合广播",
+     "category": "资讯台",
+     "region": "甘肃",
+     "match": "canonical"
+    }
+   ]
+  },
+  "313": {
+   "zradioName": "西宁新闻综合广播",
+   "group": "青海广播电视台",
+   "frequency": "FM 494.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022282",
+     "name": "西宁新闻综合广播",
+     "category": "资讯台",
+     "region": "青海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "314": {
+   "zradioName": "青海经济生活广播 FM90.3",
+   "group": "青海广播电视台",
+   "frequency": "FM90.3",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5008",
+     "name": "青海经济生活广播",
+     "category": "经济台",
+     "region": "青海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "315": {
+   "zradioName": "青海交通音乐卫星广播",
+   "group": "青海广播电视台",
+   "frequency": "FM 99.6",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5009",
+     "name": "青海交通音乐",
+     "category": "交通台",
+     "region": "青海",
+     "match": "alias"
+    }
+   ],
+   "evidence": "青海交通音乐卫星广播 ≈ 青海交通音乐"
+  },
+  "316": {
+   "zradioName": "西宁交通文艺广播",
+   "group": "青海广播电视台",
+   "frequency": "FM 106.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5022283",
+     "name": "FM104.3西宁交通文艺广播",
+     "category": "交通台",
+     "region": "青海",
+     "match": "canonical"
+    }
+   ]
+  },
+  "319": {
+   "zradioName": "宁夏交通广播",
+   "group": "宁夏广播电视台",
+   "frequency": "FM 98.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1840",
+     "name": "宁夏交通广播",
+     "category": "交通台",
+     "region": "宁夏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "320": {
+   "zradioName": "宁夏音乐广播",
+   "group": "宁夏广播电视台",
+   "frequency": "FM 104.7",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "15318294",
+     "name": "宁夏音乐广播",
+     "category": "音乐台",
+     "region": "宁夏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "321": {
+   "zradioName": "乌鲁木齐维语广播",
+   "group": "新疆广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1923",
+     "name": "乌鲁木齐维吾尔语广播",
+     "category": "方言台",
+     "region": "新疆",
+     "match": "alias"
+    }
+   ],
+   "evidence": "乌鲁木齐维语广播 ≈ 乌鲁木齐维吾尔语广播"
+  },
+  "322": {
+   "zradioName": "新疆汉语新闻广播",
+   "group": "新疆广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1720",
+     "name": "新疆汉语新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "323": {
+   "zradioName": "乌鲁木齐交通广播",
+   "group": "新疆广播电视台",
+   "frequency": "FM 90.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1919",
+     "name": "乌鲁木齐974交通广播",
+     "category": "交通台",
+     "region": "新疆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "324": {
+   "zradioName": "新疆交通广播",
+   "group": "新疆广播电视台",
+   "frequency": "FM 94.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "987",
+     "name": "新疆交通广播",
+     "category": "交通台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1910",
+     "name": "新疆交通广播",
+     "category": "交通台",
+     "region": "新疆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "326": {
+   "zradioName": "乌鲁木齐旅游音乐广播",
+   "group": "新疆广播电视台",
+   "frequency": "FM 106.5",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1920",
+     "name": "乌鲁木齐旅游音乐",
+     "category": "音乐台",
+     "region": "新疆",
+     "match": "canonical"
+    }
+   ]
+  },
+  "332": {
+   "zradioName": "新疆维语综合广播",
+   "group": "新疆广播电视台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "997",
+     "name": "新疆维语综合广播",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "345": {
+   "zradioName": "台山電台",
+   "group": "香港其他电台",
+   "frequency": "",
+   "region": "香港",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1216",
+     "name": "台山人民广播电台",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022062",
+     "name": "FM904台山人民广播电台",
+     "category": "旅游台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "380": {
+   "zradioName": "海峽之聲廣播電台",
+   "group": "台湾其他电台",
+   "frequency": "",
+   "region": "台湾",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1744",
+     "name": "海峡之声广播电台",
+     "category": "资讯台",
+     "region": "福建",
+     "match": "alias"
+    }
+   ],
+   "evidence": "海峽之聲廣播電台（繁体条目）≈ 海峡之声广播电台"
+  },
+  "455": {
+   "zradioName": "大同新闻综合广播",
+   "group": "其他电台",
+   "frequency": "FM 101.8",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20211690",
+     "name": "大同广播电视台新闻综合广播",
+     "category": "综合台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "456": {
+   "zradioName": "斗门人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2176",
+     "name": "FM92.8斗门电台",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "15318432",
+     "name": "珠海斗门电台",
+     "category": "综合台",
+     "region": "广东",
+     "match": "alias"
+    }
+   ],
+   "evidence": "斗门人民广播电台 ≈ 珠海斗门电台"
+  },
+  "457": {
+   "zradioName": "鹤山人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1286",
+     "name": "鹤山电台",
+     "category": "综合台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "458": {
+   "zradioName": "花都人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1263",
+     "name": "花都广播电台",
+     "category": "综合台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "462": {
+   "zradioName": "太原综合广播",
+   "group": "其他电台",
+   "frequency": "FM 101.9",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20006",
+     "name": "FM912太原综合广播",
+     "category": "资讯台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "464": {
+   "zradioName": "扬中人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2081",
+     "name": "扬中人民广播电台",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "467": {
+   "zradioName": "增城人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2048",
+     "name": "增城电台FM89.0",
+     "category": "",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "468": {
+   "zradioName": "长春新闻综合广播",
+   "group": "其他电台",
+   "frequency": "FM 90.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "5013",
+     "name": "长春新闻广播",
+     "category": "资讯台",
+     "region": "吉林",
+     "match": "alias"
+    }
+   ],
+   "evidence": "长春新闻综合广播 ≈ 长春新闻广播"
+  },
+  "470": {
+   "zradioName": "长春经济广播U FM88.0",
+   "group": "其他电台",
+   "frequency": "FM88.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4850",
+     "name": "长春广播电视台 FM88.0",
+     "category": "音乐台",
+     "region": "吉林",
+     "match": "alias"
+    }
+   ],
+   "evidence": "长春经济广播U FM88.0 ≈ 长春广播电视台 FM88.0（同城同频）"
+  },
+  "471": {
+   "zradioName": "包头交通广播",
+   "group": "其他电台",
+   "frequency": "FM 89.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1890",
+     "name": "包头交通广播",
+     "category": "文艺台",
+     "region": "内蒙古",
+     "match": "canonical"
+    }
+   ]
+  },
+  "472": {
+   "zradioName": "鄂尔多斯交通文体广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20352",
+     "name": "鄂尔多斯交通文体广播",
+     "category": "交通台",
+     "region": "内蒙古",
+     "match": "canonical"
+    }
+   ]
+  },
+  "474": {
+   "zradioName": "晋城交通广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1189",
+     "name": "晋城交通广播",
+     "category": "交通台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "483": {
+   "zradioName": "怀集音乐之声",
+   "group": "其他电台",
+   "frequency": "FM 90.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "966",
+     "name": "怀集音乐之声",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4804",
+     "name": "怀集音乐之声",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "487": {
+   "zradioName": "两广之声音乐台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20500149",
+     "name": "两广之声音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "488": {
+   "zradioName": "郫都综合广播亚洲音乐965",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1003",
+     "name": "亚洲音乐成都FM96.5",
+     "category": "音乐台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4581",
+     "name": "亚洲音乐成都FM96.5",
+     "category": "音乐台",
+     "region": "四川",
+     "match": "alias"
+    }
+   ],
+   "evidence": "郫都综合广播亚洲音乐965 ≈ 亚洲音乐成都FM96.5"
+  },
+  "491": {
+   "zradioName": "顺德音乐之声",
+   "group": "其他电台",
+   "frequency": "FM 90.0",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20500150",
+     "name": "顺德音乐之声",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "494": {
+   "zradioName": "烟台音乐广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2152",
+     "name": "烟台音乐广播FM105.9",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "495": {
+   "zradioName": "云梦音乐台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20500187",
+     "name": "云梦音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "498": {
+   "zradioName": "AsiaFM HD音樂臺",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1427",
+     "name": "AsiaFM HD音乐台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "15318341",
+     "name": "AsiaFM HD音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "499": {
+   "zradioName": "AsiaFM亚洲音乐台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "764",
+     "name": "AsiaFM亚洲音乐台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022405",
+     "name": "AsiaFM 亚洲音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "500": {
+   "zradioName": "AsiaFM亚洲音乐台(新)",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "764",
+     "name": "AsiaFM亚洲音乐台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5022405",
+     "name": "AsiaFM 亚洲音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "503": {
+   "zradioName": "Fm891线上音乐台",
+   "group": "其他电台",
+   "frequency": "FM891",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20500215",
+     "name": "891线上音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "506": {
+   "zradioName": "合肥故事广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "146",
+     "name": "合肥故事广播",
+     "category": "综合台",
+     "region": "",
+     "match": "canonical"
+    }
+   ]
+  },
+  "508": {
+   "zradioName": "太原老年之声",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "20211701",
+     "name": "太原老年之声广播",
+     "category": "生活台",
+     "region": "山西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "510": {
+   "zradioName": "包头综合广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1889",
+     "name": "FM94.9包头综合广播",
+     "category": "资讯台",
+     "region": "内蒙古",
+     "match": "canonical"
+    }
+   ]
+  },
+  "511": {
+   "zradioName": "大兴区人民广播电台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "2072",
+     "name": "FM98.6北京大兴人民广播电台",
+     "category": "综合台",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5021739",
+     "name": "北京大兴人民广播电台FM986",
+     "category": "综合台",
+     "region": "北京",
+     "match": "alias"
+    }
+   ],
+   "evidence": "大兴区人民广播电台 ≈ 北京大兴人民广播电台FM98.6"
+  },
+  "512": {
+   "zradioName": "桂林飞扬频率",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "1760",
+     "name": "桂林飞扬调频",
+     "category": "综合台",
+     "region": "广西",
+     "match": "canonical"
+    }
+   ]
+  },
+  "517": {
+   "zradioName": "南方生活广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "249",
+     "name": "广东南方生活广播",
+     "category": "",
+     "region": "",
+     "match": "alias"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "468",
+     "name": "广东南方生活广播",
+     "category": "生活台",
+     "region": "广东",
+     "match": "alias"
+    }
+   ],
+   "evidence": "南方生活广播 ≈ 广东南方生活广播"
+  },
+  "520": {
+   "zradioName": "AsiaFM 亚洲经典台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1005",
+     "name": "AsiaFM亚洲经典台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "5021912",
+     "name": "AsiaFM 亚洲经典台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "521": {
+   "zradioName": "AsiaFM 亚洲热歌台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1769",
+     "name": "AsiaFM亚洲热歌台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20500208",
+     "name": "AsiaFM 亚洲热歌台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "522": {
+   "zradioName": "AsiaFM 亚洲粤语台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "999",
+     "name": "AsiaFM亚洲粤语台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "15318569",
+     "name": "AsiaFM 亚洲粤语台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "523": {
+   "zradioName": "AsiaFM亚洲天空台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1912",
+     "name": "AsiaFM亚洲天空台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20071",
+     "name": "AsiaFM 亚洲天空台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  },
+  "528": {
+   "zradioName": "江苏经典流行音乐台",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "538",
+     "name": "江苏经典流行音乐",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4938",
+     "name": "江苏经典流行音乐",
+     "category": "音乐台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "529": {
+   "zradioName": "江苏文艺广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "541",
+     "name": "江苏文艺广播",
+     "category": "文艺台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "20013",
+     "name": "江苏文艺广播",
+     "category": "文艺台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "530": {
+   "zradioName": "江苏新闻广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "534",
+     "name": "江苏新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4944",
+     "name": "江苏新闻广播",
+     "category": "资讯台",
+     "region": "江苏",
+     "match": "canonical"
+    }
+   ]
+  },
+  "532": {
+   "zradioName": "山东音乐广播",
+   "group": "其他电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "794",
+     "name": "山东音乐频道",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1665",
+     "name": "山东音乐广播",
+     "category": "音乐台",
+     "region": "山东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "533": {
+   "zradioName": "广州新闻电台",
+   "group": "广州广播电视台",
+   "frequency": "FM96.2",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "qingting",
+     "remoteId": "4848",
+     "name": "广州新闻电台",
+     "category": "资讯台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "534": {
+   "zradioName": "广东新闻广播",
+   "group": "广东广播电视台",
+   "frequency": "FM91.4",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "245",
+     "name": "广东新闻广播",
+     "category": "新闻台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "1254",
+     "name": "广东新闻广播",
+     "category": "资讯台",
+     "region": "广东",
+     "match": "canonical"
+    }
+   ]
+  },
+  "535": {
+   "zradioName": "清晨音乐台",
+   "group": "网络电台",
+   "frequency": "",
+   "region": "中国大陆",
+   "sources": [
+    {
+     "platform": "ximalaya",
+     "remoteId": "1011",
+     "name": "清晨音乐台",
+     "category": "音乐台",
+     "region": "",
+     "match": "canonical"
+    },
+    {
+     "platform": "qingting",
+     "remoteId": "4915",
+     "name": "清晨音乐台",
+     "category": "音乐台",
+     "region": "网络台",
+     "match": "canonical"
+    }
+   ]
+  }
+ }
+}

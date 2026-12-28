@@ -13,8 +13,8 @@ android {
         applicationId = "com.eric.zradio"
         minSdk = 24
         targetSdk = 34
-        versionCode = 12
-        versionName = "2.1.1"
+        versionCode = 21
+        versionName = "2.2.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("zh", "en")
@@ -86,7 +86,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:5.1.0")
 
     // Persistence (DataStore) & Coroutines
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0")
 

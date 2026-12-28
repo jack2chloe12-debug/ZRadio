@@ -9,7 +9,10 @@ import android.os.Environment
 import android.provider.MediaStore
 import com.eric.zradio.BuildConfig
 import com.eric.zradio.model.PlaybackSnapshot
+import java.io.BufferedWriter
 import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStreamWriter
 import java.text.SimpleDateFormat
 import java.util.ArrayDeque
 import java.util.Date
@@ -37,6 +40,16 @@ object DiagLogger {
     private var initialized = false
     @Volatile private var logDir: File? = null
     private var logFile: File? = null
+    private var writer: BufferedWriter? = null
+    private var writtenBytes: Long = 0L
+
+    private fun openWriterOnIo(file: File): BufferedWriter {
+        runCatching { writer?.close() }
+        writtenBytes = if (file.exists()) file.length() else 0L
+        return BufferedWriter(OutputStreamWriter(FileOutputStream(file, true), Charsets.UTF_8), 4096).also {
+            writer = it
+        }
+    }
 
     fun init(context: Context) {
         synchronized(lock) {
@@ -47,7 +60,9 @@ object DiagLogger {
                     val dir = app.getExternalFilesDir("logs") ?: File(app.filesDir, "logs")
                     dir.mkdirs()
                     logDir = dir
-                    logFile = File(dir, "zradio2-${fileTimestamp()}.log")
+                    val file = File(dir, "zradio2-${fileTimestamp()}.log")
+                    logFile = file
+                    openWriterOnIo(file)
                     rotateOldFiles(dir)
                 }
             }
@@ -66,16 +81,19 @@ object DiagLogger {
             ioExec.execute {
                 runCatching {
                     val dir = logDir ?: return@runCatching
-                    val file = logFile ?: return@runCatching
-                    val target = if (file.length() > MAX_FILE_BYTES) {
+                    var file = logFile ?: return@runCatching
+                    var w = writer ?: openWriterOnIo(file)
+                    if (writtenBytes > MAX_FILE_BYTES) {
                         val next = File(dir, "zradio2-${fileTimestamp()}.log")
                         logFile = next
+                        file = next
+                        w = openWriterOnIo(file)
                         rotateOldFiles(dir)
-                        next
-                    } else {
-                        file
                     }
-                    target.appendText("$line\n", Charsets.UTF_8)
+                    w.write(line)
+                    w.newLine()
+                    w.flush()
+                    writtenBytes += line.length + 1L
                 }
             }
         }

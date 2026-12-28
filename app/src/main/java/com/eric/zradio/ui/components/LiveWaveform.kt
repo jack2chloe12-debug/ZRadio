@@ -45,14 +45,26 @@ fun LiveWaveform(
     color: Color = LocalRadioPalette.current.emerald,
     modifier: Modifier = Modifier
 ) {
-    val infinite = rememberInfiniteTransition(label = "wave")
-    val phases = listOf(0, 140, 280, 90, 210)
-
     Row(
         modifier = modifier.height(maxHeight),
         horizontalArrangement = Arrangement.spacedBy(2.5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (!isPlaying) {
+            // Avoid spinning 60fps infinite animations while paused or buffering on head units.
+            for (i in 0 until barCount) {
+                Box(
+                    modifier = Modifier
+                        .width(barWidth)
+                        .height(maxHeight * 0.22f)
+                        .clip(RoundedCornerShape(50))
+                        .background(color)
+                )
+            }
+            return
+        }
+        val infinite = rememberInfiniteTransition(label = "wave")
+        val phases = listOf(0, 140, 280, 90, 210)
         for (i in 0 until barCount) {
             val anim by infinite.animateFloat(
                 initialValue = 0.25f,
@@ -64,12 +76,8 @@ fun LiveWaveform(
                 label = "bar$i"
             )
             val levelBoost = (0.35f + audioLevel * 0.65f).coerceIn(0.35f, 1f)
-            val targetFraction = if (isPlaying) {
-                val mod = ((phases[i % phases.size] % 100) / 300f)
-                ((anim * levelBoost) + mod).coerceIn(0.22f, 1f)
-            } else {
-                0.22f
-            }
+            val mod = ((phases[i % phases.size] % 100) / 300f)
+            val targetFraction = ((anim * levelBoost) + mod).coerceIn(0.22f, 1f)
             val heightFrac by animateFloatAsState(
                 targetValue = targetFraction,
                 animationSpec = tween(140),
@@ -95,16 +103,20 @@ fun ProtocolLatencyPill(
     val palette = LocalRadioPalette.current
     val route = snapshot.route
     val isHls = route.protocol == StreamProtocol.HLS
-    val accent = when (snapshot.status) {
-        is PlaybackStatus.Playing -> if (isHls) palette.emerald else palette.amber
-        is PlaybackStatus.Buffering, is PlaybackStatus.Probing -> palette.amber
+    val dotColor = when (snapshot.status) {
+        is PlaybackStatus.Playing -> palette.emerald
+        is PlaybackStatus.Buffering, is PlaybackStatus.Probing -> palette.accent
         is PlaybackStatus.Reconnecting, is PlaybackStatus.Error -> palette.coral
+        else -> palette.textDim
+    }
+    val textColor = when (snapshot.status) {
+        is PlaybackStatus.Reconnecting, is PlaybackStatus.Error -> palette.coral
+        is PlaybackStatus.Buffering, is PlaybackStatus.Probing -> palette.accent
         else -> palette.textSecondary
     }
     val bg = when (snapshot.status) {
-        is PlaybackStatus.Playing -> if (isHls) palette.emeraldSoft else palette.amberSoft
-        is PlaybackStatus.Buffering, is PlaybackStatus.Probing -> palette.amberSoft
-        else -> palette.surfaceElevated
+        is PlaybackStatus.Reconnecting, is PlaybackStatus.Error -> palette.coral.copy(alpha = 0.12f)
+        else -> palette.chipBg
     }
 
     // v2.0.2: compact, single line, NEVER ellipsized. On narrow screens the least
@@ -128,14 +140,19 @@ fun ProtocolLatencyPill(
             statusWord = statusWord
         )
     } else {
-        listOf("Media3 零断流引擎", "零断流引擎", "Media3")
+        listOf("心遇 · 零断流引擎", "零断流引擎", "就绪")
     }
 
+    val decorated = if (onClick != null && snapshot.station != null) {
+        candidates.map { "$it ▾" }
+    } else {
+        candidates
+    }
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(bg)
-            .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(50))
+            .border(1.dp, palette.border, RoundedCornerShape(50))
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -145,11 +162,11 @@ fun ProtocolLatencyPill(
             modifier = Modifier
                 .size(6.dp)
                 .clip(CircleShape)
-                .background(accent)
+                .background(dotColor)
         )
         FittingSingleLineText(
-            candidates = candidates,
-            color = accent,
+            candidates = decorated,
+            color = textColor,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             fontFamily = FontFamily.Monospace,
