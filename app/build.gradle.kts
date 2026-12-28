@@ -13,8 +13,8 @@ android {
         applicationId = "com.eric.zradio"
         minSdk = 24
         targetSdk = 34
-        versionCode = 22
-        versionName = "2.2.7"
+        versionCode = 23
+        versionName = "2.2.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("zh", "en")

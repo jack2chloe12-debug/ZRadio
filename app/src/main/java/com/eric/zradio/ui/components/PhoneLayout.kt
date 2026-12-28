@@ -172,7 +172,7 @@ fun PhoneLayout(
             .background(Brush.verticalGradient(listOf(palette.bg, palette.surface)))
             .windowInsetsPadding(WindowInsets.statusBars)
     ) {
-        // 1. Clean single-row Top Bar (BrandTunerMark + 心遇电台 + 4 spacious frameless icons)
+        // 1. Clean single-row Top Bar (BrandTunerMark + 心遇电台 + 图标组 + 文字回放胶囊)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -195,7 +195,25 @@ fun PhoneLayout(
                 onCycleTheme
             )
             SmallActionIcon(Icons.Rounded.Schedule, "节目单", onOpenSchedule, active = state.prefs.scheduleAutoEnabled)
-            SmallActionIcon(Icons.Rounded.History, "节目回放", onOpenReplay)
+            // 右上角回放入口不用时钟图标（与节目单/定时的表盘图标太像），改用纯文字胶囊。
+            Box(
+                modifier = Modifier
+                    .height(36.dp)
+                    .padding(vertical = 3.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(palette.accentSoft)
+                    .clickable(onClick = onOpenReplay)
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "回放",
+                    color = palette.accent,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
+                )
+            }
             SmallActionIcon(Icons.Rounded.Settings, "设置与配色", onOpenSettings)
         }
 
