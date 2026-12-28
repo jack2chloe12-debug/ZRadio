@@ -171,3 +171,36 @@
 | v3 ±5s 快进退 | v3 dock 拖动 | v3 48h 续播 |
 |---|---|---|
 | ![v3 ±5s](replay-spike-v3-skip.png) | ![v3 dock drag](replay-spike-v3-dock-drag.png) | ![v3 resume](replay-spike-v3-resume.png) |
+
+## 8. v4：修复蜻蜓回放不可用、收藏行去掉星标（2026-12-28 下午）
+
+### 8.1 蜻蜓 FM 的回放地址会不会刷新？为什么之前一个都播不了？
+
+实测回答：**签名本身不带时间戳，但签名绑定的是「时段分块」`(channelId, date, startTime, endTime)`，而蜻蜓会重排时段分块**。例：怀集音乐之声 `4804` 的 `003000-010000` 在 23:45 有效（HMAC 对上，`302 -> 206`），隔天同一个 URL 返回 `404 Not Found`——因为后来 `00:00–01:00` 是一个整块，`00:30–01:00` 这个旧分块已不存在。另外，App 之前真正全军覆没的主因不是签名过期，而是两处：
+
+1. **`msite_id` 抓取失败（主因，App 内 0% 可用）**：原代码从 `https://m.qtfm.cn/categories/5/` 的 `Set-Cookie` 取 `msite_id` 参与 HMAC。但 CDN 缓存命中的 HTML 响应**不带 `msite_id` cookie**，于是 `loadEpisodes` 直接抛 `蜻蜓FM未下发 msite_id`（在签名 release 包的模拟器里 100% 复现：界面显示「获取失败：蜻蜓FM未下发 msite_id」）。
+   - 验证服务端逻辑：把 HMAC 消息里的 `msite_id` 和 URL 参数 `msite_id` 换成**本地自己生成的 UUID**（与 cookie 完全无关），请求仍返回 `302 -> 206`，拿到 `ftyp` M4A。说明服务端只校验「URL 上的 msite_id 与签名一致」，不要求它来自 Set-Cookie。
+2. **旧分块 URL 失效 + 302 跳 HTTP**：节目单隔几小时重排分块后，列表里缓存的旧 URL 就 404；且 `webapi.qtfm.cn` 的 302 `Location` 是 `http://lcache.qtfm.cn/...` 明文 HTTP。
+
+### 8.2 修复方式
+
+- **`msite_id` 改成本地生成并持久化**（`UUID.randomUUID()` 存 `zradio_replay_prefs` SharedPreferences），彻底去掉抓 HTML `Set-Cookie` 的失败点。
+- **点播放时实时重签 + 解析 CDN 直链**（`ReplayRepository.resolveQingtingForPlay`）：每次点蜻蜓某集，先拉一次该台最新节目单，找 `key` 完全一致、或包含原 `startMs`、或时间重叠最长的已结束分块重新签名；再向签名 URL 发 `Range: bytes=0-0` 跟随一次 `302`，取出 `lcache.qtfm.cn` 的 `.m4a` 直链，并把 `http://lcache.qtfm.cn/` 升级为 `https://lcache.qtfm.cn/`（实测 HTTPS 直接 206，避免明文跳转折损）。网络失败或找不到分块时回退原 URL。
+- **竞态与取消**：解析期间立刻把播放状态置为 `BUFFERING`（主界面 dock 马上显示「回放缓冲中」）；`ReplayViewModel` 用 `playRequestSeq` 忽略过期回调，快速连点不会串台；解析中点暂停、`closeReplay()`、或点直播电台切回直播（触发 `controller.stop()` → `onStopped` 回调）都会取消未完成的蜻蜓解析。
+- **仍存在的源站边界**：少数台源站本身不放回放（抽样 20 台中 19 台 OK，`清晨音乐台(4915)` 的缓存文件返回 403），这种会显示「源站未提供这段回放（HTTP 403）」，属于源站限制而非签名失效。
+
+### 8.3 收藏列表去掉星标，避免误触
+
+手机 `收藏` 标签页下的电台行不再显示星标按钮（其他标签页保留星标方便加收藏）；「取消收藏」放进该行最右侧的「…」三点菜单（顺序：听回放、加入节目单、取消收藏）。收藏列表里「听回放」和「…」相距超过 100px，不会误触。
+
+### 8.4 模拟器复测（Android 14，debug 包）
+
+1. 修复前签名 release 包：全局回放切蜻蜓 FM → 界面显示「获取失败：蜻蜓FM未下发 msite_id」。
+2. 修复后全局蜻蜓 FM：加载出 20 台目录，`今天 7 段 / 昨天 13 段`，点《下一站粤听粤爱》→ 「正在回放 · 两广之声音乐台 · 今天 12:00–14:00」，MediaSession `PLAYING(3)` position 8935。
+3. 映射台切蜻蜓：北京新闻广播 → 听回放 → 来源选 `蜻蜓FM` → 点《整点快报》→ 正在回放页显示 **`回放 · 蜻蜓FM · 已结束节目`**，进度 `0:09 / 14:54`，`PLAYING(3)`。截图：`replay-spike-v4-qingting.png`。
+4. 收藏列表：收藏北京新闻广播后进入「收藏」标签页，该行只有 `听回放` 与 `电台更多` 两个图标、没有星标；点 `…` 弹出「听回放 / 加入节目单 / 取消收藏」。截图：`replay-spike-v4-unfav-menu.png`。
+5. 单测 16 个测试类 66 项全部通过。
+
+| 收藏行无星标、取消收藏在菜单里 | 蜻蜓 FM 回放真实播放 |
+|---|---|
+| ![收藏菜单](replay-spike-v4-unfav-menu.png) | ![蜻蜓FM回放](replay-spike-v4-qingting.png) |

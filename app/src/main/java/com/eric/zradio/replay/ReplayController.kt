@@ -43,6 +43,9 @@ class ReplayController(context: Context) {
     private val _state = MutableStateFlow(ReplayPlaybackState())
     val state: StateFlow<ReplayPlaybackState> = _state.asStateFlow()
 
+    /** stop() 时通知外部（例如取消正在后台解析的蜻蜓播放请求）。 */
+    var onStopped: (() -> Unit)? = null
+
     /** 交给 RadioPlaybackService 挂到 MediaSession 的播放器（与直播引擎互斥使用）。 */
     fun playerOrNull(): ExoPlayer? = player
 
@@ -120,6 +123,22 @@ class ReplayController(context: Context) {
         startTicker()
     }
 
+    /** 在后台重新解析蜻蜓 URL 期间先给出「回放缓冲中」反馈，避免点击后看起来没反应。 */
+    fun markBuffering(episode: ReplayEpisode, stationName: String) {
+        current?.takeIf { it.key != episode.key }?.let { rememberProgress(it) }
+        _state.value = ReplayPlaybackState(
+            episodeKey = episode.key,
+            title = episode.title,
+            stationName = stationName,
+            dayLabel = episode.dayLabel,
+            timeLabel = episode.timeLabel,
+            platform = episode.platform,
+            status = ReplayPlaybackStatus.BUFFERING,
+            positionMs = 0L,
+            durationMs = episode.durationMs
+        )
+    }
+
     fun toggle() {
         val p = player ?: return
         val ep = current ?: return
@@ -188,6 +207,7 @@ class ReplayController(context: Context) {
         }
         _state.value = ReplayPlaybackState()
         RadioPlaybackService.requestLivePlayer(appContext)
+        onStopped?.invoke()
     }
 
     fun release() {

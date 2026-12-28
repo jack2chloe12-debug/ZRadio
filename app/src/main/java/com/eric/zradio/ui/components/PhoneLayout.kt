@@ -518,6 +518,7 @@ fun PhoneLayout(
                         onSchedule = { onScheduleStation(station) },
                         hasReplay = station.id in replayStationIds,
                         onOpenReplay = { releaseSearchFocus(); onOpenStationReplay(station) },
+                        showFavStar = !isFavoritesTab,
                         onPinTop = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onPinFavoriteToTop(station.id)
@@ -635,6 +636,7 @@ private fun StationRowCard(
     onSchedule: () -> Unit,
     hasReplay: Boolean,
     onOpenReplay: () -> Unit,
+    showFavStar: Boolean,
     onPinTop: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit
@@ -746,22 +748,39 @@ private fun StationRowCard(
                     )
                 }
             }
-            IconButton(onClick = onToggleFav, modifier = Modifier.size(38.dp)) {
-                Icon(
-                    imageVector = if (isFavorite) Icons.Rounded.Star else Icons.Rounded.StarOutline,
-                    contentDescription = "收藏",
-                    tint = if (isFavorite) palette.amber else palette.textSecondary.copy(alpha = 0.6f),
-                    modifier = Modifier.size(22.dp)
-                )
+            // 收藏列表里去掉星标按钮，取消收藏放进「…」菜单，避免和旁边的「听回放」误触。
+            if (showFavStar) {
+                IconButton(onClick = onToggleFav, modifier = Modifier.size(38.dp)) {
+                    Icon(
+                        imageVector = if (isFavorite) Icons.Rounded.Star else Icons.Rounded.StarOutline,
+                        contentDescription = "收藏",
+                        tint = if (isFavorite) palette.amber else palette.textSecondary.copy(alpha = 0.6f),
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
             }
-            StationMoreButton(onSchedule, showReplay = hasReplay, onReplay = onOpenReplay)
+            StationMoreButton(
+                onSchedule = onSchedule,
+                showReplay = hasReplay,
+                onReplay = onOpenReplay,
+                showFavItem = !showFavStar,
+                isFavorite = isFavorite,
+                onToggleFav = onToggleFav
+            )
         }
         }
     }
 }
 
 @Composable
-private fun StationMoreButton(onSchedule: () -> Unit, showReplay: Boolean, onReplay: () -> Unit) {
+private fun StationMoreButton(
+    onSchedule: () -> Unit,
+    showReplay: Boolean,
+    onReplay: () -> Unit,
+    showFavItem: Boolean,
+    isFavorite: Boolean,
+    onToggleFav: () -> Unit
+) {
     val palette = LocalRadioPalette.current
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -787,6 +806,18 @@ private fun StationMoreButton(onSchedule: () -> Unit, showReplay: Boolean, onRep
                     onSchedule()
                 }
             )
+            if (showFavItem) {
+                DropdownMenuItem(
+                    text = { Text(if (isFavorite) "取消收藏" else "收藏") },
+                    leadingIcon = {
+                        Icon(if (isFavorite) Icons.Rounded.StarOutline else Icons.Rounded.Star, null)
+                    },
+                    onClick = {
+                        expanded = false
+                        onToggleFav()
+                    }
+                )
+            }
         }
     }
 }

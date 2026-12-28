@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ReplayViewModel(application: Application) : AndroidViewModel(application) {
-    private val repo = ReplayRepository()
+    private val repo = ReplayRepository(application)
     private val controller = (application as ZRadioApp).replayController
     private val mappingStore = ReplayMappingStore(application)
 
@@ -30,6 +30,16 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
     private var stationsJob: Job? = null
     private var episodesJob: Job? = null
     private var focusedMode = false
+    private var playResolveJob: Job? = null
+    private var playRequestSeq = 0L
+
+    init {
+        controller.onStopped = {
+            playRequestSeq++
+            playResolveJob?.cancel()
+            playResolveJob = null
+        }
+    }
     private var focusedLinks: Map<ReplayPlatform, ReplaySourceRef> = emptyMap()
 
     /** 从顶栏/车机「回放」进入：浏览平台完整目录。 */
@@ -247,10 +257,28 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun playEpisode(episode: ReplayEpisode) {
-        controller.play(episode, _uiState.value.selectedStation?.name.orEmpty())
+        val stationName = _uiState.value.selectedStation?.name.orEmpty()
+        playResolveJob?.cancel()
+        val seq = ++playRequestSeq
+        if (episode.platform != ReplayPlatform.QINGTING) {
+            controller.play(episode, stationName)
+            return
+        }
+        controller.markBuffering(episode, stationName)
+        playResolveJob = viewModelScope.launch {
+            val resolved = repo.resolveQingtingForPlay(episode)
+            if (seq != playRequestSeq) return@launch
+            controller.play(resolved, stationName)
+        }
     }
 
-    fun togglePlayback() = controller.toggle()
+    fun togglePlayback() {
+        if (playResolveJob?.isActive == true) {
+            controller.stop()
+            return
+        }
+        controller.toggle()
+    }
 
     fun pausePlayback() = controller.pause()
 
@@ -258,7 +286,11 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
 
     fun skipBy(deltaMs: Long) = controller.skipBy(deltaMs)
 
-    fun closeReplay() = controller.stop()
+    fun closeReplay() {
+        playRequestSeq++
+        playResolveJob?.cancel()
+        controller.stop()
+    }
 
     private fun friendly(e: Throwable): String {
         val msg = e.message?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName
