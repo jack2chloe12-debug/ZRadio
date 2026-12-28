@@ -256,6 +256,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
 
     fun seekTo(positionMs: Long) = controller.seekTo(positionMs)
 
+    fun skipBy(deltaMs: Long) = controller.skipBy(deltaMs)
+
     fun closeReplay() = controller.stop()
 
     private fun friendly(e: Throwable): String {

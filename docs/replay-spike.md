@@ -149,3 +149,25 @@
 | v2 底部回放 dock | v2 正在回放页 | v2 车机回放舞台 |
 |---|---|---|
 | ![v2 底部回放 dock](replay-spike-v2-dock.png) | ![v2 正在回放页](replay-spike-v2-now.png) | ![v2 车机回放舞台](replay-spike-v2-car.png) |
+
+## 7. v3：±5 秒快进退、dock 拖动定位、48 小时断点续播（2026-12-28）
+
+### 7.1 实现的规则
+
+- **快退/快进 5 秒**：`ReplayNowPlayingSheet` 的中央播放键两侧各加一个按钮：`快退5秒`（Replay5 图标）和 `快进5秒`（Forward5 图标），走 `ReplayController.skipBy(±5000)`；以播放器当前位置为基准，夹在 `[0, duration]`。`CarReplayStage` 同样补了这两个按钮。底栏 dock 本身不放（保持小播放条简洁）。
+- **dock 拖动定位**：`PhoneLayout.ReplayBottomDock` 的细进度线换成真正的 Material3 `Slider`；拖动时只改本地 `dragFraction` 预览，不追着每帧 seek；松手 `onValueChangeFinished` 才调用 `onReplaySeek((f*duration).toLong())` → `ReplayViewModel.seekTo` → `ReplayController.seekTo`。时间标签跟着拖动值变；`duration <= 0` 或 ERROR 时禁用。
+- **48 小时断点续播**：`ReplayProgressStore`（`SharedPreferences` 文件 `zradio_replay_progress`，独立于现有 UserPreferences）按 `episodeKey` 存 `pos` 与 `at`（unix ms）。过期按 `now - at >= 48h` 判定（与回听窗口一致），`init` 与 `load` 时清理；读到的位置 <3 秒或离结尾 <5 秒视为无意义/已播完，不续。`play(episode)` 先 `progressStore.load` → 初始 `positionMs=startAt`、`resumedFromMs`、`seekTo(startAt)` 后再准备。
+- **什么时候写**：① 每 5 秒的 ticker 记一次；② `pause()` / 播放状态变 PAUSED、`onPlayerError` 时立刻记；③ `seekTo` / `skipBy` 后立刻记；④ `stop()`（结束回放回直播 / 切到直播电台）记；`PLAYING -> ENDED` 清除。`resumedFromMs` 给正在回放页面显示绿色 `已从上次 14:36 继续` 的明面提示。
+- 设计意图：回放只有昨天/今天、最多 48 小时，所以不无限保留；以 episodeKey（`ximalaya:<programScheduledId>:<startMs>` / `qingting:<channel>:<date>:<start>:<end>`）作为键，同节目重播才恢复，不会串台。若用户从头再播完或拖到末尾结束，记录会清掉。
+
+### 7.2 模拟器复测（Android 14 AVD，no-audio）
+
+1. 北京新闻广播《话里话外》（今天 11:15–11:45，30min）回放页：中央暂停键两侧出现 `快退5秒`、`快进5秒` 按钮和对应图标（`replay-spike-v3-skip.png`）。
+2. 快退：`dumpsys media_session` position 26035ms -> 23229ms，期间播放时间过了 2.28s，等效约 -5s；快进：912040 -> 919832（经过 2.94s，等效 +5s）。
+3. dock 拖动：`SeekBar` 范围 `[11,2009][1069,2125]`；从 x=120 拖到 x=540 后，media position 51043 -> 859822，dock 显示 `14:22 / 29:59`（`replay-spike-v3-dock-drag.png`）。
+4. 断点续播：拖到 ~14:24 后 `adb shell am force-stop com.eric.zradio`，重启 app 并重新选同一集：《话里话外》不是从 0 开始，而是从 `14:42` 继续，`dumpsys media_session` position 884063；正在回放页显示 `已从上次 14:36 继续`（`replay-spike-v3-resume.png`）。`run-as com.eric.zradio cat shared_prefs/zradio_replay_progress.xml` 记录 `pos:ximalaya:514849:1798427700000 = 871554`。
+5. `ReplayProgressPolicyTest` 2 项：48h 边界过期、<3s/结尾<5s 不记。总测试 16 个测试类 66 项全部通过。
+
+| v3 ±5s 快进退 | v3 dock 拖动 | v3 48h 续播 |
+|---|---|---|
+| ![v3 ±5s](replay-spike-v3-skip.png) | ![v3 dock drag](replay-spike-v3-dock-drag.png) | ![v3 resume](replay-spike-v3-resume.png) |

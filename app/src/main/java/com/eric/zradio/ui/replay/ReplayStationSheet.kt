@@ -19,11 +19,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Forward5
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.rounded.Replay5
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -42,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -164,6 +167,7 @@ fun ReplayNowPlayingSheet(
     onDismiss: () -> Unit,
     onTogglePlayback: () -> Unit,
     onSeek: (Long) -> Unit,
+    onSkip: (Long) -> Unit,
     onStop: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
@@ -195,6 +199,11 @@ fun ReplayNowPlayingSheet(
             Box(Modifier.clip(RoundedCornerShape(8.dp)).background(palette.accentSoft).padding(horizontal = 8.dp, vertical = 3.dp)) {
                 Text("回放 · ${playback.platform?.label ?: "第三方源"} · 已结束节目", color = palette.accent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
+            val resumedFrom = playback.resumedFromMs
+            if (resumedFrom != null && resumedFrom > 0L) {
+                Spacer(Modifier.height(5.dp))
+                Text("已从上次 ${formatReplayClock(resumedFrom)} 继续", color = palette.emerald, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            }
             Spacer(Modifier.height(14.dp))
             if (isError) {
                 Text(playback.error ?: "播放失败", color = palette.coral, fontSize = 13.sp, textAlign = TextAlign.Center)
@@ -219,14 +228,38 @@ fun ReplayNowPlayingSheet(
                 Text(formatReplayClock(duration), color = palette.textSecondary, fontSize = 11.sp)
             }
             Spacer(Modifier.height(12.dp))
-            Box(Modifier.size(68.dp).clip(CircleShape).background(palette.accent).clickable(onClick = onTogglePlayback), contentAlignment = Alignment.Center) {
-                Icon(toggleIcon, contentDescription = if (playback.status == ReplayPlaybackStatus.PLAYING || playback.status == ReplayPlaybackStatus.BUFFERING) "暂停回放" else "播放回放", tint = palette.onAccent, modifier = Modifier.size(36.dp))
+            Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                ReplaySkip5Button(Icons.Rounded.Replay5, "快退5秒") { onSkip(-5_000L) }
+                Spacer(Modifier.width(24.dp))
+                Box(Modifier.size(68.dp).clip(CircleShape).background(palette.accent).clickable(onClick = onTogglePlayback), contentAlignment = Alignment.Center) {
+                    Icon(toggleIcon, contentDescription = if (playback.status == ReplayPlaybackStatus.PLAYING || playback.status == ReplayPlaybackStatus.BUFFERING) "暂停回放" else "播放回放", tint = palette.onAccent, modifier = Modifier.size(36.dp))
+                }
+                Spacer(Modifier.width(24.dp))
+                ReplaySkip5Button(Icons.Rounded.Forward5, "快进5秒") { onSkip(5_000L) }
             }
             Spacer(Modifier.height(14.dp))
             Box(Modifier.clip(RoundedCornerShape(14.dp)).border(1.dp, palette.border, RoundedCornerShape(14.dp)).clickable(onClick = onStop).padding(horizontal = 18.dp, vertical = 9.dp)) {
                 Text("结束回放，回到直播", color = palette.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
+    }
+}
+
+@Composable
+private fun ReplaySkip5Button(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val palette = LocalRadioPalette.current
+    Column(
+        modifier = Modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier.size(46.dp).clip(CircleShape).background(palette.card).border(1.dp, palette.border, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = label, tint = palette.textPrimary, modifier = Modifier.size(26.dp))
+        }
+        Spacer(Modifier.height(2.dp))
+        Text(label, color = palette.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

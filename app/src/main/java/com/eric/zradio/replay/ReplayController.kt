@@ -34,9 +34,11 @@ import com.eric.zradio.player.RadioPlaybackService
 class ReplayController(context: Context) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val progressStore = ReplayProgressStore(appContext)
     private var player: ExoPlayer? = null
     private var current: ReplayEpisode? = null
     private var ticker: Job? = null
+    private var lastProgressSaveAtMs = 0L
 
     private val _state = MutableStateFlow(ReplayPlaybackState())
     val state: StateFlow<ReplayPlaybackState> = _state.asStateFlow()
@@ -50,6 +52,7 @@ class ReplayController(context: Context) {
         override fun onPlayerError(error: PlaybackException) {
             val ep = current ?: return
             ticker?.cancel()
+            rememberProgress(ep)
             _state.update {
                 if (it.episodeKey == ep.key) it.copy(status = ReplayPlaybackStatus.ERROR, error = friendlyError(error)) else it
             }
@@ -81,6 +84,9 @@ class ReplayController(context: Context) {
 
     fun play(episode: ReplayEpisode, stationName: String) {
         val p = ensurePlayer()
+        current?.takeIf { it.key != episode.key }?.let { rememberProgress(it) }
+        val savedResume = progressStore.load(episode.key, episode.durationMs)
+        val startAt = savedResume ?: 0L
         current = episode
         _state.value = ReplayPlaybackState(
             episodeKey = episode.key,
@@ -90,9 +96,11 @@ class ReplayController(context: Context) {
             timeLabel = episode.timeLabel,
             platform = episode.platform,
             status = ReplayPlaybackStatus.BUFFERING,
-            positionMs = 0L,
-            durationMs = episode.durationMs
+            positionMs = startAt,
+            durationMs = episode.durationMs,
+            resumedFromMs = savedResume
         )
+        lastProgressSaveAtMs = 0L
         val item = MediaItem.Builder()
             .setMediaId(episode.key)
             .setUri(episode.audioUrl)
@@ -105,6 +113,7 @@ class ReplayController(context: Context) {
             )
             .build()
         p.setMediaItem(item)
+        if (startAt > 0L) p.seekTo(startAt)
         p.prepare()
         p.playWhenReady = true
         RadioPlaybackService.requestReplayPlayer(appContext)
@@ -123,7 +132,7 @@ class ReplayController(context: Context) {
             }
             ReplayPlaybackStatus.ENDED -> {
                 p.seekTo(0L)
-                _state.update { it.copy(status = ReplayPlaybackStatus.BUFFERING, positionMs = 0L, error = null) }
+                _state.update { it.copy(status = ReplayPlaybackStatus.BUFFERING, positionMs = 0L, error = null, resumedFromMs = null) }
                 p.playWhenReady = true
                 startTicker()
             }
@@ -141,7 +150,7 @@ class ReplayController(context: Context) {
 
     fun seekTo(positionMs: Long) {
         val p = player ?: return
-        if (current == null) return
+        val ep = current ?: return
         val duration = _state.value.durationMs
         val target = if (duration > 0L) positionMs.coerceIn(0L, duration) else positionMs.coerceAtLeast(0L)
         p.seekTo(target)
@@ -149,11 +158,28 @@ class ReplayController(context: Context) {
             val nextStatus = if (it.status == ReplayPlaybackStatus.ENDED) ReplayPlaybackStatus.PAUSED else it.status
             it.copy(positionMs = target, status = nextStatus)
         }
+        rememberProgress(ep, target)
+    }
+
+    /** 快退/快进固定步长；边界夹在 [0, duration]。 */
+    fun skipBy(deltaMs: Long) {
+        val p = player ?: return
+        val ep = current ?: return
+        val duration = _state.value.durationMs.takeIf { it > 0L } ?: ep.durationMs
+        val base = p.currentPosition.takeIf { it >= 0L } ?: _state.value.positionMs
+        val target = (base + deltaMs).coerceIn(0L, duration.coerceAtLeast(0L))
+        p.seekTo(target)
+        _state.update {
+            if (it.episodeKey != ep.key) it
+            else it.copy(positionMs = target, status = if (it.status == ReplayPlaybackStatus.ENDED) ReplayPlaybackStatus.PAUSED else it.status)
+        }
+        rememberProgress(ep, target)
     }
 
     fun stop() {
         ticker?.cancel()
         ticker = null
+        current?.let { rememberProgress(it) }
         val p = player
         current = null
         runCatching {
@@ -197,6 +223,11 @@ class ReplayController(context: Context) {
             if (it.episodeKey != ep.key) it
             else it.copy(positionMs = if (reported > 0L) pos.coerceAtMost(reported) else pos, durationMs = reported)
         }
+        val now = System.currentTimeMillis()
+        if (now - lastProgressSaveAtMs >= PROGRESS_SAVE_INTERVAL_MS) {
+            lastProgressSaveAtMs = now
+            rememberProgress(ep, pos)
+        }
     }
 
     private fun sync() {
@@ -231,6 +262,19 @@ class ReplayController(context: Context) {
             ticker?.cancel()
             ticker = null
         }
+        if (status == ReplayPlaybackStatus.ENDED) progressStore.clear(ep.key)
+        else if (status == ReplayPlaybackStatus.PAUSED) rememberProgress(ep, pos)
+    }
+
+    private fun rememberProgress(ep: ReplayEpisode, fallbackPositionMs: Long = _state.value.positionMs) {
+        val p = player
+        val pos = (p?.currentPosition?.takeIf { it >= 0L } ?: fallbackPositionMs).coerceAtLeast(0L)
+        val dur = _state.value.durationMs.takeIf { it > 0L } ?: ep.durationMs
+        progressStore.save(ep.key, pos, dur)
+    }
+
+    private companion object {
+        const val PROGRESS_SAVE_INTERVAL_MS = 5_000L
     }
 
     private fun friendlyError(error: PlaybackException): String {

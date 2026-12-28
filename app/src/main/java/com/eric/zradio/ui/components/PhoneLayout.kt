@@ -63,6 +63,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -136,7 +138,8 @@ fun PhoneLayout(
     onOpenSettings: () -> Unit,
     onOpenAddCustom: () -> Unit,
     onToggleCarMode: () -> Unit,
-    onCycleTheme: () -> Unit
+    onCycleTheme: () -> Unit,
+    onReplaySeek: (Long) -> Unit = {}
 ) {
     val palette = LocalRadioPalette.current
     val playback = state.playback
@@ -552,7 +555,8 @@ fun PhoneLayout(
             onNext = onNext,
             onPrev = onPrev,
             onOpenLines = onOpenLines,
-            onOpenSleep = onOpenSleep
+            onOpenSleep = onOpenSleep,
+            onReplaySeek = onReplaySeek
         )
     }
 }
@@ -842,7 +846,8 @@ private fun BottomPlayerDock(
     onNext: () -> Unit,
     onPrev: () -> Unit,
     onOpenLines: () -> Unit,
-    onOpenSleep: () -> Unit
+    onOpenSleep: () -> Unit,
+    onReplaySeek: (Long) -> Unit
 ) {
     val palette = LocalRadioPalette.current
     val haptic = LocalHapticFeedback.current
@@ -851,7 +856,7 @@ private fun BottomPlayerDock(
     val isPlaying = pb.status is PlaybackStatus.Playing
     val replay = state.replayPlayback
     if (replay.isEngaged) {
-        ReplayBottomDock(replay, onExpand, onTogglePlayPause)
+        ReplayBottomDock(replay, onExpand, onTogglePlayPause, onReplaySeek)
         return
     }
 
@@ -1114,11 +1119,14 @@ private fun dockInfoCandidates(state: RadioUiState, st: Station?, pb: PlaybackSn
 private fun ReplayBottomDock(
     playback: ReplayPlaybackState,
     onExpand: () -> Unit,
-    onTogglePlayPause: () -> Unit
+    onTogglePlayPause: () -> Unit,
+    onSeek: (Long) -> Unit
 ) {
     val palette = LocalRadioPalette.current
     val duration = playback.durationMs
-    val fraction = if (duration > 0L) (playback.positionMs.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
+    var dragFraction by remember(playback.episodeKey) { mutableStateOf<Float?>(null) }
+    val fraction = dragFraction ?: if (duration > 0L) (playback.positionMs.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
+    val shownPosition = if (dragFraction != null && duration > 0L) ((dragFraction ?: 0f) * duration).toLong() else playback.positionMs
     val active = playback.status == ReplayPlaybackStatus.PLAYING || playback.status == ReplayPlaybackStatus.BUFFERING
     val statusPrefix = when (playback.status) {
         ReplayPlaybackStatus.PLAYING -> "正在回放"
@@ -1164,13 +1172,28 @@ private fun ReplayBottomDock(
                     Text("$statusPrefix · $meta", color = if (playback.status == ReplayPlaybackStatus.ERROR) palette.coral else palette.textSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            Spacer(Modifier.height(5.dp))
-            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(palette.border)) {
-                Box(Modifier.fillMaxWidth(fraction).height(3.dp).background(palette.accent))
-            }
-            Spacer(Modifier.height(3.dp))
+            Slider(
+                value = fraction,
+                onValueChange = { dragFraction = it },
+                onValueChangeFinished = {
+                    val f = dragFraction
+                    if (f != null && duration > 0L) onSeek((f * duration).toLong())
+                    dragFraction = null
+                },
+                enabled = duration > 0L && playback.status != ReplayPlaybackStatus.ERROR,
+                valueRange = 0f..1f,
+                colors = SliderDefaults.colors(
+                    thumbColor = palette.accent,
+                    activeTrackColor = palette.accent,
+                    inactiveTrackColor = palette.border,
+                    disabledThumbColor = palette.textDim,
+                    disabledActiveTrackColor = palette.textDim.copy(alpha = 0.45f),
+                    disabledInactiveTrackColor = palette.border
+                ),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp)
+            )
             Row(Modifier.fillMaxWidth()) {
-                Text(formatClockSec(playback.positionMs), color = palette.textSecondary, fontSize = 10.sp)
+                Text(formatClockSec(shownPosition), color = palette.textSecondary, fontSize = 10.sp)
                 Spacer(Modifier.weight(1f))
                 Text(formatClockSec(playback.durationMs), color = palette.textSecondary, fontSize = 10.sp)
             }

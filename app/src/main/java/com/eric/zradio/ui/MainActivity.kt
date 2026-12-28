@@ -276,7 +276,8 @@ class MainActivity : ComponentActivity() {
                         onOpenSettings = { showSettings = true },
                         onOpenAddCustom = { showAddCustom = true },
                         onToggleCarMode = { viewModel.setCarModeOption(CarModeOption.ON) },
-                        onCycleTheme = viewModel::cycleTheme
+                        onCycleTheme = viewModel::cycleTheme,
+                        onReplaySeek = replayViewModel::seekTo
                     )
                 }
 
@@ -287,6 +288,7 @@ class MainActivity : ComponentActivity() {
                             onDismiss = { showNowPlaying = false },
                             onTogglePlayback = replayViewModel::togglePlayback,
                             onSeek = replayViewModel::seekTo,
+                            onSkip = replayViewModel::skipBy,
                             onStop = {
                                 replayViewModel.closeReplay()
                                 showNowPlaying = false

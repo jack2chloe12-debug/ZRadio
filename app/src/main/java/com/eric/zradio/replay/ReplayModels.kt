@@ -60,7 +60,9 @@ data class ReplayPlaybackState(
     val status: ReplayPlaybackStatus = ReplayPlaybackStatus.IDLE,
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
-    val error: String? = null
+    val error: String? = null,
+    /** 本次从上次中断位置续播时的起点；null 表示从 0 开始。 */
+    val resumedFromMs: Long? = null
 ) {
     val isPlaying: Boolean get() = status == ReplayPlaybackStatus.PLAYING
     val isEngaged: Boolean get() = status != ReplayPlaybackStatus.IDLE

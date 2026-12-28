@@ -37,12 +37,14 @@ import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Forward5
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Replay5
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -959,9 +961,15 @@ private fun CarReplayStage(
                     Text(formatReplayClockCar(duration), color = palette.textSecondary, fontSize = 12.sp)
                 }
                 Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { onReplaySeek((playback.positionMs - 5_000L).coerceAtLeast(0L)) }, modifier = Modifier.size(58.dp)) {
+                        Icon(Icons.Rounded.Replay5, contentDescription = "快退5秒", tint = palette.textPrimary, modifier = Modifier.size(38.dp))
+                    }
                     Box(Modifier.size(76.dp).clip(CircleShape).background(palette.accent).clickable(onClick = onTogglePlayPause), contentAlignment = Alignment.Center) {
                         Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = if (active) "暂停回放" else "播放回放", tint = palette.onAccent, modifier = Modifier.size(38.dp))
+                    }
+                    IconButton(onClick = { onReplaySeek((playback.positionMs + 5_000L).coerceAtMost(duration.coerceAtLeast(0L))) }, modifier = Modifier.size(58.dp)) {
+                        Icon(Icons.Rounded.Forward5, contentDescription = "快进5秒", tint = palette.textPrimary, modifier = Modifier.size(38.dp))
                     }
                 }
             }
