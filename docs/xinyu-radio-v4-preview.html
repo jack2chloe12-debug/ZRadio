@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心遇电台 · 方案 A 交互重构与完整视觉定稿预览</title>
+<style>
+  :root {
+    --shell-bg: #070a0f;
+    --shell-line: rgba(255,255,255,0.075);
+    --shell-ink: #eef3fa;
+    --shell-muted: #8b99ae;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 24px 28px;
+    background: var(--shell-bg); color: var(--shell-ink);
+    font-family: "PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Top interactive bar */
+  .ctrl {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; border-radius: 15px;
+    background: #10141d; border: 1px solid var(--shell-line);
+  }
+  .ctrl h1 { margin: 0; font-size: 16.5px; font-weight: 700; }
+  .ctrl p { margin: 3px 0 0; font-size: 12px; color: var(--shell-muted); }
+  .ctrl-right { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #090c12; border: 1px solid rgba(255,255,255,0.07); }
+  .seg button {
+    border: 0; background: transparent; color: #8c9ab0; cursor: pointer;
+    padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; transition: all .16s;
+  }
+  .seg button.on { background: rgba(94,168,255,0.16); color: #93c5fd; }
+
+  /* System A Tokens: 1mm Matte Micro-Depth + Ice Blue */
+  .sys {
+    --bg-grad: linear-gradient(180deg, #0e1219 0%, #0b0e14 100%);
+    --panel: linear-gradient(180deg, #151a24 0%, #121720 100%);
+    --card: linear-gradient(180deg, #1b212d 0%, #171d28 100%);
+    --card-hi: linear-gradient(180deg, #1e2838 0%, #192231 100%);
+    --well: #0f131b;
+    --rim: rgba(255,255,255,0.068);
+    --rim-top: rgba(255,255,255,0.12);
+    --shadow-sm: 0 2px 5px rgba(0,0,0,0.20);
+    --shadow-md: 0 3px 10px rgba(0,0,0,0.24);
+    --ink: #f1f5fb;
+    --sub: #98a6bc;
+    --dim: #79879c;
+    --ice: #5ea8ff;
+    --ice-soft: rgba(94,168,255,0.14);
+    --ice-btn: linear-gradient(180deg, #428ae8 0%, #397fd9 100%);
+    --ice-btn-rim: rgba(255,255,255,0.15);
+    --ice-btn-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    --ok: #34d399;
+    --dock-bg: linear-gradient(180deg, #171c26 0%, #12161f 100%);
+    --dock-env: linear-gradient(180deg, #0c1017 0%, #10141c 100%);
+    --chip-bg: rgba(255,255,255,0.045);
+  }
+  .sys.light {
+    --bg-grad: linear-gradient(180deg, #e7eef6 0%, #eef3f9 100%);
+    --panel: linear-gradient(180deg, #f8fafd 0%, #f3f6fb 100%);
+    --card: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    --card-hi: linear-gradient(180deg, #eef5ff 0%, #e6f0fe 100%);
+    --well: #e5ecf4;
+    --rim: rgba(15,28,48,0.08);
+    --rim-top: rgba(255,255,255,0.96);
+    --shadow-sm: 0 1px 4px rgba(15,28,48,0.06);
+    --shadow-md: 0 3px 9px rgba(15,28,48,0.08);
+    --ink: #121f33;
+    --sub: #3e4f68;
+    --dim: #5d6e87;
+    --ice: #256ee0;
+    --ice-soft: rgba(37,110,224,0.11);
+    --ice-btn: linear-gradient(180deg, #3379e8 0%, #296cd9 100%);
+    --ice-btn-rim: rgba(255,255,255,0.24);
+    --ice-btn-shadow: 0 2px 6px rgba(18,38,74,0.14);
+    --ok: #059669;
+    --dock-bg: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+    --dock-env: linear-gradient(180deg, #e3ebf3 0%, #edf2f7 100%);
+    --chip-bg: rgba(18,31,51,0.045);
+  }
+
+  .board {
+    border-radius: 22px; padding: 18px 20px 20px;
+    background: var(--bg-grad); border: 1px solid var(--rim);
+    color: var(--ink); display: flex; flex-direction: column; gap: 16px;
+  }
+
+  /* Row 1: Identity + Left Dock + Interaction Map */
+  .top-row { display: grid; grid-template-columns: 310px 245px 1fr; gap: 14px; align-items: stretch; }
+  .id-card {
+    border-radius: 17px; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .main-icon { width: 76px; height: 76px; flex: 0 0 76px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); }
+  .brand-meta { display: flex; flex-direction: column; gap: 4px; }
+  .brand-kicker { font-size: 11px; font-weight: 600; color: var(--ice); letter-spacing: 0.4px; }
+  .brand-name { font-size: 21px; font-weight: 700; letter-spacing: 1px; line-height: 1.15; }
+  .brand-desc { font-size: 11.5px; color: var(--sub); line-height: 1.45; }
+
+  .dock-box {
+    border-radius: 17px; padding: 12px 14px;
+    background: var(--dock-env); border: 1px solid var(--rim);
+    display: flex; align-items: center; gap: 13px;
+  }
+  .xy-rail {
+    width: 62px; flex: 0 0 62px; border-radius: 16px; padding: 9px 7px;
+    background: var(--dock-bg); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .xy-app { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .xy-app-wrap { position: relative; display: flex; align-items: center; }
+  .xy-ind { position: absolute; left: -9px; width: 3px; height: 18px; border-radius: 2px; background: var(--ice); }
+  .dock-txt { display: flex; flex-direction: column; gap: 4px; }
+  .dock-txt strong { font-size: 12.5px; }
+  .dock-txt span { font-size: 11px; color: var(--sub); line-height: 1.45; }
+
+  .logic-card {
+    border-radius: 17px; padding: 13px 16px;
+    background: var(--panel); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start;
+  }
+  .l-col { display: flex; flex-direction: column; gap: 4px; }
+  .l-col strong { font-size: 12px; color: var(--ice); }
+  .l-col span { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
+
+  /* Row 2: Car 2-Column + Phone Portrait */
+  .devices { display: grid; grid-template-columns: 1.72fr 0.78fr; gap: 16px; align-items: stretch; }
+  .dev-wrap { display: flex; flex-direction: column; gap: 7px; }
+  .dev-label { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; font-size: 12px; color: var(--sub); }
+  .dev-label strong { font-size: 13px; color: var(--ink); }
+
+  /* Car Landscape */
+  .car {
+    height: 556px; border-radius: 22px; padding: 14px;
+    background: var(--well); border: 1px solid var(--rim);
+    display: grid; grid-template-columns: 40% 1fr; gap: 14px;
+    overflow: hidden;
+  }
+  /* Left Primary Driving Stage */
+  .stage {
+    border-radius: 18px; padding: 16px 18px 14px;
+    background: var(--card); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-md);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stage-brand { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: 0.4px; }
+  .tiny-ic { width: 20px; height: 20px; border-radius: 5.5px; overflow: hidden; }
+  /* Clickable Line-Switch Status Pill (status + action merged!) */
+  .line-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px;
+    background: var(--chip-bg); border: 1px solid var(--rim);
+    font-size: 11.5px; font-weight: 600; color: var(--sub);
+    font-family: ui-monospace,Consolas,monospace;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+  .stage-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; padding: 4px 0; }
+  .freq-row { display: flex; align-items: baseline; gap: 6px; }
+  .freq-u { font-size: 13px; font-weight: 700; color: var(--ice); font-family: ui-monospace,Consolas,monospace; }
+  .freq-v { font-size: 46px; font-weight: 700; letter-spacing: -1px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hero-name { font-size: 21px; font-weight: 700; margin-top: 2px; }
+  .hero-prog {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px;
+    background: var(--ice-soft); color: var(--ice); font-size: 11.5px; font-weight: 600;
+  }
+  .tuner-box { width: 100%; height: 48px; margin-top: 6px; }
+
+  .stage-bottom { display: flex; flex-direction: column; gap: 14px; }
+  .transport { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .t-skip {
+    width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--panel); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm); color: var(--ink);
+  }
+  .t-play {
+    width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--ice-btn); border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: inset 0 1px 0 var(--ice-btn-rim), var(--ice-btn-shadow); color: #fff;
+  }
+  .stage-tools {
+    display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 12px;
+    border-top: 1px solid var(--rim);
+  }
+  .tool-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 600; color: var(--sub);
+  }
+  .tool-btn.on { color: var(--ice); }
+
+  /* Right Station Directory */
+  .dir {
+    border-radius: 18px; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  }
+  .dir-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rim); padding-bottom: 10px; gap: 10px; }
+  .dir-tabs { display: flex; align-items: center; gap: 16px; }
+  .dir-tab { position: relative; font-size: 14px; font-weight: 600; color: var(--sub); padding-bottom: 3px; cursor: pointer; }
+  .dir-tab.on { color: var(--ink); font-weight: 700; }
+  .dir-tab.on::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -11px;
+    width: 18px; height: 2.5px; border-radius: 2px; background: var(--ice);
+  }
+  .dir-top-acts { display: flex; align-items: center; gap: 10px; }
+  .txt-act {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+    color: var(--sub); padding: 4px 8px; border-radius: 8px; background: var(--chip-bg);
+  }
+
+  /* Context-Aware Action Bar (Zero hidden functions!) */
+  .ctx-bar {
+    display: flex; align-items: center; gap: 8px; min-height: 34px;
+  }
+  .ctx-chip {
+    display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 9px;
+    background: var(--chip-bg); border: 1px solid var(--rim);
+    font-size: 12px; font-weight: 600; color: var(--sub); white-space: nowrap;
+  }
+  .ctx-chip.on { background: var(--ice-soft); border-color: transparent; color: var(--ice); }
+  .ctx-search {
+    flex: 1; height: 32px; border-radius: 9px; padding: 0 10px;
+    background: var(--well); border: 1px solid var(--rim);
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim);
+  }
+  .ctx-meta { margin-left: auto; font-size: 11.5px; color: var(--dim); white-space: nowrap; }
+
+  /* Station Rows (Clean single-line name, NO truncation clutter) */
+  .st-list { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden; }
+  .st-row {
+    position: relative; height: 58px; border-radius: 13px; padding: 0 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .st-row.on {
+    background: var(--card-hi); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-sm);
+  }
+  .st-row.on::before {
+    content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--ice);
+  }
+  .st-freq {
+    width: 60px; flex: 0 0 60px; display: flex; align-items: baseline; gap: 3px;
+    font-family: ui-monospace,Consolas,monospace;
+  }
+  .st-freq .u { font-size: 9.5px; font-weight: 700; color: var(--dim); }
+  .st-freq .n { font-size: 14px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .st-row.on .st-freq .u, .st-row.on .st-freq .n { color: var(--ice); }
+  .st-title { flex: 1; font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-row.on .st-title { font-weight: 700; }
+  .st-end { display: flex; align-items: center; gap: 12px; color: var(--dim); }
+  .st-end .fav-on { color: var(--ice); }
+
+  /* Phone Portrait (All primary controls visible, zero hidden core features) */
+  .phone {
+    height: 556px; border-radius: 26px; padding: 13px 14px 12px;
+    background: var(--well); border: 1px solid var(--rim);
+    display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  }
+  .ph-top { display: flex; align-items: center; justify-content: space-between; }
+  .ph-brand { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; letter-spacing: 0.4px; }
+  .ph-acts { display: flex; align-items: center; gap: 11px; color: var(--sub); }
+  .ph-acts .on { color: var(--ice); }
+
+  .ph-search {
+    height: 34px; border-radius: 10px; padding: 0 11px;
+    background: var(--panel); border: 1px solid var(--rim);
+    display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--dim);
+  }
+  .ph-tabs { display: flex; gap: 14px; padding: 2px 2px 6px; border-bottom: 1px solid var(--rim); font-size: 13px; font-weight: 600; color: var(--sub); }
+  .ph-tabs span { position: relative; cursor: pointer; }
+  .ph-tabs span.on { color: var(--ink); font-weight: 700; }
+  .ph-tabs span.on::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -7px;
+    width: 14px; height: 2.5px; border-radius: 2px; background: var(--ice);
+  }
+  .ph-ctx { display: flex; align-items: center; gap: 6px; }
+  .ph-ctx .ctx-chip { height: 27px; padding: 0 9px; font-size: 11px; border-radius: 8px; }
+  .ph-sched {
+    display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px;
+    background: var(--ice-soft); color: var(--ice); font-size: 11px; font-weight: 600;
+  }
+  .ph-list { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  .ph-list .st-row { height: 46px; padding: 0 10px; gap: 9px; border-radius: 11px; }
+  .ph-list .st-freq { width: 50px; flex: 0 0 50px; }
+  .ph-list .st-freq .n { font-size: 12.5px; }
+  .ph-list .st-title { font-size: 14px; }
+
+  /* Phone Bottom Dock: LEFT full 3-key transport + RIGHT station & freq + BOTTOM line pill + timer */
+  .ph-dock {
+    border-radius: 16px; padding: 10px 12px 9px;
+    background: var(--card); border: 1px solid var(--rim);
+    box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-md);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ph-dock-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ph-trans { display: flex; align-items: center; gap: 7px; }
+  .ph-skip {
+    width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--panel); border: 1px solid var(--rim); color: var(--ink);
+  }
+  .ph-play {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--ice-btn); color: #fff;
+    box-shadow: inset 0 1px 0 var(--ice-btn-rim), var(--shadow-sm);
+  }
+  .ph-info { flex: 1; min-width: 0; text-align: right; }
+  .ph-info .t { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-info .f { font-size: 11px; font-weight: 700; color: var(--ice); font-family: ui-monospace,Consolas,monospace; margin-top: 1px; }
+  .ph-dock-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--rim); }
+  .ph-foot-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+    color: var(--sub); font-family: ui-monospace,Consolas,monospace;
+  }
+  .ph-foot-timer { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ice); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ctrl">
+    <div>
+      <h1>心遇电台 · 方案 A（精密调频标尺 · 1mm 微浮层）完整交互定稿</h1>
+      <p>高频功能全部回归一级直达 · 状态即入口（点线路胶囊直接切线）· 语境栏随「收藏 / 全部 / 自定义」智能切换</p>
+    </div>
+    <div class="ctrl-right">
+      <div class="seg" id="segTab">
+        <button class="on" data-tab="fav">当前：收藏 Tab（排序 + 仅收藏切台）</button>
+        <button data-tab="all">当前：全部 Tab（常驻搜索 + 分类快筛）</button>
+        <button data-tab="custom">当前：自定义 Tab（+ 添加直达）</button>
+      </div>
+      <div class="seg" id="segTheme">
+        <button class="on" data-theme="dark">夜间 · 极光深空</button>
+        <button data-theme="light">日间 · 晴空晨雾</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="board sys" id="board">
+    <!-- Row 1: Brand Identity + Dock + Interaction Logic Summary -->
+    <div class="top-row">
+      <div class="id-card">
+        <div class="main-icon" id="heroIcon"></div>
+        <div class="brand-meta">
+          <div class="brand-kicker">定名 · 方案 A 升级版</div>
+          <div class="brand-name">心遇电台</div>
+          <div class="brand-desc">频率恰好对上的那一刻相遇 · 7 根声波律动刻度 + 居中冰蓝游标</div>
+        </div>
+      </div>
+
+      <div class="dock-box">
+        <div class="xy-rail">
+          <div class="xy-app"><svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#2f7cf6"/><path d="M32 16 L44 46 L32 40 L20 46 Z" fill="#fff"/></svg></div>
+          <div class="xy-app-wrap"><div class="xy-ind"></div><div class="xy-app" id="dockIcon"></div></div>
+          <div class="xy-app"><svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#189e70"/><circle cx="27" cy="40" r="6.5" fill="#fff"/><path d="M33.5 40 V21 L45 18.5 V36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40.5" cy="36" r="5" fill="#fff"/></svg></div>
+        </div>
+        <div class="dock-txt">
+          <strong>星愿左 Dock 实景</strong>
+          <span>克制 1mm 哑光微浮层，与原厂图标视觉份量一致。</span>
+        </div>
+      </div>
+
+      <div class="logic-card">
+        <div class="l-col">
+          <strong>① 高频操作全在一级</strong>
+          <span>车机：播控、切线、收藏、节目单、定时、排序、仅收藏切台全一步直达；手机：常驻搜索 + 底部三键/切线/定时零隐藏。</span>
+        </div>
+        <div class="l-col">
+          <strong>② 状态即入口，消灭重复键</strong>
+          <span>「● HLS·L1·92ms ▾」既看延迟又直接点开切线；「节目单」高亮即表示自动换台已开，不堆多余说明文字。</span>
+        </div>
+        <div class="l-col">
+          <strong>③ 语境条按场景自动给工具</strong>
+          <span>收藏页直接给「排序 + 仅收藏切台」；全部页给「搜索 + 类型筛选」；自定义页给「＋ 添加电台」，绝不让人翻菜单。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Car Landscape + Phone Portrait -->
+    <div class="devices">
+      <!-- Car Landscape -->
+      <div class="dev-wrap">
+        <div class="dev-label"><strong>车机横屏 · 左主驾控台（40%）+ 右选台工作区（60%）</strong><span>离主驾最近放超大播控 · 状态胶囊一点切线 · 语境栏直接排序/筛选</span></div>
+        <div class="car">
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-brand"><div class="tiny-ic" id="stageTinyIcon"></div><span>心遇电台</span></div>
+              <div class="line-pill"><span class="live-dot"></span><span>HLS · L1 · 92ms ▾</span></div>
+            </div>
+            <div class="stage-hero">
+              <div class="freq-row"><span class="freq-u">FM</span><span class="freq-v">105.2</span></div>
+              <div class="hero-name">羊城交通广播</div>
+              <div class="hero-prog"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v4.8l3 1.6"/></svg><span>09:00 自动切 · 广东新闻</span></div>
+              <div class="tuner-box" id="stageTuner"></div>
+            </div>
+            <div class="stage-bottom">
+              <div class="transport">
+                <div class="t-skip"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 6.5h2v11h-2zm3.5 5.5l7.5 5.5v-11z"/></svg></div>
+                <div class="t-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6.8" y="5.2" width="3.6" height="13.6" rx="1.4"/><rect x="13.6" y="5.2" width="3.6" height="13.6" rx="1.4"/></svg></div>
+                <div class="t-skip"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 6.5h2v11h-2zM6.5 17.5L14 12 6.5 6.5z"/></svg></div>
+              </div>
+              <div class="stage-tools">
+                <div class="tool-btn on"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg><span>已收藏</span></div>
+                <div class="tool-btn on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.8"/><path d="M12 7.5v4.8l3 1.7"/></svg><span>节目单</span></div>
+                <div class="tool-btn on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.5 7.5 0 1 0 9.2 9.2z"/></svg><span>30m</span></div>
+                <div class="tool-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.8"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2M6.7 6.7l1.4 1.4M15.9 15.9l1.4 1.4M17.3 6.7l-1.4 1.4M8.1 15.9l-1.4 1.4"/></svg><span>设置</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Directory -->
+          <div class="dir">
+            <div class="dir-top">
+              <div class="dir-tabs" id="carTabs">
+                <span class="dir-tab on" data-t="fav">收藏</span>
+                <span class="dir-tab" data-t="recent">最近</span>
+                <span class="dir-tab" data-t="all">全部</span>
+                <span class="dir-tab" data-t="cn">大陆</span>
+                <span class="dir-tab" data-t="hk">港澳</span>
+                <span class="dir-tab" data-t="tw">台湾</span>
+                <span class="dir-tab" data-t="custom">自定义</span>
+              </div>
+              <div class="dir-top-acts">
+                <span class="txt-act"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>昼夜</span>
+                <span class="txt-act">手机版</span>
+              </div>
+            </div>
+
+            <!-- Context-aware bar -->
+            <div class="ctx-bar" id="carCtxBar"></div>
+
+            <!-- Clean Station List -->
+            <div class="st-list">
+              <div class="st-row on">
+                <div class="st-freq"><span class="u">FM</span><span class="n">105.2</span></div>
+                <div class="st-title">羊城交通广播</div>
+                <div class="st-end"><span class="row-motif"></span><svg class="fav-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">106.1</span></div>
+                <div class="st-title">中国之声</div>
+                <div class="st-end"><svg class="fav-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">99.3</span></div>
+                <div class="st-title">广东音乐之声</div>
+                <div class="st-end"><svg class="fav-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">96.2</span></div>
+                <div class="st-title">广州新闻资讯广播</div>
+                <div class="st-end"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">97.1</span></div>
+                <div class="st-title">深圳飞扬 971 音乐台</div>
+                <div class="st-end"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">101.2</span></div>
+                <div class="st-title">大湾区之声</div>
+                <div class="st-end"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+              <div class="st-row">
+                <div class="st-freq"><span class="u">FM</span><span class="n">103.6</span></div>
+                <div class="st-title">广东城市之声</div>
+                <div class="st-end"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone Portrait -->
+      <div class="dev-wrap">
+        <div class="dev-label"><strong>手机竖屏 · 同源架构（高频零隐藏）</strong><span>常驻搜索 · 底部完整播控/切线/定时</span></div>
+        <div class="phone">
+          <div class="ph-top">
+            <div class="ph-brand"><div class="tiny-ic" id="phoneTinyIcon"></div><span>心遇电台</span></div>
+            <div class="ph-acts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M4.5 13l2-5a2 2 0 0 1 1.9-1.3h7.2A2 2 0 0 1 17.5 8l2 5"/><rect x="3.5" y="13" width="17" height="5" rx="2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
+              <svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v4.8l3 1.7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="2.8"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2M6.7 6.7l1.4 1.4M15.9 15.9l1.4 1.4M17.3 6.7l-1.4 1.4M8.1 15.9l-1.4 1.4"/></svg>
+            </div>
+          </div>
+          <div class="ph-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M19.5 19.5l-3.5-3.5"/></svg>
+            <span>搜台名 / 频率 / 首字母 (如 gzxw)</span>
+          </div>
+          <div class="ph-tabs" id="phoneTabs">
+            <span class="on" data-t="fav">收藏</span>
+            <span data-t="recent">最近</span>
+            <span data-t="all">全部</span>
+            <span data-t="cn">大陆</span>
+            <span data-t="hk">港澳</span>
+            <span data-t="custom">自定义</span>
+          </div>
+          <div class="ph-ctx" id="phoneCtxBar"></div>
+          <div class="ph-sched">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v4.8l3 1.6"/></svg>
+            <span>下一节目 · 09:00 广东新闻广播</span>
+            <span style="margin-left:auto;opacity:.75;">›</span>
+          </div>
+          <div class="ph-list">
+            <div class="st-row on">
+              <div class="st-freq"><span class="u">FM</span><span class="n">105.2</span></div>
+              <div class="st-title">羊城交通广播</div>
+              <div class="st-end"><span class="row-motif"></span></div>
+            </div>
+            <div class="st-row">
+              <div class="st-freq"><span class="u">FM</span><span class="n">106.1</span></div>
+              <div class="st-title">中国之声</div>
+              <div class="st-end"><svg class="fav-on" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+            </div>
+            <div class="st-row">
+              <div class="st-freq"><span class="u">FM</span><span class="n">99.3</span></div>
+              <div class="st-title">广东音乐之声</div>
+              <div class="st-end"><svg class="fav-on" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+            </div>
+            <div class="st-row">
+              <div class="st-freq"><span class="u">FM</span><span class="n">96.2</span></div>
+              <div class="st-title">广州新闻资讯广播</div>
+            </div>
+            <div class="st-row">
+              <div class="st-freq"><span class="u">FM</span><span class="n">97.1</span></div>
+              <div class="st-title">深圳飞扬 971 音乐台</div>
+            </div>
+          </div>
+          <!-- Full Phone Bottom Dock: Left 3-key transport + Right info + Foot line pill & timer -->
+          <div class="ph-dock">
+            <div class="ph-dock-main">
+              <div class="ph-trans">
+                <div class="ph-skip"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 6.5h2v11h-2zm3.5 5.5l7.5 5.5v-11z"/></svg></div>
+                <div class="ph-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6.8" y="5.2" width="3.6" height="13.6" rx="1.4"/><rect x="13.6" y="5.2" width="3.6" height="13.6" rx="1.4"/></svg></div>
+                <div class="ph-skip"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 6.5h2v11h-2zM6.5 17.5L14 12 6.5 6.5z"/></svg></div>
+              </div>
+              <div class="ph-info">
+                <div class="t">羊城交通广播</div>
+                <div class="f">FM 105.2 · 左右滑切台</div>
+              </div>
+            </div>
+            <div class="ph-dock-foot">
+              <div class="ph-foot-pill"><span class="live-dot"></span><span>HLS · L1 · 92ms ▾</span></div>
+              <div id="phoneMiniScale" style="flex:1;padding:0 8px;"></div>
+              <div class="ph-foot-timer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.5 7.5 0 1 0 9.2 9.2z"/></svg><span>30m</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ICON_DARK = `<svg viewBox="0 0 108 108" width="100%" height="100%">
+    <defs>
+      <linearGradient id="xdBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c222e"/><stop offset="100%" stop-color="#12161f"/></linearGradient>
+      <linearGradient id="xdNeedle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8ec5ff"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    </defs>
+    <rect width="108" height="108" fill="url(#xdBg)"/>
+    <rect x="1.5" y="1.5" width="105" height="105" rx="24" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/>
+    <line x1="22" y1="54" x2="86" y2="54" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="24" y="46" width="3.2" height="16" rx="1.6" fill="rgba(226,232,240,0.28)"/>
+    <rect x="33" y="40" width="3.2" height="28" rx="1.6" fill="rgba(226,232,240,0.44)"/>
+    <rect x="42" y="44" width="3.2" height="20" rx="1.6" fill="rgba(226,232,240,0.36)"/>
+    <rect x="62.8" y="44" width="3.2" height="20" rx="1.6" fill="rgba(226,232,240,0.36)"/>
+    <rect x="71.8" y="40" width="3.2" height="28" rx="1.6" fill="rgba(226,232,240,0.44)"/>
+    <rect x="80.8" y="46" width="3.2" height="16" rx="1.6" fill="rgba(226,232,240,0.28)"/>
+    <rect x="51.2" y="25" width="5.6" height="58" rx="2.8" fill="rgba(0,0,0,0.26)" transform="translate(0,2)"/>
+    <rect x="51.2" y="25" width="5.6" height="58" rx="2.8" fill="url(#xdNeedle)"/>
+    <rect x="52.2" y="26.2" width="3.6" height="9" rx="1.8" fill="rgba(255,255,255,0.25)"/>
+  </svg>`;
+  const ICON_LIGHT = `<svg viewBox="0 0 108 108" width="100%" height="100%">
+    <defs>
+      <linearGradient id="xlBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient>
+      <linearGradient id="xlNeedle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f96ff"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+    </defs>
+    <rect width="108" height="108" fill="url(#xlBg)"/>
+    <rect x="1.5" y="1.5" width="105" height="105" rx="24" fill="none" stroke="rgba(19,32,51,0.09)" stroke-width="1.5"/>
+    <line x1="22" y1="54" x2="86" y2="54" stroke="rgba(19,32,51,0.08)" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="24" y="46" width="3.2" height="16" rx="1.6" fill="rgba(19,32,51,0.22)"/>
+    <rect x="33" y="40" width="3.2" height="28" rx="1.6" fill="rgba(19,32,51,0.38)"/>
+    <rect x="42" y="44" width="3.2" height="20" rx="1.6" fill="rgba(19,32,51,0.30)"/>
+    <rect x="62.8" y="44" width="3.2" height="20" rx="1.6" fill="rgba(19,32,51,0.30)"/>
+    <rect x="71.8" y="40" width="3.2" height="28" rx="1.6" fill="rgba(19,32,51,0.38)"/>
+    <rect x="80.8" y="46" width="3.2" height="16" rx="1.6" fill="rgba(19,32,51,0.22)"/>
+    <rect x="51.2" y="25" width="5.6" height="58" rx="2.8" fill="rgba(19,32,51,0.14)" transform="translate(0,2)"/>
+    <rect x="51.2" y="25" width="5.6" height="58" rx="2.8" fill="url(#xlNeedle)"/>
+  </svg>`;
+
+  let curTab = "fav";
+  let curTheme = "dark";
+
+  function buildTunerSvg(light) {
+    const t1 = light ? "rgba(18,31,51,0.24)" : "rgba(255,255,255,0.24)";
+    const t2 = light ? "rgba(18,31,51,0.48)" : "rgba(255,255,255,0.50)";
+    const ice = light ? "#256ee0" : "#5ea8ff";
+    let ticks = "";
+    for (let i = 0; i <= 36; i++) {
+      if (i === 18) continue;
+      const x = 14 + i * 8;
+      const maj = i % 6 === 0;
+      const h = maj ? 16 : 9;
+      ticks += `<rect x="${x}" y="${22 - h/2}" width="1.6" height="${h}" rx="0.8" fill="${maj ? t2 : t1}"/>`;
+    }
+    return `<svg viewBox="0 0 316 48" width="100%" height="48">
+      <line x1="14" y1="22" x2="302" y2="22" stroke="${t1}" stroke-width="1"/>
+      ${ticks}
+      <rect x="156.4" y="5" width="3.2" height="34" rx="1.6" fill="${ice}"/>
+      <text x="62" y="45" fill="${t2}" font-size="9.5" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">96</text>
+      <text x="158" y="45" fill="${ice}" font-size="10" font-weight="700" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">105.2</text>
+      <text x="254" y="45" fill="${t2}" font-size="9.5" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">108</text>
+    </svg>`;
+  }
+
+  function buildMiniScale(light) {
+    const t = light ? "rgba(18,31,51,0.22)" : "rgba(255,255,255,0.22)";
+    const ice = light ? "#256ee0" : "#5ea8ff";
+    let s = "";
+    for (let i = 0; i <= 14; i++) {
+      const x = 2 + i * 6.5;
+      const h = i === 7 ? 10 : (i % 3 === 0 ? 7 : 4);
+      s += `<rect x="${x}" y="${6 - h/2}" width="${i === 7 ? 2 : 1.2}" height="${h}" rx="0.8" fill="${i === 7 ? ice : t}"/>`;
+    }
+    return `<svg viewBox="0 0 96 12" width="100%" height="12">${s}</svg>`;
+  }
+
+  function buildRowMotif(light) {
+    const ice = light ? "#256ee0" : "#5ea8ff";
+    const t = light ? "rgba(37,110,224,0.34)" : "rgba(94,168,255,0.36)";
+    return `<svg width="18" height="16" viewBox="0 0 18 16"><rect x="2" y="5" width="2" height="6" rx="1" fill="${t}"/><rect x="8" y="1.5" width="2.4" height="13" rx="1.2" fill="${ice}"/><rect x="14" y="5" width="2" height="6" rx="1" fill="${t}"/></svg>`;
+  }
+
+  function renderCtx() {
+    const carCtx = document.getElementById("carCtxBar");
+    const phCtx = document.getElementById("phoneCtxBar");
+    if (curTab === "fav") {
+      carCtx.innerHTML = `<span class="ctx-chip">↕ 排序收藏</span><span class="ctx-chip on">↻ 仅收藏切台 · 开</span><span class="ctx-meta">共 12 个收藏电台</span>`;
+      phCtx.innerHTML = `<span class="ctx-chip">↕ 排序</span><span class="ctx-chip on">↻ 仅收藏切台</span><span class="ctx-meta">长按可拖拽</span>`;
+    } else if (curTab === "all") {
+      carCtx.innerHTML = `<div class="ctx-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M19.5 19.5l-3.5-3.5"/></svg><span>搜台名 / 频率 / 首字母</span></div><span class="ctx-chip on">全部</span><span class="ctx-chip">交通</span><span class="ctx-chip">新闻</span><span class="ctx-chip">音乐</span><span class="ctx-chip">财经</span>`;
+      phCtx.innerHTML = `<span class="ctx-chip on">全部</span><span class="ctx-chip">交通</span><span class="ctx-chip">新闻</span><span class="ctx-chip">音乐</span><span class="ctx-chip">财经</span><span class="ctx-chip">文艺</span>`;
+    } else {
+      carCtx.innerHTML = `<span class="ctx-chip on">＋ 添加自定义直播流</span><span class="ctx-meta">支持 M3U8 / MP3 / AAC 直链</span>`;
+      phCtx.innerHTML = `<span class="ctx-chip on">＋ 添加自定义电台</span><span class="ctx-meta">支持 M3U8 / MP3</span>`;
+    }
+    document.querySelectorAll("#carTabs .dir-tab").forEach(el => el.classList.toggle("on", el.dataset.t === curTab));
+    document.querySelectorAll("#phoneTabs span").forEach(el => el.classList.toggle("on", el.dataset.t === curTab));
+  }
+
+  function render() {
+    const isLight = curTheme === "light";
+    document.getElementById("board").classList.toggle("light", isLight);
+    const ic = isLight ? ICON_LIGHT : ICON_DARK;
+    ["heroIcon","dockIcon","stageTinyIcon","phoneTinyIcon"].forEach(id => document.getElementById(id).innerHTML = ic);
+    document.getElementById("stageTuner").innerHTML = buildTunerSvg(isLight);
+    document.getElementById("phoneMiniScale").innerHTML = buildMiniScale(isLight);
+    document.querySelectorAll(".row-motif").forEach(el => el.innerHTML = buildRowMotif(isLight));
+    renderCtx();
+  }
+
+  document.querySelectorAll("#segTheme button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curTheme = btn.dataset.theme;
+      document.querySelectorAll("#segTheme button").forEach(b => b.classList.toggle("on", b === btn));
+      render();
+    });
+  });
+  document.querySelectorAll("#segTab button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curTab = btn.dataset.tab;
+      document.querySelectorAll("#segTab button").forEach(b => b.classList.toggle("on", b === btn));
+      render();
+    });
+  });
+
+  if (location.hash.includes("light")) {
+    curTheme = "light";
+    document.querySelectorAll("#segTheme button").forEach(b => b.classList.toggle("on", b.dataset.theme === "light"));
+  }
+  if (location.hash.includes("all")) {
+    curTab = "all";
+    document.querySelectorAll("#segTab button").forEach(b => b.classList.toggle("on", b.dataset.tab === "all"));
+  }
+  render();
+</script>
+</body>
+</html>

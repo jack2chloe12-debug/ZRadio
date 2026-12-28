@@ -3,6 +3,7 @@ package com.eric.zradio.player
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -18,6 +19,7 @@ import androidx.media3.session.MediaSessionService
 import com.eric.zradio.R
 import com.eric.zradio.ZRadioApp
 import com.eric.zradio.diag.DiagLogger
+import com.eric.zradio.replay.ReplayPlaybackStatus
 import com.eric.zradio.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -40,13 +42,10 @@ class RadioPlaybackService : MediaSessionService() {
     private var mediaSession: MediaSession? = null
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var sessionActivity: PendingIntent? = null
+    private var livePlayer: ForwardingPlayer? = null
 
-    override fun onCreate() {
-        super.onCreate()
-        val engine = (application as ZRadioApp).engine
-        val basePlayer = engine.getOrCreatePlayer()
-
-        val stationAwarePlayer = object : ForwardingPlayer(basePlayer) {
+    private fun wrapPlayer(engine: RadioEngine, basePlayer: Player): ForwardingPlayer =
+        object : ForwardingPlayer(basePlayer) {
             override fun getAvailableCommands(): Player.Commands =
                 super.getAvailableCommands().buildUpon()
                     .add(COMMAND_SEEK_TO_NEXT)
@@ -97,6 +96,21 @@ class RadioPlaybackService : MediaSessionService() {
             }
         }
 
+    override fun onCreate() {
+        super.onCreate()
+        val engine = (application as ZRadioApp).engine
+        val stationAwarePlayer = wrapPlayer(engine, engine.getOrCreatePlayer())
+        livePlayer = stationAwarePlayer
+        engine.onPlayerReplaced = { newPlayer ->
+            val wrapped = wrapPlayer(engine, newPlayer)
+            livePlayer = wrapped
+            // 回放占用 MediaSession 时，直播引擎的缓冲设置变更不能把会话抢回去。
+            if (!(application as ZRadioApp).replayController.state.value.isEngaged) {
+                mediaSession?.setPlayer(wrapped)
+            }
+            DiagLogger.log("SERVICE", "MediaSession swapped to rebuilt ExoPlayer")
+        }
+
         val openAppIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
@@ -123,6 +137,16 @@ class RadioPlaybackService : MediaSessionService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_USE_REPLAY -> {
+                useReplayPlayer()
+                return START_NOT_STICKY
+            }
+            ACTION_USE_LIVE -> {
+                useLivePlayer()
+                return START_NOT_STICKY
+            }
+        }
         if (intent?.action != ACTION_PLAY_SCHEDULED) return super.onStartCommand(intent, flags, startId)
         val key = ProgramAlarms.takeServiceKey(intent)
         val app = application as ZRadioApp
@@ -186,14 +210,33 @@ class RadioPlaybackService : MediaSessionService() {
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
 
+    /** 把同一个 MediaSession 切到 app 级回放播放器；通知渠道/锁屏卡仍由 Media3 自动管理。 */
+    private fun useReplayPlayer() {
+        val app = application as ZRadioApp
+        val p = app.replayController.playerOrNull() ?: return
+        mediaSession?.setPlayer(p)
+        mediaSession?.let(::addSession)
+        DiagLogger.log("SERVICE", "MediaSession -> replay player")
+    }
+
+    private fun useLivePlayer() {
+        val p = livePlayer ?: return
+        if (mediaSession?.player !== p) {
+            mediaSession?.setPlayer(p)
+            DiagLogger.log("SERVICE", "MediaSession -> live player")
+        }
+    }
+
     override fun onTaskRemoved(rootIntent: Intent?) {
-        val engine = (application as ZRadioApp).engine
-        if (!engine.snapshot.value.isActive) {
+        val app = application as ZRadioApp
+        val replayActive = app.replayController.state.value.isEngaged
+        if (!app.engine.snapshot.value.isActive && !replayActive) {
             stopSelf()
         }
     }
 
     override fun onDestroy() {
+        (application as? ZRadioApp)?.engine?.onPlayerReplaced = null
         serviceScope.cancel()
         mediaSession?.release()
         mediaSession = null
@@ -204,5 +247,15 @@ class RadioPlaybackService : MediaSessionService() {
     companion object {
         private const val CHANNEL_ID = "zradio2_media_playback"
         const val ACTION_PLAY_SCHEDULED = "com.eric.zradio.action.PLAY_SCHEDULED"
+        const val ACTION_USE_REPLAY = "com.eric.zradio.action.USE_REPLAY_PLAYER"
+        const val ACTION_USE_LIVE = "com.eric.zradio.action.USE_LIVE_PLAYER"
+
+        fun requestReplayPlayer(context: Context) {
+            runCatching { context.startService(Intent(context, RadioPlaybackService::class.java).setAction(ACTION_USE_REPLAY)) }
+        }
+
+        fun requestLivePlayer(context: Context) {
+            runCatching { context.startService(Intent(context, RadioPlaybackService::class.java).setAction(ACTION_USE_LIVE)) }
+        }
     }
 }

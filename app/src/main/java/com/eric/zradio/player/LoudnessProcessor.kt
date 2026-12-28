@@ -43,6 +43,7 @@ class LoudnessProcessor : BaseAudioProcessor() {
     private var rampGain = 1f
     private var gainStep = 0f
     private var configured = false
+    private var chunkBuf = ShortArray(CHUNK_SHORTS)
 
     fun seedGainDb(db: Float) {
         val clamped = db.coerceIn(AUTO_MIN_DB, AUTO_MAX_DB)
@@ -111,53 +112,72 @@ class LoudnessProcessor : BaseAudioProcessor() {
             return
         }
 
-        val samples = remaining / 2
+        val samples = remaining ushr 1
         if (!enabled) {
-            // Still sample quick RMS for live waveform animation while bypassing gain
+            // Bulk pass-through copy + decimated RMS sampling to minimize CPU load on head units.
+            val startPos = inputBuffer.position()
             var sq = 0.0
-            for (i in 0 until samples) {
-                val s = inputBuffer.short
-                val v = s / 32768f
+            var count = 0
+            var idx = 0
+            while (idx < samples) {
+                val v = inputBuffer.getShort(startPos + (idx shl 1)) * INV_32768
                 sq += v * v
-                out.putShort(s)
+                count++
+                idx += BYPASS_RMS_STRIDE
             }
-            val rms = sqrt(sq / samples.coerceAtLeast(1)).toFloat()
+            out.put(inputBuffer)
+            val rms = sqrt(sq / count.coerceAtLeast(1)).toFloat()
             currentLevel = (currentLevel * 0.6f + (rms * 3.2f).coerceIn(0f, 1f) * 0.4f)
             appliedGainDb = 0f
             out.flip()
             return
         }
 
+        val inShorts = inputBuffer.asShortBuffer()
+        val outShorts = out.asShortBuffer()
+        val buf = chunkBuf
+
         var left = windowLeft
         var ramp = rampGain
         var step = gainStep
+        var remainingSamples = samples
 
-        for (i in 0 until samples) {
-            if (left <= 0) {
-                val nextTotal = computeNextTotalGainDb()
-                val nextLinear = dbToLinear(nextTotal)
-                step = (nextLinear - ramp) / windowSamples.toFloat()
-                sumSquares = 0.0
-                windowPeak = 0f
-                left = windowSamples
-            }
-            ramp += step
-            val value = inputBuffer.short / 32768f
-            val mag = abs(value)
-            sumSquares += value.toDouble() * value.toDouble()
-            if (mag > windowPeak) windowPeak = mag
+        while (remainingSamples > 0) {
+            val n = minOf(remainingSamples, buf.size)
+            inShorts.get(buf, 0, n)
+            for (i in 0 until n) {
+                if (left <= 0) {
+                    val nextTotal = computeNextTotalGainDb()
+                    val nextLinear = dbToLinear(nextTotal)
+                    step = (nextLinear - ramp) / windowSamples.toFloat()
+                    sumSquares = 0.0
+                    windowPeak = 0f
+                    left = windowSamples
+                }
+                ramp += step
+                val value = buf[i] * INV_32768
+                val mag = abs(value)
+                sumSquares += (value * value).toDouble()
+                if (mag > windowPeak) windowPeak = mag
 
-            var scaled = value * ramp
-            val absScaled = abs(scaled)
-            if (absScaled > PEAK_CEILING) {
-                val over = ((absScaled - PEAK_CEILING) / (1f - PEAK_CEILING)).coerceAtMost(1f)
-                val limited = PEAK_CEILING + (1f - PEAK_CEILING) * (over / (1f + over))
-                scaled = if (scaled < 0f) -limited else limited
+                var scaled = value * ramp
+                val absScaled = abs(scaled)
+                if (absScaled > PEAK_CEILING) {
+                    val over = ((absScaled - PEAK_CEILING) * INV_HEADROOM).coerceAtMost(1f)
+                    val limited = PEAK_CEILING + HEADROOM * (over / (1f + over))
+                    scaled = if (scaled < 0f) -limited else limited
+                }
+                val clamped = scaled.coerceIn(-1f, 1f)
+                buf[i] = (clamped * 32767f).roundToInt().toShort()
+                left--
             }
-            val clamped = scaled.coerceIn(-1f, 1f)
-            out.putShort((clamped * 32767f).roundToInt().toShort())
-            left--
+            outShorts.put(buf, 0, n)
+            remainingSamples -= n
         }
+
+        inputBuffer.position(inputBuffer.limit())
+        out.position(0)
+        out.limit(remaining)
 
         windowLeft = left
         rampGain = ramp
@@ -165,7 +185,6 @@ class LoudnessProcessor : BaseAudioProcessor() {
         appliedGainDb = linearToDb(ramp)
         learnedGainDb = learnedGainDb + (autoGainDb - learnedGainDb) * 0.02f
         hasLearnedGain = true
-        out.flip()
     }
 
     private fun computeNextTotalGainDb(): Float {
@@ -196,6 +215,11 @@ class LoudnessProcessor : BaseAudioProcessor() {
         private const val TOTAL_MIN_DB = -30f
         private const val SILENCE_RMS_DB = -52f
         private const val PEAK_CEILING = 0.95f
+        private const val HEADROOM = 1f - PEAK_CEILING
+        private const val INV_HEADROOM = 1f / HEADROOM
+        private const val INV_32768 = 1f / 32768f
+        private const val CHUNK_SHORTS = 2048
+        private const val BYPASS_RMS_STRIDE = 8
         private const val OFFSET_HEADROOM_DB = 9f
         private const val ATTACK = 0.35f
         private const val RELEASE = 0.08f

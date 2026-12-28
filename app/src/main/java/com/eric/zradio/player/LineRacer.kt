@@ -231,6 +231,10 @@ class LineRacer(
         return if (System.currentTimeMillis() - c.timestampMs <= CACHE_TTL_MS) c.latencyMs else null
     }
 
+    fun clearCache() {
+        cache.clear()
+    }
+
     companion object {
         const val USER_AGENT = "ZRadio/2.0 (Android)"
         private const val RACE_BUDGET_MS = 1000L

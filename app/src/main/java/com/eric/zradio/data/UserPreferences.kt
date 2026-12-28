@@ -2,26 +2,31 @@ package com.eric.zradio.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
+import com.eric.zradio.diag.DiagLogger
+import com.eric.zradio.model.AccentStyle
 import com.eric.zradio.model.CarModeOption
 import com.eric.zradio.model.ProgramList
 import com.eric.zradio.model.ProgramSchedule
 import com.eric.zradio.model.ScheduleLanes
 import com.eric.zradio.model.Station
 import com.eric.zradio.model.ThemeMode
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-
-private val Context.zradioDataStore: DataStore<Preferences> by preferencesDataStore(name = "zradio2_prefs")
+import java.io.File
 
 data class UserPrefsSnapshot(
     val favorites: List<Int> = emptyList(),
@@ -29,6 +34,7 @@ data class UserPrefsSnapshot(
     val blocked: Set<Int> = emptySet(),
     val lastStationId: Int = 0,
     val themeMode: ThemeMode = ThemeMode.DARK,
+    val accentStyle: AccentStyle = AccentStyle.FROST_INDIGO,
     val carModeOption: CarModeOption = CarModeOption.AUTO,
     val dynEqEnabled: Boolean = true,
     val dynEqOffsetDb: Float = 0f,
@@ -36,6 +42,7 @@ data class UserPrefsSnapshot(
     val cycleFavoritesOnly: Boolean = false,
     val autoResumeOnStart: Boolean = false,
     val keepScreenOnInCar: Boolean = true,
+    val largeAudioBuffer: Boolean = true,
     val stationTrimDb: Map<Int, Float> = emptyMap(),
     val customStationsJson: String = "[]",
     val programsJson: String = "[]",
@@ -89,14 +96,24 @@ object FavoritesReorder {
     }
 }
 
-class UserPreferences(private val context: Context) {
+class UserPreferences private constructor(
+    private val dataStore: DataStore<Preferences>,
+    private val backupFile: File
+) {
 
-    private object Keys {
+    constructor(context: Context) : this(
+        dataStore = getOrCreateDataStore(context.applicationContext),
+        backupFile = backupFileFor(context.applicationContext)
+    )
+
+    internal object Keys {
+        val INITIALIZED = booleanPreferencesKey("_prefs_initialized")
         val FAVORITES = stringPreferencesKey("favorites_json")
         val HISTORY = stringPreferencesKey("history_json")
         val BLOCKED = stringPreferencesKey("blocked_csv")
         val LAST_STATION_ID = intPreferencesKey("last_station_id")
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val ACCENT_STYLE = stringPreferencesKey("accent_style")
         val CAR_MODE = stringPreferencesKey("car_mode")
         val DYN_EQ = booleanPreferencesKey("dyn_eq_enabled")
         val DYN_EQ_OFFSET = floatPreferencesKey("dyn_eq_offset_db")
@@ -104,6 +121,7 @@ class UserPreferences(private val context: Context) {
         val CYCLE_FAVORITES_ONLY = booleanPreferencesKey("cycle_favorites_only")
         val AUTO_RESUME_ON_START = booleanPreferencesKey("auto_resume_on_start")
         val KEEP_SCREEN_ON_IN_CAR = booleanPreferencesKey("keep_screen_on_car")
+        val LARGE_AUDIO_BUFFER = booleanPreferencesKey("large_audio_buffer")
         val STATION_TRIM_JSON = stringPreferencesKey("station_trim_json")
         val CUSTOM_STATIONS = stringPreferencesKey("custom_stations_json")
         val PROGRAMS = stringPreferencesKey("programs_json")
@@ -113,13 +131,14 @@ class UserPreferences(private val context: Context) {
         val GAIN_MEMORY = stringPreferencesKey("gain_memory_json")
     }
 
-    val snapshotFlow: Flow<UserPrefsSnapshot> = context.zradioDataStore.data.map { p ->
+    val snapshotFlow: Flow<UserPrefsSnapshot> = dataStore.data.map { p ->
         UserPrefsSnapshot(
             favorites = parseIntList(p[Keys.FAVORITES]),
             history = parseIntList(p[Keys.HISTORY]).take(MAX_RECENT_STATIONS),
             blocked = parseIntSet(p[Keys.BLOCKED]),
             lastStationId = p[Keys.LAST_STATION_ID] ?: 0,
             themeMode = runCatching { ThemeMode.valueOf(p[Keys.THEME_MODE] ?: "DARK") }.getOrDefault(ThemeMode.DARK),
+            accentStyle = runCatching { AccentStyle.valueOf(p[Keys.ACCENT_STYLE] ?: "FROST_INDIGO") }.getOrDefault(AccentStyle.FROST_INDIGO),
             carModeOption = runCatching { CarModeOption.valueOf(p[Keys.CAR_MODE] ?: "AUTO") }.getOrDefault(CarModeOption.AUTO),
             dynEqEnabled = p[Keys.DYN_EQ] ?: true,
             dynEqOffsetDb = p[Keys.DYN_EQ_OFFSET] ?: 0f,
@@ -127,6 +146,7 @@ class UserPreferences(private val context: Context) {
             cycleFavoritesOnly = p[Keys.CYCLE_FAVORITES_ONLY] ?: false,
             autoResumeOnStart = p[Keys.AUTO_RESUME_ON_START] ?: false,
             keepScreenOnInCar = p[Keys.KEEP_SCREEN_ON_IN_CAR] ?: true,
+            largeAudioBuffer = p[Keys.LARGE_AUDIO_BUFFER] ?: true,
             stationTrimDb = parseFloatMap(p[Keys.STATION_TRIM_JSON]),
             customStationsJson = p[Keys.CUSTOM_STATIONS] ?: "[]",
             programsJson = p[Keys.PROGRAMS] ?: "[]",
@@ -136,8 +156,18 @@ class UserPreferences(private val context: Context) {
         )
     }
 
+    private suspend fun editAndMirror(transform: (MutablePreferences) -> Unit) {
+        val updated = dataStore.edit { p ->
+            transform(p)
+            p[Keys.INITIALIZED] = true
+        }
+        withContext(Dispatchers.IO) {
+            PrefsBackupStore.writeAtomic(backupFile, updated)
+        }
+    }
+
     suspend fun toggleFavorite(stationId: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val list = parseIntList(p[Keys.FAVORITES]).toMutableList()
             if (list.contains(stationId)) list.remove(stationId) else list.add(0, stationId)
             p[Keys.FAVORITES] = encodeIntList(list)
@@ -146,27 +176,27 @@ class UserPreferences(private val context: Context) {
 
     suspend fun setFavoritesOrder(orderedIds: List<Int>) {
         val unique = orderedIds.distinct()
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             p[Keys.FAVORITES] = encodeIntList(unique)
         }
     }
 
     suspend fun moveFavoriteById(stationId: Int, delta: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val cur = parseIntList(p[Keys.FAVORITES])
             p[Keys.FAVORITES] = encodeIntList(FavoritesReorder.moveById(cur, stationId, delta))
         }
     }
 
     suspend fun pinFavoriteToTop(stationId: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val cur = parseIntList(p[Keys.FAVORITES])
             p[Keys.FAVORITES] = encodeIntList(FavoritesReorder.pinToTop(cur, stationId))
         }
     }
 
     suspend fun pushHistory(stationId: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val list = parseIntList(p[Keys.HISTORY]).toMutableList()
             list.remove(stationId)
             list.add(0, stationId)
@@ -177,35 +207,43 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {
-        context.zradioDataStore.edit { it[Keys.THEME_MODE] = mode.name }
+        editAndMirror { it[Keys.THEME_MODE] = mode.name }
+    }
+
+    suspend fun setAccentStyle(style: AccentStyle) {
+        editAndMirror { it[Keys.ACCENT_STYLE] = style.name }
     }
 
     suspend fun setCarModeOption(option: CarModeOption) {
-        context.zradioDataStore.edit { it[Keys.CAR_MODE] = option.name }
+        editAndMirror { it[Keys.CAR_MODE] = option.name }
     }
 
     suspend fun setDynEq(enabled: Boolean) {
-        context.zradioDataStore.edit { it[Keys.DYN_EQ] = enabled }
+        editAndMirror { it[Keys.DYN_EQ] = enabled }
     }
 
     suspend fun setDynEqOffsetDb(db: Float) {
-        context.zradioDataStore.edit { it[Keys.DYN_EQ_OFFSET] = db.coerceIn(-12f, 6f) }
+        editAndMirror { it[Keys.DYN_EQ_OFFSET] = db.coerceIn(-12f, 6f) }
     }
 
     suspend fun setCycleFavoritesOnly(enabled: Boolean) {
-        context.zradioDataStore.edit { it[Keys.CYCLE_FAVORITES_ONLY] = enabled }
+        editAndMirror { it[Keys.CYCLE_FAVORITES_ONLY] = enabled }
     }
 
     suspend fun setAutoResumeOnStart(enabled: Boolean) {
-        context.zradioDataStore.edit { it[Keys.AUTO_RESUME_ON_START] = enabled }
+        editAndMirror { it[Keys.AUTO_RESUME_ON_START] = enabled }
     }
 
     suspend fun setKeepScreenOnInCar(enabled: Boolean) {
-        context.zradioDataStore.edit { it[Keys.KEEP_SCREEN_ON_IN_CAR] = enabled }
+        editAndMirror { it[Keys.KEEP_SCREEN_ON_IN_CAR] = enabled }
+    }
+
+    suspend fun setLargeAudioBuffer(enabled: Boolean) {
+        editAndMirror { it[Keys.LARGE_AUDIO_BUFFER] = enabled }
     }
 
     suspend fun setStationTrimDb(stationId: Int, trimDb: Float) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val map = parseFloatMap(p[Keys.STATION_TRIM_JSON]).toMutableMap()
             val clamped = trimDb.coerceIn(-6f, 6f)
             if (clamped == 0f) map.remove(stationId) else map[stationId] = clamped
@@ -214,11 +252,11 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun setFocusRegrabInCar(enabled: Boolean) {
-        context.zradioDataStore.edit { it[Keys.FOCUS_REGRAB] = enabled }
+        editAndMirror { it[Keys.FOCUS_REGRAB] = enabled }
     }
 
     suspend fun blockStation(id: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val s = parseIntSet(p[Keys.BLOCKED]).toMutableSet()
             s.add(id)
             p[Keys.BLOCKED] = s.joinToString(",")
@@ -226,12 +264,12 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun unblockAll() {
-        context.zradioDataStore.edit { it[Keys.BLOCKED] = "" }
+        editAndMirror { it[Keys.BLOCKED] = "" }
     }
 
     suspend fun addCustomStation(name: String, url: String, frequency: String, category: String): Station {
         var created: Station? = null
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val arr = runCatching { JSONArray(p[Keys.CUSTOM_STATIONS] ?: "[]") }.getOrElse { JSONArray() }
             var maxId = 900000
             for (i in 0 until arr.length()) {
@@ -268,7 +306,7 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun removeCustomStation(id: Int) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val arr = runCatching { JSONArray(p[Keys.CUSTOM_STATIONS] ?: "[]") }.getOrElse { JSONArray() }
             val out = JSONArray()
             for (i in 0 until arr.length()) {
@@ -280,7 +318,7 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun editSchedule(transform: (ProgramSchedule) -> ProgramSchedule) {
-        context.zradioDataStore.edit { values ->
+        editAndMirror { values ->
             val current = ProgramSchedule.fromStored(
                 programs = values[Keys.PROGRAMS] ?: "[]",
                 lanes = values[Keys.LANES] ?: "[]",
@@ -296,14 +334,14 @@ class UserPreferences(private val context: Context) {
     }
 
     suspend fun getStoredGainDb(stationId: Int): Float? {
-        val raw = context.zradioDataStore.data.first()[Keys.GAIN_MEMORY] ?: return null
+        val raw = dataStore.data.first()[Keys.GAIN_MEMORY] ?: return null
         val obj = runCatching { JSONObject(raw) }.getOrNull() ?: return null
         val key = "id$stationId"
         return if (obj.has(key)) obj.optDouble(key).toFloat() else null
     }
 
     suspend fun storeGainDb(stationId: Int, gainDb: Float) {
-        context.zradioDataStore.edit { p ->
+        editAndMirror { p ->
             val obj = runCatching { JSONObject(p[Keys.GAIN_MEMORY] ?: "{}") }.getOrElse { JSONObject() }
             obj.put("id$stationId", gainDb.toDouble())
             p[Keys.GAIN_MEMORY] = obj.toString()
@@ -348,5 +386,41 @@ class UserPreferences(private val context: Context) {
 
     companion object {
         const val MAX_RECENT_STATIONS = 15
+        private const val DATASTORE_NAME = "zradio2_prefs"
+        private const val BACKUP_FILE_NAME = "zradio2_prefs_backup.json"
+
+        private val storeLock = Any()
+        @Volatile private var cachedStore: DataStore<Preferences>? = null
+
+        private fun backupFileFor(appContext: Context): File =
+            File(appContext.filesDir, BACKUP_FILE_NAME)
+
+        private fun getOrCreateDataStore(appContext: Context): DataStore<Preferences> {
+            cachedStore?.let { return it }
+            return synchronized(storeLock) {
+                cachedStore?.let { return@synchronized it }
+                val backup = backupFileFor(appContext)
+                val created = PreferenceDataStoreFactory.create(
+                    corruptionHandler = PrefsBackupStore.createCorruptionHandler(
+                        backupFile = backup,
+                        initializedKey = Keys.INITIALIZED,
+                        onLog = { DiagLogger.log("PREFS", it) }
+                    ),
+                    migrations = listOf(
+                        PrefsBackupStore.createRecoveryMigration(
+                            backupFile = backup,
+                            initializedKey = Keys.INITIALIZED,
+                            onLog = { DiagLogger.log("PREFS", it) }
+                        )
+                    ),
+                    produceFile = { appContext.preferencesDataStoreFile(DATASTORE_NAME) }
+                )
+                cachedStore = created
+                created
+            }
+        }
+
+        internal fun forTesting(dataStore: DataStore<Preferences>, backupFile: File): UserPreferences =
+            UserPreferences(dataStore, backupFile)
     }
 }

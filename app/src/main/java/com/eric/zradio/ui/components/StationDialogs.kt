@@ -75,7 +75,9 @@ import com.eric.zradio.diag.DiagLogger
 import com.eric.zradio.model.CarModeOption
 import com.eric.zradio.model.PlaybackStatus
 import com.eric.zradio.model.StreamProtocol
+import com.eric.zradio.model.AccentStyle
 import com.eric.zradio.model.ThemeMode
+import com.eric.zradio.ui.theme.accentPreviewColor
 import com.eric.zradio.player.ClusterCircuitBreaker
 import com.eric.zradio.ui.RadioUiState
 import com.eric.zradio.ui.theme.LocalRadioPalette
@@ -267,7 +269,7 @@ fun NowPlayingSheet(
                     Icon(
                         imageVector = if (pb.isActive) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = "播放暂停",
-                        tint = Color(0xFF1A1100),
+                        tint = palette.onAccent,
                         modifier = Modifier.size(38.dp)
                     )
                 }
@@ -620,7 +622,7 @@ fun AddCustomStationDialog(
                         onDismiss()
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = palette.amber, contentColor = Color(0xFF1A1100))
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent)
             ) { Text("保存并播放", fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
@@ -633,11 +635,13 @@ fun AddCustomStationDialog(
 fun SettingsAndDiagDialog(
     state: RadioUiState,
     onSetTheme: (ThemeMode) -> Unit,
+    onSetAccentStyle: (AccentStyle) -> Unit,
     onSetCarMode: (CarModeOption) -> Unit,
     onSetDynEq: (Boolean) -> Unit,
     onSetDynEqOffset: (Float) -> Unit,
     onSetAutoResumeOnStart: (Boolean) -> Unit,
     onSetKeepScreenOnInCar: (Boolean) -> Unit,
+    onSetLargeAudioBuffer: (Boolean) -> Unit,
     onExportDiag: () -> Unit,
     onShareDiag: () -> Unit,
     onDismiss: () -> Unit
@@ -652,7 +656,7 @@ fun SettingsAndDiagDialog(
         title = {
             Column {
                 Text("设置与播放诊断", color = palette.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Text("版本 ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Media3 + OkHttp 5", color = palette.textSecondary, fontSize = 12.sp)
+                Text("心遇电台 v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Media3 + OkHttp 5", color = palette.textSecondary, fontSize = 12.sp)
             }
         },
         text = {
@@ -679,6 +683,50 @@ fun SettingsAndDiagDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(l, color = if (active) palette.amber else palette.textPrimary, fontSize = 12.5.sp)
+                        }
+                    }
+                }
+
+                // Accent color style selector (4 curated styles, Frost Indigo default)
+                Text("主题配色", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AccentStyle.entries.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            pair.forEach { style ->
+                                val active = prefs.accentStyle == style
+                                val swatch = accentPreviewColor(style, palette.isDark)
+                                Row(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(if (active) palette.accentSoft else palette.card)
+                                        .border(1.dp, if (active) palette.accent else palette.border, RoundedCornerShape(10.dp))
+                                        .clickable { onSetAccentStyle(style) }
+                                        .padding(horizontal = 10.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(12.dp)
+                                            .clip(CircleShape)
+                                            .background(swatch)
+                                    )
+                                    Column {
+                                        Text(
+                                            text = style.label,
+                                            color = if (active) palette.accent else palette.textPrimary,
+                                            fontSize = 12.5.sp,
+                                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium
+                                        )
+                                        Text(
+                                            text = style.tagline,
+                                            color = palette.textDim,
+                                            fontSize = 10.sp
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -716,6 +764,13 @@ fun SettingsAndDiagDialog(
                     subtitle = "开启车机/驾驶模式时阻止屏幕自动熄灭",
                     checked = prefs.keepScreenOnInCar,
                     onCheckedChange = onSetKeepScreenOnInCar
+                )
+
+                SettingSwitchRow(
+                    title = "增大音频硬件缓冲",
+                    subtitle = "拉大 AudioTrack 缓冲抗冷启/休眠唤醒卡顿（非车机也可用）",
+                    checked = prefs.largeAudioBuffer,
+                    onCheckedChange = onSetLargeAudioBuffer
                 )
 
                 // Dynamic Loudness EQ

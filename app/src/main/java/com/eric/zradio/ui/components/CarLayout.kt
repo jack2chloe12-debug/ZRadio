@@ -24,474 +24,801 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Radio
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
-import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.VerticalAlignTop
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eric.zradio.model.PlaybackStatus
 import com.eric.zradio.model.Station
 import com.eric.zradio.model.StationTab
+import com.eric.zradio.replay.ReplayPlaybackState
+import com.eric.zradio.replay.ReplayPlaybackStatus
 import com.eric.zradio.ui.RadioUiState
+import com.eric.zradio.ui.RadioViewModel
 import com.eric.zradio.ui.theme.LocalRadioPalette
 
 /**
- * Driving / Car Head-Unit Dashboard Layout (e.g. Geely Xingyuan landscape screen).
- *
- * Ergonomic invariants:
- * - Every primary control has touch target >= 64dp (playback >= 72~84dp) for zero-mistap operation.
- * - Frequency micro-badges make stations distinguishable in peripheral vision.
- * - Supports explicit Favorites reordering (Pin Top / Up / Down) on car touchscreens too.
+ * 心遇电台 · 车机横屏黄金两栏（方案 A：精密调频标尺 + 1mm 哑光微浮层 + 全功能一级直达）
+ * - 左 40% 主驾控台：离左舵主驾最近，放超大三键播控、可点线路状态胶囊、大号频率+调频标尺、4 枚零框直达工具；
+ * - 右 60% 选台工作区：无框主标签 + 清晰文字轻键（昼夜/手机版）+ 语境工具条（收藏排序&仅收藏切台 / 全部搜索&快筛 / 自定义添加）+ 单行大字电台列表。
  */
 @Composable
 fun CarLayout(
     state: RadioUiState,
     onSelectTab: (StationTab) -> Unit,
+    onSelectCategory: (String) -> Unit,
+    onSearchChange: (String) -> Unit,
     onPlayStation: (Station) -> Unit,
     onToggleFavorite: (Station) -> Unit,
     onToggleReorderMode: () -> Unit,
     onMoveFavoriteUp: (Int) -> Unit,
     onMoveFavoriteDown: (Int) -> Unit,
     onPinFavoriteToTop: (Int) -> Unit,
+    onToggleCycleFavoritesOnly: () -> Unit,
     onTogglePlayPause: () -> Unit,
     onNext: () -> Unit,
     onPrev: () -> Unit,
     onOpenLines: () -> Unit,
     onOpenSleep: () -> Unit,
+    onOpenSchedule: () -> Unit,
+    onOpenReplay: () -> Unit,
+    replayStationIds: Set<Int>,
+    onOpenStationReplay: (Station) -> Unit,
+    onOpenNextProgram: () -> Unit,
+    onOpenAddCustom: () -> Unit,
     onOpenSettings: () -> Unit,
     onExitCarMode: () -> Unit,
-    onCycleTheme: () -> Unit
+    onCycleTheme: () -> Unit,
+    onReplaySeek: (Long) -> Unit = {},
+    onExitReplay: () -> Unit = {}
 ) {
     val palette = LocalRadioPalette.current
+    val replayPlayback = state.replayPlayback
+    if (replayPlayback.isEngaged) {
+        CarReplayStage(replayPlayback, onTogglePlayPause, onReplaySeek, onExitReplay)
+        return
+    }
     val pb = state.playback
     val cur = pb.station
     val isPlaying = pb.status is PlaybackStatus.Playing
+    val curBadge = cur?.badgeInfo()
+    val listState = rememberLazyListState()
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val releaseSearchFocus = {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+    }
+    val carVisibleIds = androidx.compose.runtime.remember(state.visibleStations) { state.visibleStations.map { it.id } }
+    StationSequentialSkipFollowEffect(
+        listState = listState,
+        displayedIds = carVisibleIds,
+        playingId = cur?.id,
+        selectedTab = state.selectedTab,
+        cycleFavoritesOnly = state.prefs.cycleFavoritesOnly,
+        favoriteIds = state.prefs.favorites,
+        isReorderMode = state.reorderFavoritesMode,
+        searchQuery = state.searchQuery,
+        onSelectTab = onSelectTab,
+        onClearSearch = { onSearchChange("") }
+    )
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(palette.bg)
+            .background(Brush.verticalGradient(listOf(palette.bg, palette.bgBottom)))
             .windowInsetsPadding(WindowInsets.statusBars)
             .navigationBarsPadding()
-            .padding(12.dp)
+            .padding(14.dp)
     ) {
-        val wideThreeCol = maxWidth >= 860.dp
-        val carTabs = listOf(StationTab.FAVORITES, StationTab.RECENT, StationTab.ALL, StationTab.MAINLAND, StationTab.HKMO, StationTab.TAIWAN)
+        val stageWeight = if (maxWidth >= 900.dp) 0.40f else 0.44f
+        val carTabs = listOf(
+            StationTab.FAVORITES,
+            StationTab.RECENT,
+            StationTab.ALL,
+            StationTab.MAINLAND,
+            StationTab.HKMO,
+            StationTab.TAIWAN,
+            StationTab.CUSTOM
+        )
 
         Row(
             modifier = Modifier.fillMaxSize(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Wide car screen (>=860dp): dedicated left navigation rail
-            if (wideThreeCol) {
-                Column(
-                    modifier = Modifier
-                        .width(168.dp)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(palette.surface)
-                        .border(1.dp, palette.border, RoundedCornerShape(22.dp))
-                        .padding(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Rounded.Radio, null, tint = palette.amber, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text("ZRadio", color = palette.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    }
-
-                    LazyColumn(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        itemsIndexed(carTabs) { _, tab ->
-                            val active = state.selectedTab == tab
-                            val cnt = state.tabCounts[tab] ?: 0
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(64.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(if (active) palette.amberSoft else palette.card)
-                                    .border(
-                                        1.5.dp,
-                                        if (active) palette.amber else palette.border.copy(alpha = 0.6f),
-                                        RoundedCornerShape(16.dp)
-                                    )
-                                    .clickable { onSelectTab(tab) }
-                                    .padding(horizontal = 14.dp),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = if (tab == StationTab.FAVORITES) "★ ${tab.label}" else tab.label,
-                                        color = if (active) palette.amber else palette.textPrimary,
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = "$cnt",
-                                        color = palette.textSecondary,
-                                        fontSize = 13.sp,
-                                        fontFamily = FontFamily.Monospace
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CarIconButton(
-                            icon = if (palette.isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                            desc = "昼夜",
-                            onClick = onCycleTheme,
-                            modifier = Modifier.weight(1f).height(64.dp)
-                        )
-                        CarIconButton(
-                            icon = Icons.Rounded.PhoneAndroid,
-                            desc = "手机版",
-                            onClick = onExitCarMode,
-                            modifier = Modifier.weight(1f).height(64.dp)
-                        )
-                    }
-                }
-            }
-
-            // Station List Column (guaranteed generous width on both 2-col phone landscape & 3-col car head unit!)
+            // ==================== LEFT 40%: PRIMARY DRIVING STAGE ====================
             Column(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(stageWeight)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(palette.surface)
-                    .border(1.dp, palette.border, RoundedCornerShape(22.dp))
-                    .padding(12.dp)
-            ) {
-                // Compact landscape (<860dp): horizontal large tab bar + quick theme/exit icons above station list
-                if (!wideThreeCol) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            carTabs.forEach { tab ->
-                                val active = state.selectedTab == tab
-                                val cnt = state.tabCounts[tab] ?: 0
-                                Box(
-                                    modifier = Modifier
-                                        .height(44.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(if (active) palette.amberSoft else palette.card)
-                                        .border(1.dp, if (active) palette.amber else palette.border, RoundedCornerShape(12.dp))
-                                        .clickable { onSelectTab(tab) }
-                                        .padding(horizontal = 12.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = if (tab == StationTab.FAVORITES) "★ ${tab.label} $cnt" else "${tab.label} $cnt",
-                                        color = if (active) palette.amber else palette.textPrimary,
-                                        fontSize = 13.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                }
-                            }
-                        }
-                        CarIconButton(
-                            icon = if (palette.isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                            desc = "昼夜",
-                            onClick = onCycleTheme,
-                            modifier = Modifier.size(44.dp)
-                        )
-                        CarIconButton(
-                            icon = Icons.Rounded.PhoneAndroid,
-                            desc = "手机版",
-                            onClick = onExitCarMode,
-                            modifier = Modifier.size(44.dp)
-                        )
-                    }
-                }
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${state.selectedTab.label} · ${state.visibleStations.size} 个电台",
-                        color = palette.textSecondary,
-                        fontSize = 13.5.sp,
-                        fontWeight = FontWeight.Medium
+                    .microSurface(
+                        topColor = palette.card,
+                        bottomColor = palette.cardBottom,
+                        borderColor = palette.border,
+                        topHighlight = palette.rimTop,
+                        cornerRadius = 20.dp
                     )
-                    if (state.selectedTab == StationTab.FAVORITES && state.visibleStations.size > 1) {
-                        val sorting = state.reorderFavoritesMode
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(if (sorting) palette.amberSoft else palette.card)
-                                .border(1.dp, if (sorting) palette.amber else palette.border, RoundedCornerShape(12.dp))
-                                .clickable(onClick = onToggleReorderMode)
-                                .padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            Icon(
-                                if (sorting) Icons.Rounded.Check else Icons.Rounded.SwapVert,
-                                null,
-                                tint = if (sorting) palette.amber else palette.textPrimary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                if (sorting) "完成排序" else "排序",
-                                color = if (sorting) palette.amber else palette.textPrimary,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    itemsIndexed(state.visibleStations, key = { _, s -> s.id }) { index, station ->
-                        val active = cur?.id == station.id
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(70.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(if (active) palette.cardActive else palette.card)
-                                .border(
-                                    width = if (active) 2.dp else 1.dp,
-                                    color = if (active) palette.amber else palette.border.copy(alpha = 0.6f),
-                                    shape = RoundedCornerShape(16.dp)
-                                )
-                                .clickable { onPlayStation(station) }
-                                .padding(horizontal = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            StationBadge(
-                                station = station,
-                                isCurrent = active,
-                                isPlaying = active && isPlaying,
-                                audioLevel = pb.audioLevel,
-                                size = 50.dp
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            // v2.0.2 (A): single-line row for car screens too — the
-                            // "HLS · 机构" sub-line is gone, the name is larger and never truncated.
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                AutoFitText(
-                                    text = station.name,
-                                    color = if (active) palette.amber else palette.textPrimary,
-                                    fontSize = 19.sp,
-                                    minFontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 2,
-                                    lineHeightScale = 1.15f,
-                                    modifier = Modifier.weight(1f, fill = false)
-                                )
-                                if (active) {
-                                    Spacer(Modifier.width(8.dp))
-                                    BreathingDot(
-                                        color = if (isPlaying) palette.amber else palette.textSecondary,
-                                        size = 5.dp
-                                    )
-                                }
-                            }
-                            if (state.reorderFavoritesMode) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    CarReorderBtn(Icons.Rounded.VerticalAlignTop, "置顶", index > 0) { onPinFavoriteToTop(station.id) }
-                                    CarReorderBtn(Icons.Rounded.ArrowUpward, "上移", index > 0) { onMoveFavoriteUp(station.id) }
-                                    CarReorderBtn(Icons.Rounded.ArrowDownward, "下移", index < state.visibleStations.lastIndex) { onMoveFavoriteDown(station.id) }
-                                }
-                            } else {
-                                Box(
-                                    modifier = Modifier
-                                        .size(56.dp)
-                                        .clip(CircleShape)
-                                        .clickable { onToggleFavorite(station) },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    val fav = state.isFavorite(station.id)
-                                    Icon(
-                                        imageVector = if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline,
-                                        contentDescription = "收藏",
-                                        tint = if (fav) palette.amber else palette.textSecondary,
-                                        modifier = Modifier.size(26.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Right Giant Driving Console (adaptive width: 300dp on compact landscape, 340dp on car screen)
-            val consoleWidth = if (wideThreeCol) 340.dp else 300.dp
-            Column(
-                modifier = Modifier
-                    .width(consoleWidth)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(palette.surfaceElevated)
-                    .border(1.5.dp, palette.amber.copy(alpha = 0.4f), RoundedCornerShape(24.dp))
-                    .padding(16.dp),
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // v2.0.2 (B): the two zones are exchanged in driving mode as well —
-                // the giant transport group now comes FIRST (it is the primary action),
-                // the station information block follows it.
-                // Primary Giant Transport Controls (>= 68dp / 82dp, unchanged v2.0.1 sizes)
+                // Top row: Brand mark + clickable line-status pill (status IS the line switcher)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    CarTransportButton(Icons.Rounded.SkipPrevious, "上一台", 68.dp, false, onPrev)
-                    CarTransportButton(
-                        icon = if (pb.isActive) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        desc = if (pb.isActive) "暂停" else "播放",
-                        size = 82.dp,
-                        primary = true,
-                        onClick = onTogglePlayPause
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        BrandTunerMark(size = 24.dp)
+                        Text(
+                            text = "心遇电台",
+                            color = palette.textPrimary,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    ProtocolLatencyPill(
+                        snapshot = pb,
+                        onClick = if (cur != null) onOpenLines else null
                     )
-                    CarTransportButton(Icons.Rounded.SkipNext, "下一台", 68.dp, false, onNext)
                 }
 
+                // Hero center: Frequency + Station Name + Next Program Pill + Precision Tuner Scale
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    ProtocolLatencyPill(snapshot = pb, onClick = onOpenLines)
-                    Spacer(Modifier.height(12.dp))
+                    if (curBadge != null && curBadge.isFrequency) {
+                        Row(
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = curBadge.topLabel ?: "FM",
+                                color = palette.accent,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.Monospace,
+                                modifier = Modifier.padding(bottom = 7.dp)
+                            )
+                            Text(
+                                text = curBadge.mainText,
+                                color = palette.textPrimary,
+                                fontSize = 44.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.Monospace,
+                                lineHeight = 46.sp,
+                                maxLines = 1
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                    }
+
                     AutoFitText(
-                        text = cur?.name ?: "选择左侧电台",
+                        text = cur?.name ?: "选择右侧电台开始收听",
                         color = palette.textPrimary,
-                        fontSize = 22.sp,
+                        fontSize = if (curBadge?.isFrequency == true) 22.sp else 26.sp,
                         minFontSize = 16.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         textAlign = TextAlign.Center,
                         fillWidth = true
                     )
-                    Spacer(Modifier.height(4.dp))
-                    AutoFitText(
-                        text = cur?.subtitle()?.ifBlank { cur.region } ?: "驾驶仪表盘模式 · 屏幕常亮防误触",
-                        color = palette.textSecondary,
-                        fontSize = 13.5.sp,
-                        minFontSize = 10.sp,
-                        maxLines = 1,
-                        textAlign = TextAlign.Center,
-                        fillWidth = true
+
+                    val nextProg = state.nextProgram
+                    if (nextProg != null) {
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(palette.accentSoft)
+                                .clickable(onClick = onOpenNextProgram)
+                                .padding(horizontal = 11.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Icon(
+                                Icons.Rounded.Schedule,
+                                null,
+                                tint = palette.accent,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(
+                                text = "${nextProg.timeLabel} · ${nextProg.name.ifBlank { state.allStations.firstOrNull { it.id == nextProg.stationId }?.name ?: "定时节目" }}",
+                                color = palette.accent,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    } else if (cur != null) {
+                        val sub = cur.subtitle().ifBlank { cur.region }
+                        if (sub.isNotBlank()) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = sub,
+                                color = palette.textSecondary,
+                                fontSize = 12.5.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(14.dp))
+                    HorizontalTunerScale(
+                        centerLabel = if (curBadge?.isFrequency == true) curBadge.mainText else (curBadge?.mainText ?: "LIVE"),
+                        isPlaying = isPlaying,
+                        audioLevel = pb.audioLevel
                     )
-                    Spacer(Modifier.height(10.dp))
-                    if (cur != null) {
-                        LiveWaveform(
-                            isPlaying = isPlaying,
-                            audioLevel = pb.audioLevel,
-                            barCount = 5,
-                            barWidth = 6.dp,
-                            maxHeight = 28.dp,
-                            color = if (isPlaying) palette.emerald else palette.textSecondary
+                }
+
+                // Bottom zone: Primary Transport + 4 Zero-Box Direct Tools
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CarTransportButton(Icons.Rounded.SkipPrevious, "上一台", 58.dp, false, onPrev)
+                        CarTransportButton(
+                            icon = if (pb.isActive) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            desc = if (pb.isActive) "暂停" else "播放",
+                            size = 76.dp,
+                            primary = true,
+                            onClick = onTogglePlayPause
+                        )
+                        CarTransportButton(Icons.Rounded.SkipNext, "下一台", 58.dp, false, onNext)
+                    }
+
+                    HorizontalDivider(color = palette.border)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        val fav = cur != null && state.isFavorite(cur.id)
+                        CarStageTool(
+                            icon = if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline,
+                            label = if (fav) "已收藏" else "收藏",
+                            active = fav,
+                            onClick = { cur?.let(onToggleFavorite) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        CarStageTool(
+                            icon = Icons.Rounded.Schedule,
+                            label = "节目单",
+                            active = state.prefs.scheduleAutoEnabled,
+                            onClick = onOpenSchedule,
+                            modifier = Modifier.weight(1f)
+                        )
+                        CarStageTool(
+                            icon = Icons.Rounded.History,
+                            label = "回放",
+                            active = false,
+                            onClick = onOpenReplay,
+                            modifier = Modifier.weight(1f)
+                        )
+                        val sleepMin = if (pb.sleepRemainingSec > 0) ((pb.sleepRemainingSec + 59) / 60).toInt() else 0
+                        CarStageTool(
+                            icon = Icons.Rounded.Bedtime,
+                            label = if (sleepMin > 0) "${sleepMin}m" else "定时",
+                            active = sleepMin > 0,
+                            onClick = onOpenSleep,
+                            modifier = Modifier.weight(1f)
+                        )
+                        CarStageTool(
+                            icon = Icons.Rounded.Settings,
+                            label = "设置",
+                            active = false,
+                            onClick = onOpenSettings,
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
+            }
 
-                // Secondary Driving Actions (all >= 64dp tall)
+            // ==================== RIGHT 60%: STATION DIRECTORY ====================
+            Column(
+                modifier = Modifier
+                    .weight(1f - stageWeight)
+                    .fillMaxHeight()
+                    .microSurface(
+                        topColor = palette.surface,
+                        bottomColor = palette.surfaceBottom,
+                        borderColor = palette.border,
+                        topHighlight = palette.rimTop,
+                        cornerRadius = 20.dp
+                    )
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+            ) {
+                // Row 1: Frameless Primary Tabs + Clear Labeled Utilities (昼夜 / 手机版)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    val fav = cur != null && state.isFavorite(cur.id)
-                    CarBottomPill(
-                        icon = if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline,
-                        label = if (fav) "已收藏" else "收藏",
-                        active = fav,
-                        onClick = { cur?.let(onToggleFavorite) },
-                        modifier = Modifier.weight(1f)
+                    Row(
+                        modifier = Modifier
+                            .weight(1f)
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(18.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        carTabs.forEach { tab ->
+                            val active = state.selectedTab == tab
+                            Column(
+                                modifier = Modifier
+                                    .clickable { onSelectTab(tab) }
+                                    .padding(vertical = 4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = tab.label,
+                                    color = if (active) palette.textPrimary else palette.textSecondary,
+                                    fontSize = 15.5.sp,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1
+                                )
+                                Spacer(Modifier.height(5.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .width(20.dp)
+                                        .height(2.5.dp)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(if (active) palette.accent else Color.Transparent)
+                                )
+                            }
+                        }
+                    }
+
+                    CarLabeledUtility(
+                        icon = if (palette.isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                        label = "昼夜",
+                        onClick = onCycleTheme
                     )
-                    CarBottomPill(
-                        icon = Icons.Rounded.SwapHoriz,
-                        label = "切线",
-                        active = false,
-                        onClick = onOpenLines,
-                        modifier = Modifier.weight(1f)
+                    CarLabeledUtility(
+                        icon = Icons.Rounded.PhoneAndroid,
+                        label = "手机版",
+                        onClick = onExitCarMode
                     )
-                    val sleepMin = if (pb.sleepRemainingSec > 0) ((pb.sleepRemainingSec + 59) / 60).toInt() else 0
-                    CarBottomPill(
-                        icon = Icons.Rounded.Bedtime,
-                        label = if (sleepMin > 0) "${sleepMin}m" else "定时",
-                        active = sleepMin > 0,
-                        onClick = onOpenSleep,
-                        modifier = Modifier.weight(1f)
-                    )
-                    CarBottomPill(
-                        icon = Icons.Rounded.Settings,
-                        label = "设置",
-                        active = false,
-                        onClick = onOpenSettings,
-                        modifier = Modifier.weight(1f)
-                    )
+                }
+
+                HorizontalDivider(color = palette.border)
+                Spacer(Modifier.height(10.dp))
+
+                // Row 2: Context-Aware Action Bar (Zero hidden functions!)
+                when (state.selectedTab) {
+                    StationTab.FAVORITES -> {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (state.visibleStations.size > 1) {
+                                val sorting = state.reorderFavoritesMode
+                                CarContextChip(
+                                    icon = if (sorting) Icons.Rounded.Check else Icons.Rounded.SwapVert,
+                                    label = if (sorting) "完成排序" else "排序收藏",
+                                    active = sorting,
+                                    onClick = onToggleReorderMode
+                                )
+                            }
+                            CarContextChip(
+                                icon = Icons.Rounded.Repeat,
+                                label = if (state.prefs.cycleFavoritesOnly) "仅收藏切台 · 开" else "仅收藏切台",
+                                active = state.prefs.cycleFavoritesOnly,
+                                onClick = onToggleCycleFavoritesOnly
+                            )
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                text = "共 ${state.visibleStations.size} 台",
+                                color = palette.textDim,
+                                fontSize = 12.5.sp
+                            )
+                        }
+                    }
+                    StationTab.CUSTOM -> {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            CarContextChip(
+                                icon = Icons.Rounded.Add,
+                                label = "添加自定义直播流",
+                                active = true,
+                                onClick = onOpenAddCustom
+                            )
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                text = "支持 M3U8 / MP3 / AAC",
+                                color = palette.textDim,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+                    StationTab.RECENT -> {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "最近收听 · ${state.visibleStations.size} 台",
+                                color = palette.textDim,
+                                fontSize = 12.5.sp
+                            )
+                        }
+                    }
+                    else -> {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            // Always-visible compact search field
+                            Row(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(38.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(palette.well)
+                                    .border(1.dp, palette.border, RoundedCornerShape(10.dp))
+                                    .padding(horizontal = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(Icons.Rounded.Search, null, tint = palette.textDim, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Box(modifier = Modifier.weight(1f)) {
+                                    if (state.searchQuery.isEmpty()) {
+                                        Text(
+                                            text = "搜台名 / 频率 / 首字母",
+                                            color = palette.textDim,
+                                            fontSize = 12.5.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    BasicTextField(
+                                        value = state.searchQuery,
+                                        onValueChange = onSearchChange,
+                                        singleLine = true,
+                                        textStyle = TextStyle(color = palette.textPrimary, fontSize = 13.5.sp),
+                                        cursorBrush = SolidColor(palette.accent),
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                                if (state.searchQuery.isNotEmpty()) {
+                                    IconButton(onClick = { onSearchChange("") }, modifier = Modifier.size(26.dp)) {
+                                        Icon(Icons.Rounded.Close, "清空", tint = palette.textSecondary, modifier = Modifier.size(15.dp))
+                                    }
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                RadioViewModel.CATEGORIES.forEach { cat ->
+                                    val active = state.selectedCategory == cat
+                                    Box(
+                                        modifier = Modifier
+                                            .height(38.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(if (active) palette.accentSoft else palette.chipBg)
+                                            .border(1.dp, if (active) Color.Transparent else palette.border, RoundedCornerShape(10.dp))
+                                            .clickable { onSelectCategory(cat) }
+                                            .padding(horizontal = 11.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = cat,
+                                            color = if (active) palette.accent else palette.textSecondary,
+                                            fontSize = 12.5.sp,
+                                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Row 3: Clean Single-Line Station List (Zero heavy borders, 3dp left needle bar when active)
+                if (state.visibleStations.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = when {
+                                state.searchQuery.isNotEmpty() -> "未找到「${state.searchQuery}」"
+                                state.selectedTab == StationTab.FAVORITES -> "还没有收藏电台，点星标即可置顶"
+                                state.selectedTab == StationTab.CUSTOM -> "点上方「添加自定义直播流」添加电台"
+                                else -> "当前分类暂无电台"
+                            },
+                            color = palette.textSecondary,
+                            fontSize = 14.sp
+                        )
+                    }
+                } else {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        itemsIndexed(state.visibleStations, key = { _, s -> s.id }) { index, station ->
+                            val active = cur?.id == station.id
+                            val badge = station.badgeInfo()
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(64.dp)
+                                    .then(
+                                        if (active) {
+                                            Modifier.microSurface(
+                                                topColor = palette.cardActive,
+                                                bottomColor = palette.cardActiveBottom,
+                                                borderColor = palette.border,
+                                                topHighlight = palette.rimTop,
+                                                cornerRadius = 14.dp
+                                            )
+                                        } else {
+                                            Modifier.clip(RoundedCornerShape(14.dp))
+                                        }
+                                    )
+                                    .clickable { releaseSearchFocus(); onPlayStation(station) }
+                            ) {
+                                // System A left tuner needle bar on active station
+                                if (active) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.CenterStart)
+                                            .width(3.5.dp)
+                                            .height(34.dp)
+                                            .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
+                                            .background(palette.accent)
+                                    )
+                                }
+
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(horizontal = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    // Unified calm monospace frequency column (zero rainbow clutter)
+                                    Row(
+                                        modifier = Modifier.width(68.dp),
+                                        verticalAlignment = Alignment.Bottom,
+                                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                    ) {
+                                        if (badge.isFrequency) {
+                                            Text(
+                                                text = badge.topLabel ?: "FM",
+                                                color = if (active) palette.accent else palette.textDim,
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                fontFamily = FontFamily.Monospace,
+                                                modifier = Modifier.padding(bottom = 1.dp)
+                                            )
+                                            Text(
+                                                text = badge.mainText,
+                                                color = if (active) palette.accent else palette.textSecondary,
+                                                fontSize = 14.5.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                fontFamily = FontFamily.Monospace,
+                                                maxLines = 1
+                                            )
+                                        } else {
+                                            Text(
+                                                text = badge.mainText,
+                                                color = if (active) palette.accent else palette.textSecondary,
+                                                fontSize = 13.5.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(Modifier.width(8.dp))
+
+                                    AutoFitText(
+                                        text = station.name,
+                                        color = if (active) palette.textPrimary else palette.textPrimary.copy(alpha = 0.92f),
+                                        fontSize = 18.sp,
+                                        minFontSize = 14.sp,
+                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 2,
+                                        lineHeightScale = 1.15f,
+                                        modifier = Modifier.weight(1f)
+                                    )
+
+                                    if (active && isPlaying && !state.reorderFavoritesMode) {
+                                        Spacer(Modifier.width(10.dp))
+                                        RowTunerIndicator(isPlaying = true, audioLevel = pb.audioLevel)
+                                    }
+
+                                    if (state.reorderFavoritesMode) {
+                                        Spacer(Modifier.width(6.dp))
+                                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            CarReorderBtn(Icons.Rounded.VerticalAlignTop, "置顶", index > 0) { onPinFavoriteToTop(station.id) }
+                                            CarReorderBtn(Icons.Rounded.ArrowUpward, "上移", index > 0) { onMoveFavoriteUp(station.id) }
+                                            CarReorderBtn(Icons.Rounded.ArrowDownward, "下移", index < state.visibleStations.lastIndex) { onMoveFavoriteDown(station.id) }
+                                        }
+                                    } else {
+                                        if (station.id in replayStationIds) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(48.dp)
+                                                    .clip(CircleShape)
+                                                    .clickable { releaseSearchFocus(); onOpenStationReplay(station) },
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.History,
+                                                    contentDescription = "听回放",
+                                                    tint = palette.accent,
+                                                    modifier = Modifier.size(22.dp)
+                                                )
+                                            }
+                                        }
+                                        Box(
+                                            modifier = Modifier
+                                                .size(52.dp)
+                                                .clip(CircleShape)
+                                                .clickable { onToggleFavorite(station) },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            val fav = state.isFavorite(station.id)
+                                            Icon(
+                                                imageVector = if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline,
+                                                contentDescription = "收藏",
+                                                tint = if (fav) palette.accent else palette.textDim,
+                                                modifier = Modifier.size(24.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CarLabeledUtility(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val palette = LocalRadioPalette.current
+    Row(
+        modifier = Modifier
+            .height(36.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(palette.chipBg)
+            .border(1.dp, palette.border, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Icon(icon, label, tint = palette.textSecondary, modifier = Modifier.size(16.dp))
+        Text(label, color = palette.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+@Composable
+private fun CarContextChip(icon: ImageVector, label: String, active: Boolean, onClick: () -> Unit) {
+    val palette = LocalRadioPalette.current
+    Row(
+        modifier = Modifier
+            .height(36.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (active) palette.accentSoft else palette.chipBg)
+            .border(1.dp, if (active) Color.Transparent else palette.border, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Icon(icon, null, tint = if (active) palette.accent else palette.textSecondary, modifier = Modifier.size(16.dp))
+        Text(
+            text = label,
+            color = if (active) palette.accent else palette.textSecondary,
+            fontSize = 12.5.sp,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun CarStageTool(
+    icon: ImageVector,
+    label: String,
+    active: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalRadioPalette.current
+    val tint = if (active) palette.accent else palette.textSecondary
+    Column(
+        modifier = modifier
+            .height(58.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(icon, label, tint = tint, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = label,
+            color = tint,
+            fontSize = 12.sp,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1
+        )
     }
 }
 
@@ -500,17 +827,17 @@ private fun CarReorderBtn(icon: ImageVector, desc: String, enabled: Boolean, onC
     val palette = LocalRadioPalette.current
     Box(
         modifier = Modifier
-            .size(54.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (enabled) palette.amberSoft else Color.Transparent)
+            .size(50.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (enabled) palette.accentSoft else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = desc,
-            tint = if (enabled) palette.amber else palette.textSecondary.copy(alpha = 0.25f),
-            modifier = Modifier.size(24.dp)
+            tint = if (enabled) palette.accent else palette.textDim.copy(alpha = 0.3f),
+            modifier = Modifier.size(22.dp)
         )
     }
 }
@@ -528,68 +855,124 @@ private fun CarTransportButton(
         modifier = Modifier
             .size(size)
             .clip(CircleShape)
-            .background(if (primary) palette.amber else palette.card)
-            .border(1.5.dp, if (primary) palette.amber else palette.border, CircleShape)
+            .background(
+                if (primary) Brush.verticalGradient(listOf(palette.btnTop, palette.btnBottom))
+                else Brush.verticalGradient(listOf(palette.surface, palette.surfaceBottom))
+            )
+            .border(
+                1.dp,
+                if (primary) palette.rimTop else palette.border,
+                CircleShape
+            )
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = desc,
-            tint = if (primary) Color(0xFF1A1100) else palette.textPrimary,
-            modifier = Modifier.size(if (primary) 44.dp else 34.dp)
+            tint = if (primary) palette.onAccent else palette.textPrimary,
+            modifier = Modifier.size(if (primary) 34.dp else 26.dp)
         )
     }
 }
 
+
+/** Returns true only when the target row is fully inside the visible viewport (no scroll needed). */
+internal fun isItemFullyVisible(
+    itemOffset: Int?,
+    itemSize: Int?,
+    viewportStart: Int,
+    viewportEnd: Int
+): Boolean {
+    if (itemOffset == null || itemSize == null) return false
+    return itemOffset >= viewportStart && (itemOffset + itemSize) <= viewportEnd
+}
+
+/** 车机横屏的回放舞台：同样写明「回放」、节目、昨天/今天，并沿用现有播放/进度操作。 */
 @Composable
-private fun CarIconButton(
-    icon: ImageVector,
-    desc: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+private fun CarReplayStage(
+    playback: ReplayPlaybackState,
+    onTogglePlayPause: () -> Unit,
+    onReplaySeek: (Long) -> Unit,
+    onExitReplay: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
+    val duration = playback.durationMs
+    val fraction = if (duration > 0L) (playback.positionMs.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f
+    val active = playback.status == ReplayPlaybackStatus.PLAYING || playback.status == ReplayPlaybackStatus.BUFFERING
+    val stateWord = when (playback.status) {
+        ReplayPlaybackStatus.PLAYING -> "正在回放"
+        ReplayPlaybackStatus.BUFFERING -> "回放缓冲中"
+        ReplayPlaybackStatus.PAUSED -> "回放已暂停"
+        ReplayPlaybackStatus.ENDED -> "回放已结束"
+        ReplayPlaybackStatus.ERROR -> "回放失败"
+        ReplayPlaybackStatus.IDLE -> ""
+    }
     Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(palette.card)
-            .border(1.dp, palette.border, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(palette.bg, palette.bgBottom)))
+            .windowInsetsPadding(WindowInsets.statusBars).navigationBarsPadding().padding(14.dp)
     ) {
-        Icon(icon, desc, tint = palette.textPrimary, modifier = Modifier.size(26.dp))
+        Column(
+            modifier = Modifier.fillMaxSize().microSurface(
+                topColor = palette.card, bottomColor = palette.cardBottom, borderColor = palette.border,
+                topHighlight = palette.rimTop, cornerRadius = 20.dp
+            ).padding(horizontal = 28.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BrandTunerMark(size = 24.dp)
+                    Text("心遇电台", color = palette.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Box(Modifier.clip(RoundedCornerShape(8.dp)).background(palette.accentSoft).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                        Text("回放模式", color = palette.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Box(Modifier.clip(RoundedCornerShape(12.dp)).border(1.dp, palette.border, RoundedCornerShape(12.dp)).clickable(onClick = onExitReplay).padding(horizontal = 14.dp, vertical = 8.dp)) {
+                    Text("返回直播列表", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Text("回放 · ${playback.platform?.label ?: "第三方源"}", color = palette.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                AutoFitText(text = playback.title, color = palette.textPrimary, fontSize = 30.sp, minFontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = TextAlign.Center, fillWidth = true)
+                Spacer(Modifier.height(8.dp))
+                Text("${playback.stationName.ifBlank { "第三方电台" }} · ${playback.dayLabel} ${playback.timeLabel}", color = palette.textSecondary, fontSize = 15.sp)
+                Spacer(Modifier.height(4.dp))
+                Text(stateWord, color = if (playback.status == ReplayPlaybackStatus.ERROR) palette.coral else palette.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                if (playback.status == ReplayPlaybackStatus.ERROR) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(playback.error ?: "播放失败", color = palette.coral, fontSize = 12.sp)
+                }
+            }
+            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Slider(
+                    value = fraction,
+                    onValueChange = { if (duration > 0L) onReplaySeek((it * duration).toLong()) },
+                    enabled = duration > 0L && playback.status != ReplayPlaybackStatus.ERROR,
+                    valueRange = 0f..1f,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(Modifier.fillMaxWidth()) {
+                    Text(formatReplayClockCar(playback.positionMs), color = palette.textSecondary, fontSize = 12.sp)
+                    Spacer(Modifier.weight(1f))
+                    Text(formatReplayClockCar(duration), color = palette.textSecondary, fontSize = 12.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(76.dp).clip(CircleShape).background(palette.accent).clickable(onClick = onTogglePlayPause), contentAlignment = Alignment.Center) {
+                        Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = if (active) "暂停回放" else "播放回放", tint = palette.onAccent, modifier = Modifier.size(38.dp))
+                    }
+                }
+            }
+        }
     }
 }
 
-@Composable
-private fun CarBottomPill(
-    icon: ImageVector,
-    label: String,
-    active: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalRadioPalette.current
-    Column(
-        modifier = modifier
-            .height(66.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (active) palette.amberSoft else palette.card)
-            .border(1.dp, if (active) palette.amber else palette.border, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Icon(icon, label, tint = if (active) palette.amber else palette.textPrimary, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.height(3.dp))
-        Text(
-            text = label,
-            color = if (active) palette.amber else palette.textSecondary,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            softWrap = false
-        )
-    }
+private fun formatReplayClockCar(ms: Long): String {
+    val total = ms.coerceAtLeast(0L) / 1000L
+    val h = total / 3600L
+    val m = (total % 3600L) / 60L
+    val s = total % 60L
+    return if (h > 0L) String.format(java.util.Locale.ROOT, "%d:%02d:%02d", h, m, s) else String.format(java.util.Locale.ROOT, "%d:%02d", m, s)
 }

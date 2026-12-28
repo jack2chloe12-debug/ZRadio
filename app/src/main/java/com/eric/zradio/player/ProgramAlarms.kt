@@ -111,6 +111,7 @@ object ProgramAlarms {
     }
 
     suspend fun playIfDue(app: ZRadioApp, key: String): Boolean {
+        if (app.replayController.state.value.isEngaged) return false
         val initial = app.preferences.snapshotFlow.first()
         val schedule = initial.programSchedule()
         val candidate = if (schedule.enabled) ProgramTiming.due(schedule.activePrograms, Calendar.getInstance()) else null

@@ -44,6 +44,13 @@ enum class ThemeMode {
     DARK, LIGHT, SYSTEM
 }
 
+enum class AccentStyle(val label: String, val tagline: String) {
+    FROST_INDIGO("星夜霜靛", "冰蓝冷靛"),
+    GLACIER_CYAN("冰川青蓝", "清冽天青"),
+    AURORA_TEAL("极光松石", "声学蓝青"),
+    WARM_AMBER("暖炭暮金", "星愿暖调")
+}
+
 enum class CarModeOption {
     AUTO, ON, OFF
 }

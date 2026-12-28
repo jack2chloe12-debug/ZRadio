@@ -23,9 +23,11 @@ import com.eric.zradio.model.ScheduleLane
 import com.eric.zradio.model.ScheduleLanes
 import com.eric.zradio.model.Station
 import com.eric.zradio.model.StationTab
+import com.eric.zradio.model.AccentStyle
 import com.eric.zradio.model.ThemeMode
 import com.eric.zradio.player.ClusterCircuitBreaker
 import com.eric.zradio.player.ProgramAlarms
+import com.eric.zradio.replay.ReplayPlaybackState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import java.util.Calendar
@@ -51,6 +53,7 @@ data class RadioUiState(
     val searchQuery: String = "",
     val reorderFavoritesMode: Boolean = false,
     val playback: PlaybackSnapshot = PlaybackSnapshot(),
+    val replayPlayback: ReplayPlaybackState = ReplayPlaybackState(),
     val prefs: UserPrefsSnapshot = UserPrefsSnapshot(),
     val programs: List<Program> = emptyList(),
     val activePrograms: List<Program> = emptyList(),
@@ -59,7 +62,8 @@ data class RadioUiState(
     val scheduleNotice: String? = null,
     val nextProgram: Program? = null,
     val isHardwareCar: Boolean = false,
-    val toastMessage: String? = null
+    val toastMessage: String? = null,
+    val prefsLoaded: Boolean = false
 ) {
     fun isFavorite(stationId: Int): Boolean = prefs.favorites.contains(stationId)
     fun currentStationTrimDb(): Float =
@@ -79,6 +83,7 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     private val reorderFavoritesMode = MutableStateFlow(false)
     private val toastMessage = MutableStateFlow<String?>(null)
     private val isHardwareCar = detectHardwareCar(application)
+    private val isLandscapeWide = MutableStateFlow(false)
     private var receivedManualPlayback = false
     private var tabExplicitlySelected = false
     private val nextProgram = MutableStateFlow<Program?>(null)
@@ -139,7 +144,8 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
             lanes = programs.lanes,
             activeLaneId = programs.activeLaneId,
             isHardwareCar = isHardwareCar,
-            toastMessage = toast
+            toastMessage = toast,
+            prefsLoaded = true
         )
     }
 
@@ -171,16 +177,34 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
         val query: String
     )
     private data class ScheduleInputs(val programs: String, val lanes: String, val activeLaneId: Int, val enabled: Boolean)
-    private data class PlaybackSettings(val dynamicEq: Boolean, val offsetDb: Float, val car: Boolean)
+    private data class PlaybackSettings(
+        val dynamicEq: Boolean,
+        val offsetDb: Float,
+        val car: Boolean,
+        val largeAudioBuffer: Boolean
+    )
 
-    private fun settingsFor(prefSnap: UserPrefsSnapshot, stationId: Int?): PlaybackSettings {
+    private fun settingsFor(
+        prefSnap: UserPrefsSnapshot,
+        stationId: Int?,
+        landscapeWide: Boolean = isLandscapeWide.value
+    ): PlaybackSettings {
         val car = when (prefSnap.carModeOption) {
             CarModeOption.ON -> true
             CarModeOption.OFF -> false
-            CarModeOption.AUTO -> isHardwareCar
+            CarModeOption.AUTO -> isHardwareCar || landscapeWide
         }
         val trim = prefSnap.stationTrimDb[stationId] ?: 0f
-        return PlaybackSettings(prefSnap.dynEqEnabled, prefSnap.dynEqOffsetDb + trim, car)
+        return PlaybackSettings(
+            dynamicEq = prefSnap.dynEqEnabled,
+            offsetDb = prefSnap.dynEqOffsetDb + trim,
+            car = car,
+            largeAudioBuffer = prefSnap.largeAudioBuffer
+        )
+    }
+
+    fun setLandscapeWide(wide: Boolean) {
+        isLandscapeWide.value = wide
     }
 
     fun selectTab(tab: StationTab) {
@@ -251,6 +275,13 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { prefs.setKeepScreenOnInCar(enabled) }
     }
 
+    fun setLargeAudioBuffer(enabled: Boolean) {
+        viewModelScope.launch {
+            prefs.setLargeAudioBuffer(enabled)
+            showToast(if (enabled) "已开启音频大缓冲（抗冷启/唤醒卡顿）" else "已切回标准音频缓冲")
+        }
+    }
+
     fun setStationTrimDb(stationId: Int, trimDb: Float) {
         viewModelScope.launch { prefs.setStationTrimDb(stationId, trimDb) }
     }
@@ -289,6 +320,11 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
         engine.togglePlayPause()
     }
 
+    /** 实验分支回放页使用独立点播播放器；开始回放前先暂停正在直播的引擎，避免两路声音叠加。 */
+    fun pauseForReplay() {
+        if (engine.snapshot.value.isActive) engine.pause()
+    }
+
     fun nextStation() {
         noteManualPlayback()
         engine.nextStation()
@@ -325,6 +361,10 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { prefs.setThemeMode(mode) }
+    }
+
+    fun setAccentStyle(style: AccentStyle) {
+        viewModelScope.launch { prefs.setAccentStyle(style) }
     }
 
     fun setCarModeOption(option: CarModeOption) {
@@ -439,6 +479,13 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             val initial = preferences.first()
+            val initialSettings = settingsFor(initial, initial.lastStationId.takeIf { it > 0 })
+            engine.applySettings(
+                initialSettings.dynamicEq,
+                initialSettings.offsetDb,
+                initialSettings.car,
+                initialSettings.largeAudioBuffer
+            )
             if (initial.favorites.isNotEmpty() && !tabExplicitlySelected && selectedTab.value == StationTab.ALL) {
                 selectedTab.value = StationTab.FAVORITES
             }
@@ -446,16 +493,21 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
             if (initial.autoResumeOnStart && !receivedManualPlayback && !engine.hasSelectedStation()) {
                 all.firstOrNull { it.id == initial.lastStationId }?.let { last ->
                     val settings = settingsFor(initial, last.id)
-                    engine.applySettings(settings.dynamicEq, settings.offsetDb, settings.car)
+                    engine.applySettings(settings.dynamicEq, settings.offsetDb, settings.car, settings.largeAudioBuffer)
                     DiagLogger.log("AUTO", "autoResumeOnStart -> ${last.name}(id=${last.id})")
                     engine.playStation(last)
                 }
             }
         }
         viewModelScope.launch {
-            combine(preferences, engine.snapshot.map { it.station?.id }.distinctUntilChanged(), ::settingsFor)
+            combine(
+                preferences,
+                engine.snapshot.map { it.station?.id }.distinctUntilChanged(),
+                isLandscapeWide,
+                ::settingsFor
+            )
                 .distinctUntilChanged()
-                .collect { engine.applySettings(it.dynamicEq, it.offsetDb, it.car) }
+                .collect { engine.applySettings(it.dynamicEq, it.offsetDb, it.car, it.largeAudioBuffer) }
         }
         viewModelScope.launch {
             schedule.collect { ProgramAlarms.reschedule(app) }
