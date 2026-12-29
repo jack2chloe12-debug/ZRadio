@@ -886,7 +886,7 @@ private fun BottomPlayerDock(
     val isPlaying = pb.status is PlaybackStatus.Playing
     val replay = state.replayPlayback
     if (replay.isEngaged) {
-        ReplayBottomDock(replay, onExpand, onTogglePlayPause, onReplaySeek)
+        ReplayBottomDock(replay, onExpand, onTogglePlayPause, onSeek = onReplaySeek, onOpenSleep = onOpenSleep)
         return
     }
 
@@ -1150,7 +1150,8 @@ private fun ReplayBottomDock(
     playback: ReplayPlaybackState,
     onExpand: () -> Unit,
     onTogglePlayPause: () -> Unit,
-    onSeek: (Long) -> Unit
+    onSeek: (Long) -> Unit,
+    onOpenSleep: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
     val duration = playback.durationMs
@@ -1167,6 +1168,7 @@ private fun ReplayBottomDock(
         ReplayPlaybackStatus.IDLE -> ""
     }
     val meta = listOf(playback.stationName, playback.dayLabel, playback.timeLabel).filter { it.isNotBlank() }.joinToString(" · ")
+    val sleepMin = if (playback.sleepRemainingSec > 0) ((playback.sleepRemainingSec + 59) / 60).toInt() else 0
     Surface(modifier = Modifier.fillMaxWidth().clickable(onClick = onExpand), color = palette.surfaceElevated) {
         Column(
             modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MiniDockLayout.HORIZONTAL_PADDING_DP.dp, vertical = 8.dp)
@@ -1201,6 +1203,13 @@ private fun ReplayBottomDock(
                     Spacer(Modifier.height(2.dp))
                     Text("$statusPrefix · $meta", color = if (playback.status == ReplayPlaybackStatus.ERROR) palette.coral else palette.textSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+                Spacer(Modifier.width(6.dp))
+                MiniChip(
+                    icon = Icons.Rounded.Bedtime,
+                    label = if (sleepMin > 0) "${sleepMin}m" else "定时",
+                    active = sleepMin > 0,
+                    onClick = onOpenSleep
+                )
             }
             Slider(
                 value = fraction,

@@ -289,6 +289,7 @@ class MainActivity : ComponentActivity() {
                             onTogglePlayback = replayViewModel::togglePlayback,
                             onSeek = replayViewModel::seekTo,
                             onSkip = replayViewModel::skipBy,
+                            onOpenSleep = { showSleep = true },
                             onStop = {
                                 replayViewModel.closeReplay()
                                 showNowPlaying = false
@@ -337,8 +338,10 @@ class MainActivity : ComponentActivity() {
 
                 if (showSleep) {
                     SleepTimerDialog(
-                        remainingSec = state.playback.sleepRemainingSec,
-                        onPickMinutes = viewModel::setSleepMinutes,
+                        remainingSec = if (replayPlayback.isEngaged) replayPlayback.sleepRemainingSec else state.playback.sleepRemainingSec,
+                        onPickMinutes = { minutes ->
+                            if (replayPlayback.isEngaged) replayViewModel.setSleepMinutes(minutes) else viewModel.setSleepMinutes(minutes)
+                        },
                         onDismiss = { showSleep = false }
                     )
                 }

@@ -122,7 +122,7 @@ fun CarLayout(
     val palette = LocalRadioPalette.current
     val replayPlayback = state.replayPlayback
     if (replayPlayback.isEngaged) {
-        CarReplayStage(replayPlayback, onTogglePlayPause, onReplaySeek, onExitReplay)
+        CarReplayStage(replayPlayback, onTogglePlayPause, onReplaySeek, onExitReplay, onOpenSleep)
         return
     }
     val pb = state.playback
@@ -896,7 +896,8 @@ private fun CarReplayStage(
     playback: ReplayPlaybackState,
     onTogglePlayPause: () -> Unit,
     onReplaySeek: (Long) -> Unit,
-    onExitReplay: () -> Unit
+    onExitReplay: () -> Unit,
+    onOpenSleep: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
     val duration = playback.durationMs
@@ -930,8 +931,24 @@ private fun CarReplayStage(
                         Text("回放模式", color = palette.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
-                Box(Modifier.clip(RoundedCornerShape(12.dp)).border(1.dp, palette.border, RoundedCornerShape(12.dp)).clickable(onClick = onExitReplay).padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Text("返回直播列表", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val sleepMin = if (playback.sleepRemainingSec > 0) ((playback.sleepRemainingSec + 59) / 60).toInt() else 0
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (sleepMin > 0) palette.amberSoft else palette.card)
+                            .border(1.dp, if (sleepMin > 0) palette.amber.copy(alpha = 0.55f) else palette.border, RoundedCornerShape(12.dp))
+                            .clickable(onClick = onOpenSleep)
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(Icons.Rounded.Bedtime, contentDescription = "定时关闭", tint = if (sleepMin > 0) palette.amber else palette.textSecondary, modifier = Modifier.size(16.dp))
+                        Text(if (sleepMin > 0) "定时关闭 · ${sleepMin}m" else "定时关闭", color = if (sleepMin > 0) palette.amber else palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    Box(Modifier.clip(RoundedCornerShape(12.dp)).border(1.dp, palette.border, RoundedCornerShape(12.dp)).clickable(onClick = onExitReplay).padding(horizontal = 14.dp, vertical = 8.dp)) {
+                        Text("返回直播列表", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {

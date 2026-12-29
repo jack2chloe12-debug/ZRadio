@@ -39,6 +39,8 @@ class ReplayController(context: Context) {
     private var current: ReplayEpisode? = null
     private var ticker: Job? = null
     private var lastProgressSaveAtMs = 0L
+    private var sleepEndAtMs = 0L
+    private var sleepJob: Job? = null
 
     private val _state = MutableStateFlow(ReplayPlaybackState())
     val state: StateFlow<ReplayPlaybackState> = _state.asStateFlow()
@@ -59,6 +61,7 @@ class ReplayController(context: Context) {
             _state.update {
                 if (it.episodeKey == ep.key) it.copy(status = ReplayPlaybackStatus.ERROR, error = friendlyError(error)) else it
             }
+            clearSleepTimer()
         }
     }
 
@@ -101,7 +104,8 @@ class ReplayController(context: Context) {
             status = ReplayPlaybackStatus.BUFFERING,
             positionMs = startAt,
             durationMs = episode.durationMs,
-            resumedFromMs = savedResume
+            resumedFromMs = savedResume,
+            sleepRemainingSec = currentSleepRemainingSec()
         )
         lastProgressSaveAtMs = 0L
         val item = MediaItem.Builder()
@@ -135,7 +139,8 @@ class ReplayController(context: Context) {
             platform = episode.platform,
             status = ReplayPlaybackStatus.BUFFERING,
             positionMs = 0L,
-            durationMs = episode.durationMs
+            durationMs = episode.durationMs,
+            sleepRemainingSec = currentSleepRemainingSec()
         )
     }
 
@@ -195,9 +200,55 @@ class ReplayController(context: Context) {
         rememberProgress(ep, target)
     }
 
+    /** 设置回放定时关闭：到点前 5 秒线性淡出，到点暂停；<=0 取消。 */
+    fun setSleepTimerMinutes(minutes: Int) {
+        sleepEndAtMs = ReplaySleepTimer.endAt(System.currentTimeMillis(), minutes)
+        sleepJob?.cancel()
+        sleepJob = null
+        player?.volume = 1f
+        val remain = if (minutes <= 0) 0L else minutes * 60L
+        _state.update { if (it.sleepRemainingSec == remain) it else it.copy(sleepRemainingSec = remain) }
+        if (minutes > 0) startSleepTicker()
+    }
+
+    private fun currentSleepRemainingSec(): Long {
+        return ReplaySleepTimer.remainingSec(sleepEndAtMs, System.currentTimeMillis())
+    }
+
+    private fun startSleepTicker() {
+        sleepJob?.cancel()
+        sleepJob = scope.launch {
+            while (isActive) {
+                if (sleepEndAtMs <= 0L) break
+                val now = System.currentTimeMillis()
+                if (ReplaySleepTimer.isExpired(sleepEndAtMs, now)) {
+                    sleepEndAtMs = 0L
+                    player?.volume = 1f
+                    _state.update { it.copy(sleepRemainingSec = 0L) }
+                    pause()
+                    sleepJob = null
+                    break
+                }
+                val remain = ReplaySleepTimer.remainingSec(sleepEndAtMs, now)
+                ReplaySleepTimer.fadeVolume(sleepEndAtMs, now)?.let { player?.volume = it }
+                _state.update { if (it.sleepRemainingSec == remain) it else it.copy(sleepRemainingSec = remain) }
+                delay(250L)
+            }
+        }
+    }
+
+    private fun clearSleepTimer() {
+        sleepEndAtMs = 0L
+        sleepJob?.cancel()
+        sleepJob = null
+        player?.volume = 1f
+        _state.update { if (it.sleepRemainingSec == 0L) it else it.copy(sleepRemainingSec = 0L) }
+    }
+
     fun stop() {
         ticker?.cancel()
         ticker = null
+        clearSleepTimer()
         current?.let { rememberProgress(it) }
         val p = player
         current = null
@@ -213,6 +264,7 @@ class ReplayController(context: Context) {
     fun release() {
         ticker?.cancel()
         ticker = null
+        clearSleepTimer()
         current = null
         runCatching {
             player?.removeListener(listener)
@@ -282,7 +334,10 @@ class ReplayController(context: Context) {
             ticker?.cancel()
             ticker = null
         }
-        if (status == ReplayPlaybackStatus.ENDED) progressStore.clear(ep.key)
+        if (status == ReplayPlaybackStatus.ENDED) {
+            progressStore.clear(ep.key)
+            clearSleepTimer()
+        }
         else if (status == ReplayPlaybackStatus.PAUSED) rememberProgress(ep, pos)
     }
 

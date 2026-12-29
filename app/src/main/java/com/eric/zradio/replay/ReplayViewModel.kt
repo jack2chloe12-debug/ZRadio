@@ -286,6 +286,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
 
     fun skipBy(deltaMs: Long) = controller.skipBy(deltaMs)
 
+    fun setSleepMinutes(minutes: Int) = controller.setSleepTimerMinutes(minutes)
+
     fun closeReplay() {
         playRequestSeq++
         playResolveJob?.cancel()

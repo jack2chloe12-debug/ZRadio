@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Forward5
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.History
@@ -168,6 +169,7 @@ fun ReplayNowPlayingSheet(
     onTogglePlayback: () -> Unit,
     onSeek: (Long) -> Unit,
     onSkip: (Long) -> Unit,
+    onOpenSleep: () -> Unit,
     onStop: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
@@ -238,6 +240,31 @@ fun ReplayNowPlayingSheet(
                 ReplaySkip5Button(Icons.Rounded.Forward5, "快进5秒") { onSkip(5_000L) }
             }
             Spacer(Modifier.height(14.dp))
+            val sleepMin = if (playback.sleepRemainingSec > 0) ((playback.sleepRemainingSec + 59) / 60).toInt() else 0
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (sleepMin > 0) palette.amberSoft else palette.card)
+                    .border(1.dp, if (sleepMin > 0) palette.amber.copy(alpha = 0.55f) else palette.border, RoundedCornerShape(14.dp))
+                    .clickable(onClick = onOpenSleep)
+                    .padding(horizontal = 16.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(
+                    Icons.Rounded.Bedtime,
+                    contentDescription = "定时关闭",
+                    tint = if (sleepMin > 0) palette.amber else palette.textSecondary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    if (sleepMin > 0) "定时关闭 · 剩余 ${sleepMin} 分钟" else "定时关闭",
+                    color = if (sleepMin > 0) palette.amber else palette.textSecondary,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(Modifier.height(10.dp))
             Box(Modifier.clip(RoundedCornerShape(14.dp)).border(1.dp, palette.border, RoundedCornerShape(14.dp)).clickable(onClick = onStop).padding(horizontal = 18.dp, vertical = 9.dp)) {
                 Text("结束回放，回到直播", color = palette.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }

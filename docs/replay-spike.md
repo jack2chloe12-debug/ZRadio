@@ -204,3 +204,27 @@
 | 收藏行无星标、取消收藏在菜单里 | 蜻蜓 FM 回放真实播放 |
 |---|---|
 | ![收藏菜单](replay-spike-v4-unfav-menu.png) | ![蜻蜓FM回放](replay-spike-v4-qingting.png) |
+
+## 9. v6：回放定时暂停（2026-12-30）
+
+回放控制器之前只有直播引擎 `RadioEngine` 的 `sleepEndAtMs` 定时器，回放页没有定时入口；现在回放单独接入同一套定时关闭交互。
+
+### 9.1 规则与实现
+
+- `ReplayPlaybackState` 新增 `sleepRemainingSec`；`ReplayController` 新增 `sleepEndAtMs` 与独立 `sleepJob`（250ms tick），不影响播放进度 ticker 与 48 小时断点。
+- `setSleepTimerMinutes(minutes)`：`<=0` 取消并恢复音量 1.0；`>0` 记录截止时间、立即更新剩余秒数并启动倒计时。纯计算抽到 `ReplaySleepTimer`（`endAt/remainingSec/isExpired/fadeVolume`），便于 JVM 单测。
+- 到点前 5 秒按 `left/5000` 线性降低 ExoPlayer 音量（最低 0.05），到点恢复音量 1.0、调用 `pause()` 暂停并清空剩余秒数；复用现有 `SleepTimerDialog`（15/30/45/60/90/120 分，显示剩余时间与「取消定时」）。
+- 定时器在切换同一回放内节目、暂停/继续时保留；自然播完、播放出错、手动结束回放（stop）或释放控制器时清除。回放定时与直播 `RadioEngine` 的定时互相独立，切回直播后走直播自己的定时状态。
+- 入口：手机底部回放 dock 右侧新增「定时」芯片（激活时显示 `${分钟}m`）；「正在回放」页新增「定时关闭」按钮；车机回放舞台右上角新增「定时关闭」按钮。
+
+### 9.2 模拟器复测（Android 14，debug 包，no-audio）
+
+1. 北京新闻广播 → 听回放 → 播放《北京新闻 新闻热线（短版）》：底部回放 dock 出现 `定时` 芯片（`replay-spike-v6-sleep-armed.png` 为选择后状态）。
+2. 点 dock「定时」弹出原有 `定时关闭（柔和淡出）` 对话框（15/30/45/60/90/120 分）；选 `15分` 后 dock 芯片变为 `15m`；再次打开对话框显示 `剩余 14:46 · 结束前 5 秒线性淡出` 与「取消定时」。截图：`replay-spike-v6-sleep-dialog.png`。
+3. 将模拟器系统时钟推进 16 分钟（adb root + `date -s`）后 3 秒：`dumpsys media_session` 从 `PLAYING(3)` 变为 `PAUSED(2)`，进度停在 0:57；dock 显示 `回放已暂停 · 北京新闻广播 · 今天 · 07:00–07:30`，定时芯片恢复为未激活的 `定时`。截图：`replay-spike-v6-sleep-paused.png`。
+4. 暂停后点开「正在回放」页，可见新增的「定时关闭」按钮（`replay-spike-v6-nowplaying-timer.png`）。
+5. 单测：新增 `ReplaySleepTimerTest` 3 项（取消/倒计时边界/最后 5 秒淡出）；全部 17 个测试类 69 项通过。
+
+| 定时关闭对话框 | 定时激活（dock 15m） | 到点自动暂停 | 正在回放页入口 |
+|---|---|---|---|
+| ![定时对话框](replay-spike-v6-sleep-dialog.png) | ![定时激活](replay-spike-v6-sleep-armed.png) | ![到点暂停](replay-spike-v6-sleep-paused.png) | ![正在回放页定时](replay-spike-v6-nowplaying-timer.png) |
