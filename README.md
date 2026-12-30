@@ -16,7 +16,18 @@
 - **快速找台** — 按台名、频率或拼音首字母搜索，支持收藏排序、后台播放、锁屏控制、自定义电台及定时关闭。
 - **节目回放** — 228 个已核对电台支持喜马拉雅 / 蜻蜓 FM 的已结束节目，今天 / 昨天分天，支持 ±5 秒快退快进、拖动进度、48 小时断点续播、自动连播和定时关闭。
 
-<img src="docs/screenshots/stations.png" width="300" alt="Android 14 模拟器中的电台列表与播放栏">
+## 界面
+
+<p>
+<img src="docs/screenshots/stations.png" width="260" alt="2.4.0 电台列表与播放栏">
+<img src="docs/screenshots/replay-resume.png" width="260" alt="回放抽屉：上次听到与继续">
+<img src="docs/screenshots/replay-queue.png" width="260" alt="正在回放：上一段与下一段">
+</p>
+<p>
+<img src="docs/screenshots/replay-conflict.png" width="260" alt="节目单到点，正在回放未切台">
+<img src="docs/screenshots/replay-schedule-prompt.png" width="260" alt="回放结束后确认是否切台">
+<img src="docs/screenshots/replay-source-fallback.png" width="260" alt="喜马拉雅加载失败，已自动切到蜻蜓FM">
+</p>
 
 ## 收听与节目单
 

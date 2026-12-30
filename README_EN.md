@@ -16,7 +16,18 @@ The app inserts no ads. Broadcasters may carry their own advertising. Late alarm
 
 Station data comes from publicly accessible internet sources. ZRadio is an independent player. Third-party servers deliver the audio directly. All station names, trademarks and programs belong to their respective owners. The software license grants no rights to third-party content. Replay programme data and audio come from third-party operators such as Ximalaya and Qingting FM; their interfaces are unofficial and may change. Replay shows finished programmes only and offers no downloads. Follow local laws and provider terms. Availability varies by region, some streams use plain HTTP and mobile data charges may apply. [Request correction or removal](https://github.com/jack2chloe12-debug/ZRadio/issues/new) with the station name and official page. Do not post credentials or private information.
 
-<img src="docs/screenshots/stations.png" width="300" alt="Station list on an Android 14 emulator">
+## Screens
+
+<p>
+<img src="docs/screenshots/stations.png" width="260" alt="ZRadio 2.4.0 station list">
+<img src="docs/screenshots/replay-resume.png" width="260" alt="Replay sheet with the 上次听到 resume card">
+<img src="docs/screenshots/replay-queue.png" width="260" alt="Replay now playing with 上一段 and 下一段">
+</p>
+<p>
+<img src="docs/screenshots/replay-conflict.png" width="260" alt="Schedule conflict reminder while replaying">
+<img src="docs/screenshots/replay-schedule-prompt.png" width="260" alt="Post-replay switch confirmation dialog">
+<img src="docs/screenshots/replay-source-fallback.png" width="260" alt="Automatic Ximalaya to Qingting FM fallback">
+</p>
 
 ## Build
 
