@@ -3,6 +3,7 @@ package com.eric.zradio.replay
 import android.content.Context
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
@@ -41,6 +42,9 @@ class ReplayController(context: Context) {
     private var lastProgressSaveAtMs = 0L
     private var sleepEndAtMs = 0L
     private var sleepJob: Job? = null
+    private var episodeQueue: List<ReplayEpisode> = emptyList()
+    private var sessionPlayer: ForwardingPlayer? = null
+    private var scheduleConflictText: String? = null
 
     private val _state = MutableStateFlow(ReplayPlaybackState())
     val state: StateFlow<ReplayPlaybackState> = _state.asStateFlow()
@@ -48,8 +52,82 @@ class ReplayController(context: Context) {
     /** stop() 时通知外部（例如取消正在后台解析的蜻蜓播放请求）。 */
     var onStopped: (() -> Unit)? = null
 
+    /** 播放器报错（源站 403、URL 失效等）时通知 ViewModel 尝试另一个来源。 */
+    var onPlaybackError: ((ReplayEpisode) -> Unit)? = null
+
+    /** 队列切换（自动下一段、上一段/下一段、锁屏媒体键）都交回 ViewModel，走蜻蜓重签等播放前处理。 */
+    var onEpisodeRequested: ((ReplayEpisode) -> Unit)? = null
+
     /** 交给 RadioPlaybackService 挂到 MediaSession 的播放器（与直播引擎互斥使用）。 */
     fun playerOrNull(): ExoPlayer? = player
+
+    /** 给 MediaSession 用的转发层：暴露上一段/下一段命令，并把命令转回 ViewModel。 */
+    fun sessionPlayerOrNull(): Player? {
+        val p = player ?: return null
+        sessionPlayer?.let { return it }
+        val wrapped = object : ForwardingPlayer(p) {
+            override fun getAvailableCommands(): Player.Commands =
+                super.getAvailableCommands().buildUpon().apply {
+                    if (hasNextEpisode()) {
+                        add(COMMAND_SEEK_TO_NEXT)
+                        add(COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
+                    }
+                    if (hasPreviousEpisode()) {
+                        add(COMMAND_SEEK_TO_PREVIOUS)
+                        add(COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM)
+                    }
+                }.build()
+
+            override fun isCommandAvailable(command: Int): Boolean = when (command) {
+                COMMAND_SEEK_TO_NEXT, COMMAND_SEEK_TO_NEXT_MEDIA_ITEM -> hasNextEpisode()
+                COMMAND_SEEK_TO_PREVIOUS, COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM -> hasPreviousEpisode()
+                else -> super.isCommandAvailable(command)
+            }
+
+            override fun hasNextMediaItem(): Boolean = hasNextEpisode()
+            override fun hasPreviousMediaItem(): Boolean = hasPreviousEpisode()
+            override fun seekToNext() { skipToNextEpisode() }
+            override fun seekToNextMediaItem() { skipToNextEpisode() }
+            override fun seekToPrevious() { skipToPreviousEpisode() }
+            override fun seekToPreviousMediaItem() { skipToPreviousEpisode() }
+        }
+        sessionPlayer = wrapped
+        return wrapped
+    }
+
+    fun setQueue(episodes: List<ReplayEpisode>) {
+        episodeQueue = episodes
+        val ep = current ?: return
+        val hasNext = ReplayQueue.next(episodeQueue, ep) != null
+        val hasPrevious = ReplayQueue.previous(episodeQueue, ep) != null
+        _state.update {
+            if (it.episodeKey == ep.key) it.copy(hasNextEpisode = hasNext, hasPreviousEpisode = hasPrevious) else it
+        }
+    }
+
+    fun hasNextEpisode(): Boolean = current?.let { ReplayQueue.next(episodeQueue, it) != null } == true
+    fun hasPreviousEpisode(): Boolean = current?.let { ReplayQueue.previous(episodeQueue, it) != null } == true
+
+    fun skipToNextEpisode(): Boolean {
+        val ep = current ?: return false
+        val next = ReplayQueue.next(episodeQueue, ep) ?: return false
+        val requested = onEpisodeRequested ?: return false
+        requested(next)
+        return true
+    }
+
+    fun skipToPreviousEpisode(): Boolean {
+        val ep = current ?: return false
+        val prev = ReplayQueue.previous(episodeQueue, ep) ?: return false
+        val requested = onEpisodeRequested ?: return false
+        requested(prev)
+        return true
+    }
+
+    fun setScheduleConflict(text: String?) {
+        scheduleConflictText = text
+        _state.update { if (it.scheduleConflictText == text) it else it.copy(scheduleConflictText = text) }
+    }
 
     private val listener = object : Player.Listener {
         override fun onPlaybackStateChanged(playbackState: Int) { sync() }
@@ -62,6 +140,7 @@ class ReplayController(context: Context) {
                 if (it.episodeKey == ep.key) it.copy(status = ReplayPlaybackStatus.ERROR, error = friendlyError(error)) else it
             }
             clearSleepTimer()
+            onPlaybackError?.invoke(ep)
         }
     }
 
@@ -105,7 +184,10 @@ class ReplayController(context: Context) {
             positionMs = startAt,
             durationMs = episode.durationMs,
             resumedFromMs = savedResume,
-            sleepRemainingSec = currentSleepRemainingSec()
+            sleepRemainingSec = currentSleepRemainingSec(),
+            hasPreviousEpisode = ReplayQueue.previous(episodeQueue, episode) != null,
+            hasNextEpisode = ReplayQueue.next(episodeQueue, episode) != null,
+            scheduleConflictText = scheduleConflictText
         )
         lastProgressSaveAtMs = 0L
         val item = MediaItem.Builder()
@@ -140,7 +222,10 @@ class ReplayController(context: Context) {
             status = ReplayPlaybackStatus.BUFFERING,
             positionMs = 0L,
             durationMs = episode.durationMs,
-            sleepRemainingSec = currentSleepRemainingSec()
+            sleepRemainingSec = currentSleepRemainingSec(),
+            hasPreviousEpisode = ReplayQueue.previous(episodeQueue, episode) != null,
+            hasNextEpisode = ReplayQueue.next(episodeQueue, episode) != null,
+            scheduleConflictText = scheduleConflictText
         )
     }
 
@@ -252,6 +337,8 @@ class ReplayController(context: Context) {
         current?.let { rememberProgress(it) }
         val p = player
         current = null
+        episodeQueue = emptyList()
+        scheduleConflictText = null
         runCatching {
             p?.stop()
             p?.clearMediaItems()
@@ -271,6 +358,7 @@ class ReplayController(context: Context) {
             player?.release()
         }
         player = null
+        sessionPlayer = null
         scope.cancel()
     }
 
@@ -321,6 +409,7 @@ class ReplayController(context: Context) {
         }
         val reported = p.duration.takeIf { it != C.TIME_UNSET && it > 0L } ?: ep.durationMs
         val pos = p.currentPosition.coerceAtLeast(0L)
+        val wasEnded = old.status == ReplayPlaybackStatus.ENDED
         _state.update {
             it.copy(
                 status = status,
@@ -337,6 +426,10 @@ class ReplayController(context: Context) {
         if (status == ReplayPlaybackStatus.ENDED) {
             progressStore.clear(ep.key)
             clearSleepTimer()
+            if (!wasEnded) {
+                val next = ReplayQueue.next(episodeQueue, ep)
+                if (next != null) onEpisodeRequested?.invoke(next)
+            }
         }
         else if (status == ReplayPlaybackStatus.PAUSED) rememberProgress(ep, pos)
     }

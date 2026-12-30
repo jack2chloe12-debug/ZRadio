@@ -213,7 +213,7 @@ class RadioPlaybackService : MediaSessionService() {
     /** 把同一个 MediaSession 切到 app 级回放播放器；通知渠道/锁屏卡仍由 Media3 自动管理。 */
     private fun useReplayPlayer() {
         val app = application as ZRadioApp
-        val p = app.replayController.playerOrNull() ?: return
+        val p = app.replayController.sessionPlayerOrNull() ?: return
         mediaSession?.setPlayer(p)
         mediaSession?.let(::addSession)
         DiagLogger.log("SERVICE", "MediaSession -> replay player")

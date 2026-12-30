@@ -228,3 +228,38 @@
 | 定时关闭对话框 | 定时激活（dock 15m） | 到点自动暂停 | 正在回放页入口 |
 |---|---|---|---|
 | ![定时对话框](replay-spike-v6-sleep-dialog.png) | ![定时激活](replay-spike-v6-sleep-armed.png) | ![到点暂停](replay-spike-v6-sleep-paused.png) | ![正在回放页定时](replay-spike-v6-nowplaying-timer.png) |
+
+## 10. v7：回放体验四项（2026-12-30）
+
+### 10.1 下一段与自动连播
+
+- `ReplayQueue` 把同一天的节目按界面顺序排序，提供 `next/previous`；`ReplayViewModel.selectStation` 加载成功后 `setQueue` 给 `ReplayController`。
+- `ReplayController.sync()` 首次进入 `ENDED` 时清掉该集断点与定时，并通过 `onEpisodeRequested` 交回 ViewModel `startEpisode`（蜻蜓走重新签名，喜马拉雅直接播）。`ReplayPlaybackState` 新增 `hasNextEpisode/hasPreviousEpisode`。
+- 「正在回放」页在快进/快退下新增「上一段 / 下一段」；`RadioPlaybackService.useReplayPlayer` 改用 `ReplayController.sessionPlayerOrNull()` 的 `ForwardingPlayer`，把 `COMMAND_SEEK_TO_NEXT/PREVIOUS` 和 `seekToNext/Previous(MediaItem)` 接到队列切换。
+- 模拟器：第一条《北京新闻 新闻热线（短版）》点下一段 →《转播中央人民广播电台《新闻和报纸摘要》》，点上一段回第一条；把进度拖到末尾 6 秒后自动变成第二条且 `PLAYING(3)`；`adb shell cmd media_session dispatch next` 跳到第三条《新闻晨报 新闻热线（长版）》。截图：`replay-spike-v7-queue-controls.png`。
+
+### 10.2 继续上次回放入口
+
+- `ReplayProgressStore` 新增 `ReplayProgressPoint(positionMs, savedAtMs)` 与 `loadPoint`（原 `load` 保留）。`ReplayViewModel.resumeHint` 在该台已加载节目里找最新且仍有效（48h）的断点，写入 `ReplayUiState.resumeEpisode/resumePositionMs`。
+- 电台回放抽屉顶部（来源切换下方）显示「上次听到《…》mm:ss · 今天/昨天 · 来源」，带「继续」与「从头播」。继续走原有 `playEpisode`（`ReplayController.play` 自己读断点，并显示「已从上次 … 继续」）；从头播调用 `playEpisodeFromStart`，先清该集断点再播。
+- 模拟器：播过《新闻晨报 新闻热线（长版）》后停止，重开抽屉显示《新闻晨报 新闻热线（长版）》0:13 的「上次听到」卡片；点继续进入正在回放，显示「已从上次 0:13 继续」。截图：`replay-spike-v7-resume-card.png`。
+
+### 10.3 节目单与回放冲突提示
+
+- `ProgramAlarms.playIfDue` 不再在回放占用时直接 `return false`：先按原逻辑算 due 并把 occurrence 记入 handled，然后写入 `ReplayScheduleSwitchRequest` 与 `SwitchNotice(blockedByReplay=true)`。`RadioViewModel` 把 `scheduleNotice` 显示为 `08:19 · 节目单到点，正在回放未切台` 并弹一条 Toast；回放正在播放的「正在回放」页也有同一句提醒。
+- 待切台请求保存在 `ProgramAlarms.pendingReplaySwitch`；回放 `isEngaged=false` 后 MainActivity 弹 `ReplayScheduleSwitchDialog`「回放挡住了节目单」，确认后 `viewModel.playStation` 切过去，取消清掉。
+- 模拟器：用 `files/zradio2_prefs_backup.json` 种一条 08:19 的节目单（station 38 北京新闻广播，auto=true），08:18 前进入第 1 条回放；08:19 一到主页面底部条显示 `08:19 · 节目单到点，正在回放未切台`（截图 `replay-spike-v7-schedule-conflict.png`），打开正在回放也有；点「结束回放，回到直播」后弹确认框（`replay-spike-v7-schedule-prompt.png`），点「切到 北京新闻广播」→ MediaSession `PLAYING(3)`，dock 显示 北京新闻广播。
+
+### 10.4 双源自动降级
+
+- `ReplayViewModel.tryLoadFallback`：`loadEpisodes` 抛错时，如果这份映射还有另一家，自动 `showFocused(alt, notice=…)`，来源 chip 高亮真实源（`state.platform`），底部来源文字按新 station 更新；`sourceNotice` 显示「喜马拉雅加载失败，已自动切到蜻蜓FM」。`tryPlaybackFallback` 由 `ReplayController.onPlaybackError` 触发，用 `ReplayQueue.matchAlternative`（同日时段重叠→同名→10 分钟内）找另一家同一段，切源并重签播放。每轮尝试会记录已试来源，不会来回绕。
+- 403 只作为普通播放错误进入自动降级；没有额外加「源站无回放」可见标签。`清晨音乐台(4915)` 这类没有第二映射源的仍走原错误提示，无感知。
+- 模拟器：root + iptables `-m string --string m.ximalaya.com --algo bm -j REJECT` 只拦喜马拉雅 HTTPS 后重开 北京新闻广播；约 20 秒后出现绿色「喜马拉雅加载失败，已自动切到蜻蜓FM」，来源 chip 高亮蜻蜓FM，列表从喜马拉雅 12 段变成蜻蜓 14 段（截图 `replay-spike-v7-source-fallback.png`）；随后删掉 iptables 规则。
+
+### 10.5 单测
+
+- 新增 `ReplayQueueTest` 3 项：同日队列顺序/边界、时段重叠匹配、同名/邻近兜底；18 个测试类 72 项全部通过。
+
+| 队列控制 | 继续上次 | 节目单冲突提示 | 回放后确认 | 双源自动降级 |
+|---|---|---|---|---|
+| ![队列控制](replay-spike-v7-queue-controls.png) | ![继续上次](replay-spike-v7-resume-card.png) | ![冲突提示](replay-spike-v7-schedule-conflict.png) | ![回放后确认](replay-spike-v7-schedule-prompt.png) | ![自动降级](replay-spike-v7-source-fallback.png) |

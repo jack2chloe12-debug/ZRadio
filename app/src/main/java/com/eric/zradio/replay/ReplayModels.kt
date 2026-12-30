@@ -64,11 +64,24 @@ data class ReplayPlaybackState(
     /** 本次从上次中断位置续播时的起点；null 表示从 0 开始。 */
     val resumedFromMs: Long? = null,
     /** 回放定时关闭剩余秒数；0 表示未设置。 */
-    val sleepRemainingSec: Long = 0L
+    val sleepRemainingSec: Long = 0L,
+    /** 同一天的回放队列里是否还有上一段 / 下一段。 */
+    val hasPreviousEpisode: Boolean = false,
+    val hasNextEpisode: Boolean = false,
+    /** 节目单到点但正在回放时的提醒；null 表示没有。 */
+    val scheduleConflictText: String? = null
 ) {
     val isPlaying: Boolean get() = status == ReplayPlaybackStatus.PLAYING
     val isEngaged: Boolean get() = status != ReplayPlaybackStatus.IDLE
 }
+
+data class ReplayScheduleSwitchRequest(
+    val stationId: Int,
+    val stationName: String,
+    val programName: String,
+    val timeLabel: String,
+    val dueKey: String
+)
 
 data class ReplayUiState(
     val platform: ReplayPlatform = ReplayPlatform.XIMALAYA,
@@ -83,7 +96,14 @@ data class ReplayUiState(
     val episodesLoading: Boolean = false,
     val episodesError: String? = null,
     /** 从某个内置电台进入时为可用来源（通常 1 或 2 家）；全局目录浏览时为空。 */
-    val focusedPlatforms: List<ReplayPlatform> = emptyList()
+    val focusedPlatforms: List<ReplayPlatform> = emptyList(),
+    /** 当前电台最近一条仍可续听的回放与断点位置。 */
+    val resumeEpisode: ReplayEpisode? = null,
+    val resumePositionMs: Long = 0L,
+    /** 自动换源后的说明，例如「喜马拉雅加载失败，已自动切到蜻蜓FM」。 */
+    val sourceNotice: String? = null,
+    /** 节目单到点被回放拦下后，等回放停止再问是否切台。 */
+    val pendingScheduleSwitch: ReplayScheduleSwitchRequest? = null
 ) {
     val visibleStations: List<ReplayStation>
         get() {

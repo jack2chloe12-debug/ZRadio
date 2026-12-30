@@ -48,6 +48,7 @@ import com.eric.zradio.ui.components.ScheduleDialog
 import com.eric.zradio.ui.components.SleepTimerDialog
 import com.eric.zradio.ui.replay.ReplayScreen
 import com.eric.zradio.ui.replay.ReplayNowPlayingSheet
+import com.eric.zradio.ui.replay.ReplayScheduleSwitchDialog
 import com.eric.zradio.ui.replay.ReplayStationSheet
 import com.eric.zradio.ui.theme.LocalRadioPalette
 import com.eric.zradio.ui.theme.ZRadioTheme
@@ -289,6 +290,8 @@ class MainActivity : ComponentActivity() {
                             onTogglePlayback = replayViewModel::togglePlayback,
                             onSeek = replayViewModel::seekTo,
                             onSkip = replayViewModel::skipBy,
+                            onPreviousEpisode = replayViewModel::skipToPreviousEpisode,
+                            onNextEpisode = replayViewModel::skipToNextEpisode,
                             onOpenSleep = { showSleep = true },
                             onStop = {
                                 replayViewModel.closeReplay()
@@ -323,6 +326,11 @@ class MainActivity : ComponentActivity() {
                             replayViewModel.playEpisode(episode)
                             showReplaySheet = false
                         },
+                        onPlayEpisodeFromStart = { episode ->
+                            viewModel.pauseForReplay()
+                            replayViewModel.playEpisodeFromStart(episode)
+                            showReplaySheet = false
+                        },
                         onTogglePlayback = replayViewModel::togglePlayback
                     )
                 }
@@ -343,6 +351,18 @@ class MainActivity : ComponentActivity() {
                             if (replayPlayback.isEngaged) replayViewModel.setSleepMinutes(minutes) else viewModel.setSleepMinutes(minutes)
                         },
                         onDismiss = { showSleep = false }
+                    )
+                }
+
+                val pendingSwitch = replayState.pendingScheduleSwitch
+                if (pendingSwitch != null && !replayPlayback.isEngaged) {
+                    ReplayScheduleSwitchDialog(
+                        request = pendingSwitch,
+                        onConfirm = {
+                            replayViewModel.clearPendingScheduleSwitch()
+                            state.allStations.firstOrNull { it.id == pendingSwitch.stationId }?.let { viewModel.playStation(it) }
+                        },
+                        onDismiss = { replayViewModel.clearPendingScheduleSwitch() }
                     )
                 }
 

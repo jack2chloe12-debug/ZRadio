@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Replay5
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,6 +36,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,6 +57,7 @@ import com.eric.zradio.replay.ReplayEpisode
 import com.eric.zradio.replay.ReplayPlatform
 import com.eric.zradio.replay.ReplayPlaybackState
 import com.eric.zradio.replay.ReplayPlaybackStatus
+import com.eric.zradio.replay.ReplayScheduleSwitchRequest
 import com.eric.zradio.replay.ReplayUiState
 import com.eric.zradio.ui.theme.LocalRadioPalette
 import java.util.Locale
@@ -69,11 +72,13 @@ fun ReplayStationSheet(
     onSelectPlatform: (ReplayPlatform) -> Unit,
     onRefresh: () -> Unit,
     onPlayEpisode: (ReplayEpisode) -> Unit,
+    onPlayEpisodeFromStart: (ReplayEpisode) -> Unit,
     onTogglePlayback: () -> Unit
 ) {
     val palette = LocalRadioPalette.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val station = state.selectedStation
+    val resume = state.resumeEpisode
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -134,6 +139,24 @@ fun ReplayStationSheet(
             }
 
             Spacer(Modifier.height(8.dp))
+            state.sourceNotice?.let { notice ->
+                Text(
+                    notice,
+                    color = palette.emerald,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 18.dp).padding(bottom = 4.dp)
+                )
+            }
+            if (resume != null && playback.episodeKey != resume.key) {
+                ReplayResumeCard(
+                    episode = resume,
+                    positionMs = state.resumePositionMs,
+                    onContinue = { onPlayEpisode(resume) },
+                    onRestart = { onPlayEpisodeFromStart(resume) }
+                )
+                Spacer(Modifier.height(8.dp))
+            }
             when {
                 state.episodesLoading -> Column(Modifier.fillMaxWidth().weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     CircularProgressIndicator(color = palette.accent, strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
@@ -169,6 +192,8 @@ fun ReplayNowPlayingSheet(
     onTogglePlayback: () -> Unit,
     onSeek: (Long) -> Unit,
     onSkip: (Long) -> Unit,
+    onPreviousEpisode: () -> Unit,
+    onNextEpisode: () -> Unit,
     onOpenSleep: () -> Unit,
     onStop: () -> Unit
 ) {
@@ -206,6 +231,12 @@ fun ReplayNowPlayingSheet(
                 Spacer(Modifier.height(5.dp))
                 Text("已从上次 ${formatReplayClock(resumedFrom)} 继续", color = palette.emerald, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
+            playback.scheduleConflictText?.let { conflict ->
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.clip(RoundedCornerShape(8.dp)).background(palette.amberSoft).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                    Text(conflict, color = palette.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
             Spacer(Modifier.height(14.dp))
             if (isError) {
                 Text(playback.error ?: "播放失败", color = palette.coral, fontSize = 13.sp, textAlign = TextAlign.Center)
@@ -239,6 +270,11 @@ fun ReplayNowPlayingSheet(
                 Spacer(Modifier.width(24.dp))
                 ReplaySkip5Button(Icons.Rounded.Forward5, "快进5秒") { onSkip(5_000L) }
             }
+            Spacer(Modifier.height(4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                ReplayQueueButton("上一段", playback.hasPreviousEpisode, onPreviousEpisode)
+                ReplayQueueButton("下一段", playback.hasNextEpisode, onNextEpisode)
+            }
             Spacer(Modifier.height(14.dp))
             val sleepMin = if (playback.sleepRemainingSec > 0) ((playback.sleepRemainingSec + 59) / 60).toInt() else 0
             Row(
@@ -270,6 +306,91 @@ fun ReplayNowPlayingSheet(
             }
         }
     }
+}
+
+@Composable
+private fun ReplayResumeCard(
+    episode: ReplayEpisode,
+    positionMs: Long,
+    onContinue: () -> Unit,
+    onRestart: () -> Unit
+) {
+    val palette = LocalRadioPalette.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(palette.accentSoft)
+            .border(1.dp, palette.accent.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("上次听到", color = palette.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "《${episode.title}》${formatReplayClock(positionMs)}",
+                color = palette.textPrimary,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                "${episode.dayLabel} ${episode.timeLabel} · ${episode.platform.label}",
+                color = palette.textSecondary,
+                fontSize = 11.sp
+            )
+        }
+        Text(
+            "从头播",
+            color = palette.textSecondary,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onRestart).padding(horizontal = 6.dp, vertical = 5.dp)
+        )
+        Spacer(Modifier.width(4.dp))
+        Box(Modifier.clip(RoundedCornerShape(10.dp)).background(palette.accent).clickable(onClick = onContinue).padding(horizontal = 11.dp, vertical = 7.dp)) {
+            Text("继续", color = palette.onAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun ReplayQueueButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    val palette = LocalRadioPalette.current
+    Text(
+        label,
+        color = if (enabled) palette.accent else palette.textSecondary.copy(alpha = 0.35f),
+        fontSize = 12.5.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp, vertical = 5.dp)
+    )
+}
+
+@Composable
+fun ReplayScheduleSwitchDialog(
+    request: ReplayScheduleSwitchRequest,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val palette = LocalRadioPalette.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = palette.surface,
+        title = { Text("回放挡住了节目单", color = palette.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        text = {
+            Text(
+                "${request.timeLabel} 的「${request.programName}」到点时你正在回放，没有切到 ${request.stationName}。现在要切过去吗？",
+                color = palette.textSecondary,
+                fontSize = 13.sp
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text("切到 ${request.stationName}", color = palette.accent, fontWeight = FontWeight.SemiBold) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("不用了", color = palette.textSecondary) } }
+    )
 }
 
 @Composable

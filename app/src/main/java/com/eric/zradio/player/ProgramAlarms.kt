@@ -11,6 +11,7 @@ import com.eric.zradio.ZRadioApp
 import com.eric.zradio.diag.DiagLogger
 import com.eric.zradio.model.ProgramOccurrence
 import com.eric.zradio.model.ProgramTiming
+import com.eric.zradio.replay.ReplayScheduleSwitchRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,10 +35,20 @@ object ProgramAlarms {
     private var lastManualActionElapsed = -60_000L
     private var pendingStart: Pair<String, String>? = null
 
-    data class SwitchNotice(val stationId: Int, val stationName: String, val timeLabel: String, val startedAt: Long)
+    data class SwitchNotice(
+        val stationId: Int,
+        val stationName: String,
+        val timeLabel: String,
+        val startedAt: Long,
+        val blockedByReplay: Boolean = false
+    )
 
     private val _switchNotice = MutableStateFlow<SwitchNotice?>(null)
     val switchNotice = _switchNotice.asStateFlow()
+    private val _pendingReplaySwitch = MutableStateFlow<ReplayScheduleSwitchRequest?>(null)
+    val pendingReplaySwitch = _pendingReplaySwitch.asStateFlow()
+
+    fun clearPendingReplaySwitch() { _pendingReplaySwitch.value = null }
 
     // Playback entry points call this on the main thread.
     fun noteManualAction() {
@@ -111,7 +122,6 @@ object ProgramAlarms {
     }
 
     suspend fun playIfDue(app: ZRadioApp, key: String): Boolean {
-        if (app.replayController.state.value.isEngaged) return false
         val initial = app.preferences.snapshotFlow.first()
         val schedule = initial.programSchedule()
         val candidate = if (schedule.enabled) ProgramTiming.due(schedule.activePrograms, Calendar.getInstance()) else null
@@ -138,8 +148,22 @@ object ProgramAlarms {
             DiagLogger.log("SCHEDULE", "missing station ${due.program.stationId} for $key")
             return false
         }
+        if (app.replayController.state.value.isEngaged) {
+            val conflict = ReplayScheduleSwitchRequest(
+                stationId = station.id,
+                stationName = station.name,
+                programName = due.program.name,
+                timeLabel = due.program.timeLabel,
+                dueKey = due.key
+            )
+            _pendingReplaySwitch.value = conflict
+            _switchNotice.value = SwitchNotice(station.id, station.name, due.program.timeLabel, SystemClock.elapsedRealtime(), blockedByReplay = true)
+            DiagLogger.log("SCHEDULE", "deferred while replaying $key -> ${station.name}")
+            return false
+        }
         val snapshot = app.engine.snapshot.value
         if (snapshot.station?.id == station.id && snapshot.isActive) return true
+        _pendingReplaySwitch.value = null
         if (snapshot.station?.id == station.id) app.engine.resume() else app.engine.playStation(station)
         _switchNotice.value = SwitchNotice(station.id, station.name, due.program.timeLabel, SystemClock.elapsedRealtime())
         DiagLogger.log("SCHEDULE", "accepted $key -> ${station.name}")

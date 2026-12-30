@@ -24,18 +24,24 @@ object ReplayProgressPolicy {
 }
 
 /** 进程被杀/锁屏后仍保留的断点：SharedPreferences 小表，episodeKey -> (position, savedAt)。 */
+data class ReplayProgressPoint(val positionMs: Long, val savedAtMs: Long)
+
 class ReplayProgressStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     init { prune(System.currentTimeMillis()) }
 
-    fun load(episodeKey: String, durationMs: Long, nowMs: Long = System.currentTimeMillis()): Long? {
+    fun loadPoint(episodeKey: String, durationMs: Long, nowMs: Long = System.currentTimeMillis()): ReplayProgressPoint? {
         val savedAt = prefs.getLong(TS_PREFIX + episodeKey, 0L)
         val pos = prefs.getLong(POS_PREFIX + episodeKey, -1L)
         if (savedAt <= 0L || pos < 0L) return null
         if (ReplayProgressPolicy.isExpired(savedAt, nowMs)) { clear(episodeKey); return null }
-        return ReplayProgressPolicy.validResume(pos, durationMs)
+        val valid = ReplayProgressPolicy.validResume(pos, durationMs) ?: return null
+        return ReplayProgressPoint(valid, savedAt)
     }
+
+    fun load(episodeKey: String, durationMs: Long, nowMs: Long = System.currentTimeMillis()): Long? =
+        loadPoint(episodeKey, durationMs, nowMs)?.positionMs
 
     fun save(episodeKey: String, positionMs: Long, durationMs: Long, nowMs: Long = System.currentTimeMillis()) {
         if (!ReplayProgressPolicy.shouldRemember(positionMs, durationMs)) { clear(episodeKey); return }

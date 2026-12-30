@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.eric.zradio.ZRadioApp
+import com.eric.zradio.player.ProgramAlarms
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,9 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
     private val repo = ReplayRepository(application)
     private val controller = (application as ZRadioApp).replayController
     private val mappingStore = ReplayMappingStore(application)
+    private val progressStore = ReplayProgressStore(application)
+    private val loadFallbackTried = mutableSetOf<ReplayPlatform>()
+    private val playbackFallbackTried = mutableSetOf<ReplayPlatform>()
 
     /** ZRadio 内置电台 ID -> 已核对的喜马拉雅/蜻蜓 FM 回放身份。 */
     val stationLinks: Map<Int, List<ReplaySourceRef>> = mappingStore.links
@@ -39,6 +43,14 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
             playResolveJob?.cancel()
             playResolveJob = null
         }
+        controller.onEpisodeRequested = { episode -> startEpisode(episode, resetPlaybackFallback = false) }
+        controller.onPlaybackError = { episode -> tryPlaybackFallback(episode) }
+        viewModelScope.launch {
+            ProgramAlarms.pendingReplaySwitch.collect { request ->
+                _uiState.update { it.copy(pendingScheduleSwitch = request) }
+                controller.setScheduleConflict(request?.let { "${it.timeLabel} 节目单到点，正在回放未切台" })
+            }
+        }
     }
     private var focusedLinks: Map<ReplayPlatform, ReplaySourceRef> = emptyMap()
 
@@ -49,6 +61,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
         if (!focusedMode && !cached.isNullOrEmpty() && state.stations.isNotEmpty()) return
         focusedMode = false
         focusedLinks = emptyMap()
+        loadFallbackTried.clear()
+        playbackFallbackTried.clear()
         if (cached.isNullOrEmpty()) {
             loadStations(state.platform, reset = true)
             return
@@ -64,6 +78,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
                 query = "",
                 selectedStation = null,
                 episodes = emptyList(),
+                resumeEpisode = null,
+                resumePositionMs = 0L,
                 episodesLoading = false,
                 episodesError = null,
                 focusedPlatforms = emptyList()
@@ -82,11 +98,13 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
         val preferred = refs.firstOrNull { it.platform == ReplayPlatform.XIMALAYA } ?: refs.first()
         focusedMode = true
         focusedLinks = refs.associateBy { it.platform }
+        loadFallbackTried.clear()
+        playbackFallbackTried.clear()
         showFocused(preferred)
         return true
     }
 
-    private fun showFocused(ref: ReplaySourceRef) {
+    private fun showFocused(ref: ReplaySourceRef, notice: String? = null) {
         stationsJob?.cancel()
         episodesJob?.cancel()
         val target = ref.toReplayStation()
@@ -101,9 +119,12 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
                 query = "",
                 selectedStation = target,
                 episodes = emptyList(),
+                resumeEpisode = null,
+                resumePositionMs = 0L,
                 episodesLoading = false,
                 episodesError = null,
-                focusedPlatforms = focusedLinks.keys.toList()
+                focusedPlatforms = focusedLinks.keys.toList(),
+                sourceNotice = notice
             )
         }
         selectStation(target)
@@ -114,6 +135,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
         if (focusedMode) {
             val ref = focusedLinks[platform]
             if (ref != null) {
+                loadFallbackTried.clear()
+                playbackFallbackTried.clear()
                 showFocused(ref)
                 return
             }
@@ -135,6 +158,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
                     query = "",
                     selectedStation = null,
                     episodes = emptyList(),
+                    resumeEpisode = null,
+                    resumePositionMs = 0L,
                     episodesLoading = false,
                     episodesError = null,
                     focusedPlatforms = emptyList()
@@ -148,6 +173,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
 
     fun refresh() {
         if (focusedMode) {
+            loadFallbackTried.clear()
+            playbackFallbackTried.clear()
             _uiState.value.selectedStation?.let { selectStation(it) }
             return
         }
@@ -163,6 +190,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
     private fun loadStations(platform: ReplayPlatform, reset: Boolean) {
         focusedMode = false
         focusedLinks = emptyMap()
+        loadFallbackTried.clear()
+        playbackFallbackTried.clear()
         val current = _uiState.value
         if (!reset && (current.loadingMore || current.stationsLoading || !current.canLoadMore)) return
         if (reset) {
@@ -182,6 +211,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
                     query = "",
                     selectedStation = null,
                     episodes = emptyList(),
+                    resumeEpisode = null,
+                    resumePositionMs = 0L,
                     episodesLoading = false,
                     episodesError = null,
                     focusedPlatforms = emptyList()
@@ -230,6 +261,8 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
             it.copy(
                 selectedStation = station,
                 episodes = emptyList(),
+                resumeEpisode = null,
+                resumePositionMs = 0L,
                 episodesLoading = true,
                 episodesError = null
             )
@@ -238,13 +271,17 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
             val result = runCatching { repo.loadEpisodes(station) }
             if (_uiState.value.selectedStation?.key != station.key) return@launch
             result.onSuccess { list ->
+                val hint = resumeHint(list)
                 _uiState.update {
                     it.copy(
                         episodes = list,
                         episodesLoading = false,
-                        episodesError = if (list.isEmpty()) "近两天暂无可回放的已结束节目" else null
+                        episodesError = if (list.isEmpty()) "近两天暂无可回放的已结束节目" else null,
+                        resumeEpisode = hint?.first,
+                        resumePositionMs = hint?.second ?: 0L
                     )
                 }
+                controller.setQueue(list)
             }.onFailure { e ->
                 _uiState.update {
                     it.copy(
@@ -252,11 +289,78 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
                         episodesError = friendly(e)
                     )
                 }
+                tryLoadFallback(station)
             }
         }
     }
 
+    private fun resumeHint(list: List<ReplayEpisode>): Pair<ReplayEpisode, Long>? {
+        val now = System.currentTimeMillis()
+        var bestEpisode: ReplayEpisode? = null
+        var bestPoint: ReplayProgressPoint? = null
+        for (ep in list) {
+            val point = progressStore.loadPoint(ep.key, ep.durationMs, now) ?: continue
+            if (bestPoint == null || point.savedAtMs > bestPoint.savedAtMs) {
+                bestPoint = point
+                bestEpisode = ep
+            }
+        }
+        val episode = bestEpisode ?: return null
+        return episode to (bestPoint?.positionMs ?: return null)
+    }
+
+    /** 当前来源的节目单加载失败：只试还映射过的另一家，试过的不再反复绕。 */
+    private fun tryLoadFallback(failed: ReplayStation) {
+        if (!focusedMode) return
+        if (!loadFallbackTried.add(failed.platform)) return
+        val alt = focusedLinks.values.firstOrNull { it.platform != failed.platform && it.platform !in loadFallbackTried } ?: return
+        showFocused(alt, notice = "${failed.platform.label}加载失败，已自动切到${alt.platform.label}")
+    }
+
+    /** 回放流报错：尝试同台另一家的同一时段节目；403 也只在这里静默走降级，不显示特殊标记。 */
+    private fun tryPlaybackFallback(failed: ReplayEpisode) {
+        if (!focusedMode) return
+        if (!playbackFallbackTried.add(failed.platform)) return
+        val alt = focusedLinks.values.firstOrNull { it.platform != failed.platform && it.platform !in playbackFallbackTried } ?: return
+        val request = playRequestSeq
+        viewModelScope.launch {
+            val altStation = alt.toReplayStation()
+            val list = runCatching { repo.loadEpisodes(altStation) }.getOrNull() ?: return@launch
+            if (request != playRequestSeq) return@launch
+            val match = ReplayQueue.matchAlternative(failed, list) ?: return@launch
+            val hint = resumeHint(list)
+            _uiState.update {
+                it.copy(
+                    platform = alt.platform,
+                    stations = listOf(altStation),
+                    selectedStation = altStation,
+                    episodes = list,
+                    episodesLoading = false,
+                    episodesError = null,
+                    focusedPlatforms = focusedLinks.keys.toList(),
+                    resumeEpisode = hint?.first,
+                    resumePositionMs = hint?.second ?: 0L,
+                    sourceNotice = "${failed.platform.label}播放失败，已自动切到${alt.platform.label}"
+                )
+            }
+            controller.setQueue(list)
+            startEpisode(match, resetPlaybackFallback = false)
+        }
+    }
+
     fun playEpisode(episode: ReplayEpisode) {
+        playbackFallbackTried.clear()
+        startEpisode(episode, resetPlaybackFallback = false)
+    }
+
+    fun playEpisodeFromStart(episode: ReplayEpisode) {
+        progressStore.clear(episode.key)
+        playbackFallbackTried.clear()
+        startEpisode(episode, resetPlaybackFallback = false)
+    }
+
+    private fun startEpisode(episode: ReplayEpisode, resetPlaybackFallback: Boolean) {
+        if (resetPlaybackFallback) playbackFallbackTried.clear()
         val stationName = _uiState.value.selectedStation?.name.orEmpty()
         playResolveJob?.cancel()
         val seq = ++playRequestSeq
@@ -286,12 +390,20 @@ class ReplayViewModel(application: Application) : AndroidViewModel(application) 
 
     fun skipBy(deltaMs: Long) = controller.skipBy(deltaMs)
 
+    fun skipToNextEpisode() = controller.skipToNextEpisode()
+
+    fun skipToPreviousEpisode() = controller.skipToPreviousEpisode()
+
     fun setSleepMinutes(minutes: Int) = controller.setSleepTimerMinutes(minutes)
 
     fun closeReplay() {
         playRequestSeq++
         playResolveJob?.cancel()
         controller.stop()
+    }
+
+    fun clearPendingScheduleSwitch() {
+        ProgramAlarms.clearPendingReplaySwitch()
     }
 
     private fun friendly(e: Throwable): String {

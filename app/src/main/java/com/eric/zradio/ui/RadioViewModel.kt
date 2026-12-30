@@ -152,13 +152,17 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     val uiState: StateFlow<RadioUiState> = combine(
         libraryState, engine.snapshot, nextProgram, scheduleNotice
     ) { state, playback, next, notice ->
-        val noticeText = notice?.takeIf { state.prefs.scheduleAutoEnabled && playback.station?.id == it.stationId }?.let {
-            val action = when (playback.status) {
-                is PlaybackStatus.Playing -> "已切到"
-                is PlaybackStatus.Error -> "连接失败"
-                else -> "正在连接"
-            }
-            "${it.timeLabel} · $action ${it.stationName}"
+        val noticeText = notice?.takeIf { state.prefs.scheduleAutoEnabled }?.let {
+            if (it.blockedByReplay) {
+                "${it.timeLabel} · 节目单到点，正在回放未切台"
+            } else if (playback.station?.id == it.stationId) {
+                val action = when (playback.status) {
+                    is PlaybackStatus.Playing -> "已切到"
+                    is PlaybackStatus.Error -> "连接失败"
+                    else -> "正在连接"
+                }
+                "${it.timeLabel} · $action ${it.stationName}"
+            } else null
         }
         state.copy(playback = playback, nextProgram = next, scheduleNotice = noticeText)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, RadioUiState(isHardwareCar = isHardwareCar))
@@ -531,6 +535,9 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
             ProgramAlarms.switchNotice.collectLatest { notice ->
                 val remaining = notice?.let { 5_000L - (SystemClock.elapsedRealtime() - it.startedAt) } ?: 0L
                 scheduleNotice.value = notice?.takeIf { remaining > 0 }
+                if (notice?.blockedByReplay == true && remaining > 0) {
+                    showToast("${notice.timeLabel} 节目单到点，正在回放未切台")
+                }
                 if (remaining > 0) {
                     delay(remaining)
                     scheduleNotice.value = null
