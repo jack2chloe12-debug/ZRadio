@@ -1,5 +1,7 @@
 package com.eric.zradio.data
 
+import android.system.Os
+import android.system.OsConstants
 import androidx.datastore.core.DataMigration
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
@@ -16,8 +18,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.channels.FileChannel
-import java.nio.file.StandardOpenOption
 
 /**
  * Crash- and power-loss-safe JSON mirror for Preferences DataStore.
@@ -188,9 +188,10 @@ object PrefsBackupStore {
     }
 
     private fun syncDirectoryQuietly(dir: File) {
-        // Directory fsync works on Linux/Android ext4/f2fs; harmlessly ignored on Windows/older APIs.
+        // POSIX fd fsync works on API 21+; android.system.Os avoids the API 26 java.nio.file path APIs.
         runCatching {
-            FileChannel.open(dir.toPath(), StandardOpenOption.READ).use { it.force(true) }
+            val fd = Os.open(dir.absolutePath, OsConstants.O_RDONLY, 0)
+            try { Os.fsync(fd) } finally { Os.close(fd) }
         }
     }
 }
